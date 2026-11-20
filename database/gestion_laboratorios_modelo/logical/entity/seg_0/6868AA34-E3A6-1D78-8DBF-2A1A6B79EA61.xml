@@ -71,6 +71,30 @@
 <dataTypeSize>1</dataTypeSize>
 <ownDataTypeParameters>1,,</ownDataTypeParameters>
 </Attribute>
+<Attribute name="lab_software" id="9CD82E5A-E700-2C5E-94D3-649236006573">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 21:04:43 UTC</createdTime>
+<commentInRDBMS><![CDATA[Software instalado]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="lab_foto" id="A0CD006F-CD1E-C325-B164-F5C90D09605B">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 21:04:59 UTC</createdTime>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
 <identifier id="CD6C8084-1E33-4508-3026-F45502C2FCDE" name="LAB_LABORATORIOS PK">

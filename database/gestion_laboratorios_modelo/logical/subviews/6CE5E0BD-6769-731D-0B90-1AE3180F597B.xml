@@ -28,7 +28,7 @@
 </OView>
 <OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="6868AA34-E3A6-1D78-8DBF-2A1A6B79EA61" otype="Entity" vid="50C152B5-C873-FA08-84A2-A5CB23671D4D">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
-<bounds x="316" y="111" width="132" height="84"/>
+<bounds x="316" y="111" width="164" height="113"/>
 </OView>
 <OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="6E3D67F6-21C2-C213-5F58-5257EC568B77" otype="Entity" vid="9105BD6C-8EBC-A7A2-9316-F7BA8BCB88A5">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
@@ -118,7 +118,7 @@
 <lineWidth>1</lineWidth>
 <sourceLabel class="oracle.dbtools.crest.model.design.Label">
 <site>0</site>
-<labelBounds x="382" y="239" width="68" height="30"/>
+<labelBounds x="382" y="268" width="68" height="30"/>
 <noBackgroundColor>true</noBackgroundColor>
 <noForegroundColor>true</noForegroundColor>
 </sourceLabel>
@@ -129,7 +129,7 @@
 <noForegroundColor>true</noForegroundColor>
 </targetLabel>
 <points>
-<point x="371" y="161"/>
+<point x="382" y="224"/>
 <point x="382" y="332"/>
 </points>
 </Connector>
@@ -182,19 +182,19 @@
 <lineWidth>1</lineWidth>
 <sourceLabel class="oracle.dbtools.crest.model.design.Label">
 <site>0</site>
-<labelBounds x="458" y="131" width="41" height="30"/>
+<labelBounds x="490" y="137" width="41" height="30"/>
 <noBackgroundColor>true</noBackgroundColor>
 <noForegroundColor>true</noForegroundColor>
 </sourceLabel>
 <targetLabel class="oracle.dbtools.crest.model.design.Label">
 <site>2</site>
-<labelBounds x="593" y="164" width="68" height="30"/>
+<labelBounds x="593" y="170" width="68" height="30"/>
 <noBackgroundColor>true</noBackgroundColor>
 <noForegroundColor>true</noForegroundColor>
 </targetLabel>
 <points>
-<point x="448" y="161"/>
-<point x="667" y="161"/>
+<point x="480" y="167"/>
+<point x="667" y="167"/>
 </points>
 </Connector>
 <Connector class="oracle.dbtools.crest.swingui.logical.TVRelation" oid="FD84D1B7-020F-D595-886F-19AA77906F4F" otype="Relation" vid_source="9105BD6C-8EBC-A7A2-9316-F7BA8BCB88A5" vid_target="9D34ED32-6B5B-7071-6717-C6A0A0389C1A">
