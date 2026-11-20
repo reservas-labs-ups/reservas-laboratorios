@@ -1,0 +1,89 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="B5B7115A-CB3B-AB87-888B-B2713CA1E527" name="LAB_USUARIOS">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 01:37:42 UTC</createdTime>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="usu_codigo" id="807F4AF1-BE05-070D-8B8D-16432DDF7CAE">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 01:38:59 UTC</createdTime>
+<commentInRDBMS><![CDATA[Codigo del usuario]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<ownDataTypeParameters>,4,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="usu_cedula" id="E8FAFB98-30B2-28FA-F3CF-626FA2968428">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 01:41:30 UTC</createdTime>
+<commentInRDBMS><![CDATA[Cedula del usuario]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>13</dataTypeSize>
+<ownDataTypeParameters>13,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="usu_nombre" id="FF0857D8-2284-CEFB-522F-5699C1DEA8AB">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 01:39:04 UTC</createdTime>
+<commentInRDBMS><![CDATA[Nombre del usuario]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="usu_rol" id="81DE1783-FD3C-FD66-A33C-7AF46A914648">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 01:42:58 UTC</createdTime>
+<commentInRDBMS><![CDATA[Caracter para el rol. A = administrador. E = estudiante. D = docente ]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="E670ABEB-3BDC-5053-385F-25C230681E3E" name="LAB_USUARIOS PK">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 01:42:16 UTC</createdTime>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>807F4AF1-BE05-070D-8B8D-16432DDF7CAE</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>
