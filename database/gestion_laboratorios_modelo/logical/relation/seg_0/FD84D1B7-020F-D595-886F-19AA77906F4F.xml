@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="lab_equipos_incidencias" directorySegmentName="seg_0" id="FD84D1B7-020F-D595-886F-19AA77906F4F">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:53:28 UTC</createdTime>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<sourcePk>37EEB179-1AF3-E355-9C2C-954B6EC21CD5</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>tener</nameOnSource>
+<nameOnTarget>pertenecer</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>6E3D67F6-21C2-C213-5F58-5257EC568B77</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>4909CAFB-F36A-F2E7-5F46-C0C7FF4D1F03</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="lab_materias_reservas" directorySegmentName="seg_0" id="42E5320F-CEF8-A6BC-9DEB-6F983323D6D4">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 19:00:46 UTC</createdTime>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<sourcePk>B4F5ED5E-32FF-EDC0-AC61-368781778863</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>pertencer</nameOnSource>
+<nameOnTarget>ser motivo</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>161ADF95-9E20-7E2C-67AC-1397287DD977</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>F3800FAF-DFF9-E86D-25E6-2FB1C25CDF1E</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

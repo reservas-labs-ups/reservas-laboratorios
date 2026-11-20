@@ -1,0 +1,119 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="4909CAFB-F36A-F2E7-5F46-C0C7FF4D1F03" name="LAB_INCIDENCIAS">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 02:21:57 UTC</createdTime>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="inc_codigo" id="2CDCA2EA-3E42-F36A-A936-9015E8788480">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:33:42 UTC</createdTime>
+<commentInRDBMS><![CDATA[Codigo de la incidencia]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<ownDataTypeParameters>,4,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="inc_descripcion" id="76ECADB6-C8E3-F020-249E-01F725997C1F">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:33:55 UTC</createdTime>
+<commentInRDBMS><![CDATA[Descripcion de la incidencia]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="inc_prioridad" id="0B7C9F4E-FDF6-5828-D217-EFAE19FF1844">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:34:36 UTC</createdTime>
+<commentInRDBMS><![CDATA[Prioridad de la incidencia. B = baja. M = media. A = alta]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="inc_estado" id="45D6E865-3DAE-2BC0-2C08-6323AE510BE2">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:35:08 UTC</createdTime>
+<commentInRDBMS><![CDATA[Estado de la incidencia. A = arreglada. P = pendiente]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="usu_codigo" id="D489086E-C4F6-B3AB-A744-E0E6A52E2668">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:52:56 UTC</createdTime>
+<generatorID>C8044114-320E-D47B-81A5-392365B5F08B</generatorID>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<referedAttribute>807F4AF1-BE05-070D-8B8D-16432DDF7CAE</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="equ_codigo" id="F4ACE098-BA69-1979-0857-CA8187FA390F">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:53:28 UTC</createdTime>
+<generatorID>FD84D1B7-020F-D595-886F-19AA77906F4F</generatorID>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<referedAttribute>A680E8B6-D9C9-83B0-FFE9-C49611A2F1F0</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="72F53238-A8A3-A49A-29ED-5AA439991FCE" name="LAB_INCIDENCIAS PK">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:33:50 UTC</createdTime>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>2CDCA2EA-3E42-F36A-A936-9015E8788480</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

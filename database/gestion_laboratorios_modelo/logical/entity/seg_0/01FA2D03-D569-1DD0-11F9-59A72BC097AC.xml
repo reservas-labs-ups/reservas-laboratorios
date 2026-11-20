@@ -1,0 +1,89 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="01FA2D03-D569-1DD0-11F9-59A72BC097AC" name="LAB_HORARIOS">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 02:21:39 UTC</createdTime>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="hor_codigo" id="3355606D-1362-720B-8567-99FDDEFDD1AB">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 17:38:06 UTC</createdTime>
+<commentInRDBMS><![CDATA[Codigo del horario]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="hor_hora_inicio" id="F4756EDD-08AE-ABAC-F77D-096368291741">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 17:38:20 UTC</createdTime>
+<commentInRDBMS><![CDATA[Hora de inicio del horario]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<ownDataTypeParameters>,2,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="hor_hora_final" id="E7B9953D-778A-D982-FABF-C589C4F23C2A">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 17:39:02 UTC</createdTime>
+<commentInRDBMS><![CDATA[Hora final del horario]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<ownDataTypeParameters>,2,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="hor_tipo" id="DE826015-2D99-9AB2-B1DE-F12F9680C9C7">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:21:35 UTC</createdTime>
+<commentInRDBMS><![CDATA[Tipo de horario. C = clase fija. L = libre. F = feriado. M = mantenimiento]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="214F9FC1-D0D6-26FA-45F9-43E2E4457B4B" name="LAB_HORARIOS PK">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:56:54 UTC</createdTime>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>3355606D-1362-720B-8567-99FDDEFDD1AB</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

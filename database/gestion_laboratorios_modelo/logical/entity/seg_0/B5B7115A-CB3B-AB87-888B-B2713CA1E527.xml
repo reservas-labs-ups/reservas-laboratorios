@@ -57,6 +57,34 @@
 <dataTypeSize>100</dataTypeSize>
 <ownDataTypeParameters>100,,</ownDataTypeParameters>
 </Attribute>
+<Attribute name="usu_username" id="5FF47AB0-9DDE-7513-AFE3-6607CC5983D2">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 02:25:06 UTC</createdTime>
+<commentInRDBMS><![CDATA[Nombre de usuario del usuario]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="usu_contrasenia" id="91B103A4-B5B1-1085-F907-6528087D4E4C">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 02:22:58 UTC</createdTime>
+<commentInRDBMS><![CDATA[Contrasenia del usuario]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+</Attribute>
 <Attribute name="usu_rol" id="81DE1783-FD3C-FD66-A33C-7AF46A914648">
 <createdBy>nicolaso</createdBy>
 <createdTime>2026-11-20 01:42:58 UTC</createdTime>

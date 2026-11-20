@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="lab_laboratorios_reservas" directorySegmentName="seg_0" id="574598EF-3A4A-6BA7-822F-4E58A87411CD">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 19:02:25 UTC</createdTime>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<sourcePk>CD6C8084-1E33-4508-3026-F45502C2FCDE</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>pertenecer</nameOnSource>
+<nameOnTarget>tener</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>6868AA34-E3A6-1D78-8DBF-2A1A6B79EA61</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>F3800FAF-DFF9-E86D-25E6-2FB1C25CDF1E</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

@@ -1,0 +1,162 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="F3800FAF-DFF9-E86D-25E6-2FB1C25CDF1E" name="LAB_RESERVAS">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 02:21:47 UTC</createdTime>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="res_codigo" id="2C50F8A3-CD50-0E37-D138-2FCF7D3B7566">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:17:40 UTC</createdTime>
+<commentInRDBMS><![CDATA[Codigo de la reserva]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<ownDataTypeParameters>,5,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="res_estado" id="8371E59B-3671-0BB7-A2DF-E92D12CBEF7B">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:29:42 UTC</createdTime>
+<commentInRDBMS><![CDATA[Estado de la reserva. P = pendiente. A - aprobada. R = rechazada.  C = cancelada. F = finalizada]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="res_cantidad_equipos" id="AA5B40A4-DB4C-1C9D-6778-0A8450D04F75">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:31:19 UTC</createdTime>
+<commentInRDBMS><![CDATA[Cantidad de equipo de la reserva]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<ownDataTypeParameters>,2,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="res_dia" id="567C44E5-24ED-4C47-64B3-7C5CB67C0CEC">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:53:51 UTC</createdTime>
+<commentInRDBMS><![CDATA[Dia de la reserva]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="res_motivo" id="02D4B92E-E877-ADB2-3588-B9696A474A89">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:57:21 UTC</createdTime>
+<commentInRDBMS><![CDATA[Motivo de la reserva]]></commentInRDBMS>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="hor_codigo" id="BF73E6DD-7959-138D-DEF9-21F65BD52F39">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:56:55 UTC</createdTime>
+<generatorID>4D345F15-A059-9D05-A343-121E651BCC75</generatorID>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<referedAttribute>3355606D-1362-720B-8567-99FDDEFDD1AB</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="usu_codigo" id="65E9627B-4E55-5F83-B50D-6D8FE6C37ED6">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:58:07 UTC</createdTime>
+<generatorID>90CD7A94-329B-E4D4-C91C-3E5FB5B54DDE</generatorID>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<referedAttribute>807F4AF1-BE05-070D-8B8D-16432DDF7CAE</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="mat_codigo" id="6EB50724-8A1E-7EFA-551A-5F64712BEB1F">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 19:00:46 UTC</createdTime>
+<generatorID>42E5320F-CEF8-A6BC-9DEB-6F983323D6D4</generatorID>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<referedAttribute>89D7D235-21B1-4F84-4802-77047D66E4C2</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="lab_codigo" id="1E659D77-2ED0-1053-E1F3-DC3E29CC0FFC">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 19:02:25 UTC</createdTime>
+<generatorID>574598EF-3A4A-6BA7-822F-4E58A87411CD</generatorID>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<referedAttribute>3700334E-6EB6-CEF0-7423-0118B3082588</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="1D09B697-159F-F0CF-B05B-C06148A4FB71" name="LAB_RESERVAS PK">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:17:52 UTC</createdTime>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>2C50F8A3-CD50-0E37-D138-2FCF7D3B7566</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

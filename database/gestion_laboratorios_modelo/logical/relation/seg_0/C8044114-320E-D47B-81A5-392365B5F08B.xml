@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="lab_incidencias_usuarios" directorySegmentName="seg_0" id="C8044114-320E-D47B-81A5-392365B5F08B">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-20 18:52:56 UTC</createdTime>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<engineerTo>
+<item key="4BB626FF-E30D-769E-148A-F8350968F80E" value="true"/>
+</engineerTo>
+<sourcePk>E670ABEB-3BDC-5053-385F-25C230681E3E</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>reportar</nameOnSource>
+<nameOnTarget>ser reportada</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>B5B7115A-CB3B-AB87-888B-B2713CA1E527</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>4909CAFB-F36A-F2E7-5F46-C0C7FF4D1F03</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>
