@@ -13,7 +13,7 @@ app.get('/', (req, res) => {
 
 
 app.get('/api/horarios', (req, res) => {
-    const stmt = db.prepare('SELECT * FROM LAB_USUARIOS');
+    const stmt = db.prepare('SELECT * FROM LAB_HORARIOS');
     const horarios = stmt.all();
     res.json(horarios);
 });
