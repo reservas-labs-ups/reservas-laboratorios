@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="ADDE35C8-2B36-4BBA-8CEB-7A413ABE18FB" containerWithKeyObject="CDC80268-1EFF-0448-5AAA-14D2FABE00F0" localFKIndex="79C375B1-EE6C-9AB3-FED4-E40EA3A1521A" name="LAB_RESERVAS_LAB_LABORATORIOS_FK">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-24 22:39:25 UTC</createdTime>
+<generatorID>574598EF-3A4A-6BA7-822F-4E58A87411CD</generatorID>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<referredTableLongName>LAB_LABORATORIOS</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>41452993-641B-ACB0-0154-E49676E9AA12</referredTableID>
+<keyObject>2DBC52C9-9FB1-6560-5998-3828A9C87F1C</keyObject>
+<referredKeyID>2DBC52C9-9FB1-6560-5998-3828A9C87F1C</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>lab_codigo</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

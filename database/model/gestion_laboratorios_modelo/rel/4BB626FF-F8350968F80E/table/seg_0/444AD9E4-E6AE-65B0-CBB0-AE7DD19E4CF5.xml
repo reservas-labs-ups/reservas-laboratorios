@@ -1,0 +1,52 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="444AD9E4-E6AE-65B0-CBB0-AE7DD19E4CF5" name="LAB_MATERIAS">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-24 22:39:25 UTC</createdTime>
+<generatorID>161ADF95-9E20-7E2C-67AC-1397287DD977</generatorID>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="mat_codigo" id="C950C6EC-EFC2-D82A-4541-77DB3CA6F821">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-24 22:39:25 UTC</createdTime>
+<commentInRDBMS><![CDATA[Codigo de la materia]]></commentInRDBMS>
+<generatorID>89D7D235-21B1-4F84-4802-77047D66E4C2</generatorID>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="mat_nombre" id="5AC2EDCF-1348-CC55-946D-12C38E4D9B41">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-24 22:39:25 UTC</createdTime>
+<commentInRDBMS><![CDATA[Nombre de la materia]]></commentInRDBMS>
+<generatorID>2BFEFD53-9C36-EFF1-CD3A-8A7F1A5F24E5</generatorID>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="97786E39-61C8-47FE-652E-06FCEDA844AA" name="LAB_MATERIAS_PK">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-24 22:39:25 UTC</createdTime>
+<generatorID>B4F5ED5E-32FF-EDC0-AC61-368781778863</generatorID>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C950C6EC-EFC2-D82A-4541-77DB3CA6F821"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

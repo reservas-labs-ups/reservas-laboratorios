@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="44AA983E-1E56-A0B7-5F22-3B6AAAB714D8" containerWithKeyObject="CDC80268-1EFF-0448-5AAA-14D2FABE00F0" localFKIndex="9BD1865F-5058-C085-F14D-816518AF710C" name="LAB_RESERVAS_LAB_HORARIOS_FK">
+<createdBy>nicolaso</createdBy>
+<createdTime>2026-11-24 22:39:25 UTC</createdTime>
+<generatorID>4D345F15-A059-9D05-A343-121E651BCC75</generatorID>
+<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
+<referredTableLongName>LAB_HORARIOS</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>B460338E-1DD1-9615-CF51-4B277E9DB75C</referredTableID>
+<keyObject>C1A3DA6B-449C-517E-214B-4FEAE3C8911B</keyObject>
+<referredKeyID>C1A3DA6B-449C-517E-214B-4FEAE3C8911B</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>hor_codigo</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

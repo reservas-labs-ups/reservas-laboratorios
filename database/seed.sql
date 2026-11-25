@@ -1,0 +1,90 @@
+PRAGMA foreign_keys = ON;
+
+-- D = disponible, M = en mantenimiento
+INSERT INTO LAB_LABORATORIOS (lab_ubicacion, lab_capacidad, lab_estado, lab_software, lab_foto) VALUES
+('Cornelio Merchan, Lab 4', 30, 'M', 'Emu8086, Wireshark', X'89504E470D0A1A0A'),
+('Cornelio Merchan, Lab 5', 25, 'D', 'Docker, VScode', X'89504E470D0A1A0A'),
+('Cornelio Merchan, Lab 6', 20, 'D', 'OracleXE, Wireshark', X'89504E470D0A1A0A'),
+('Cornelio Merchan, Lab 7', 25, 'D', 'Ubuntu, VirtualBox', X'89504E470D0A1A0A'),
+('Cornelio Merchan, Lab 8', 10, 'D', 'Cisco Packet Tracer, Putty', X'89504E470D0A1A0A');
+
+-- C = clase fija, L = libre, F = feriado, M = mantenimiento
+INSERT INTO LAB_HORARIOS (hor_hora_inicio, hor_hora_final, hor_tipo) VALUES
+(7, 9, 'C'),
+(9, 11, 'L'),
+(11, 13, 'L'),
+(14, 16, 'C'),
+(16, 18, 'L'),
+(18, 20, 'M');
+
+INSERT INTO LAB_MATERIAS (mat_nombre) VALUES
+('Base de Datos'),
+('Programacion Web'),
+('Redes'),
+('Sistemas Operativos'),
+('Programación Orientada a Objetos');
+
+-- A = administrador, D = docente, E = estudiante
+INSERT INTO LAB_USUARIOS (usu_cedula, usu_nombre, usu_username, usu_contrasenia, usu_rol) VALUES
+('0102030405', 'Carlos Mendoza', 'cmendoza', 'admin123', 'A'),
+('0103040506', 'Elena Rivas', 'erivas', 'admin456', 'A'),
+('0104050607', 'Ing. Roberto Salazar', 'rsalazar', 'docente123', 'D'),
+('0105060708', 'Mgs. Lucia Andrade', 'landrade', 'docente456', 'D'),
+('0106070809', 'Mateo Villavicencio', 'mvillavicencio', 'est123', 'E'),
+('0107080910', 'Sofia Pesantez', 'spesantez', 'est456', 'E'),
+('0108091011', 'Diego Cordero', 'dcordero', 'est789', 'E');
+
+-- Estados: D = disponible, M = en mantenimiento
+INSERT INTO LAB_EQUIPOS (equ_tipo, equ_estado, lab_codigo) VALUES
+('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'M', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1),
+('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1),
+('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1),
+('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1),
+('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1),
+('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'D', 1), ('PC Dell OptiPlex 7090', 'M', 1),
+
+('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2),
+('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2),
+('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2),
+('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2),
+('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2), ('PC HP ProDesk 400 G7', 'D', 2),
+
+('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3),
+('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3),
+('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3),
+('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3), ('PC Lenovo ThinkCentre M70q', 'D', 3),
+
+('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4),
+('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4),
+('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4),
+('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4),
+('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4), ('PC Asus ExpertCenter D5', 'D', 4),
+
+('PC Acer Veriton X2680G', 'D', 5), ('PC Acer Veriton X2680G', 'D', 5), ('PC Acer Veriton X2680G', 'D', 5), ('PC Acer Veriton X2680G', 'D', 5), ('PC Acer Veriton X2680G', 'D', 5),
+('PC Acer Veriton X2680G', 'D', 5), ('PC Acer Veriton X2680G', 'D', 5), ('PC Acer Veriton X2680G', 'D', 5), ('PC Acer Veriton X2680G', 'D', 5), ('PC Acer Veriton X2680G', 'D', 5);
+
+-- Prioridad: B = baja, M = media, A = alta | Estado: A = arreglada, P = pendiente
+INSERT INTO LAB_INCIDENCIAS (inc_descripcion, inc_prioridad, inc_estado, usu_codigo, equ_codigo) VALUES
+('El monitor parpadea y pierde senal HDMI', 'M', 'P', 5, 3),
+('No enciende la fuente de poder del equipo', 'A', 'P', 3, 7),
+('Teclado con teclas danadas, ya reemplazado', 'B', 'A', 6, 1);
+
+-- Estado: N = no leida, L = leida
+INSERT INTO LAB_NOTIFICACIONES (not_mensaje, not_estado, usu_codigo) VALUES
+('Su reserva para Bases de Datos I ha sido aprobada.', 'N', 3),
+('Nueva incidencia de prioridad ALTA reportada en Lab Redes.', 'N', 1),
+('Su solicitud de reserva para practica libre fue rechazada por mantenimiento.', 'L', 5),
+('Recordatorio: Tiene una reserva programada para manana a las 09:00.', 'N', 6);
+
+-- Estado: P = pendiente, A = aprobada, R = rechazada, C = cancelada, F = finalizada
+INSERT INTO LAB_RESERVAS (res_estado, res_cantidad_equipos, res_dia, res_motivo, hor_codigo, usu_codigo, mat_codigo, lab_codigo) VALUES
+('F', 1, '2026-11-20', 'Practica autonoma proyecto final', 3, 5, 1, 3),
+('R', 25, '2026-11-25', 'Practica de lenguaje ensamblador', 1, 3, 4, 1),
+('A', 20, '2026-11-25', 'Despliegue de contenedores Docker', 1, 4, 2, 2),
+('A', 18, '2026-11-26', 'Administracion de tablas en OracleXE', 4, 3, 1, 3),
+('P', 1, '2026-11-27', 'Practica libre de maquinas virtuales', 2, 5, 4, 4),
+('P', 10, '2026-11-28', 'Simulacion de topologias de red', 3, 4, 3, 5),
+('A', 22, '2026-11-30', 'Evaluacion practica de POO', 1, 3, 5, 2),
+('P', 2, '2026-12-01', 'Desarrollo de frontend en grupo', 5, 6, 2, 2),
+('C', 15, '2026-12-02', 'Taller de consultas PL/SQL', 4, 4, 1, 3),
+('P', 1, '2026-12-03', 'Configuracion de routers en Packet Tracer', 2, 7, 3, 5);
