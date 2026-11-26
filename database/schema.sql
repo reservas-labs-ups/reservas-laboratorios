@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS LAB_LABORATORIOS (
     lab_capacidad INTEGER NOT NULL,
     lab_estado TEXT NOT NULL,
     lab_software TEXT NOT NULL,
-    lab_foto BLOB NOT NULL
+    lab_foto TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS LAB_HORARIOS (

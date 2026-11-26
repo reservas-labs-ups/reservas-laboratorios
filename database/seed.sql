@@ -2,11 +2,11 @@ PRAGMA foreign_keys = ON;
 
 -- D = disponible, M = en mantenimiento
 INSERT INTO LAB_LABORATORIOS (lab_ubicacion, lab_capacidad, lab_estado, lab_software, lab_foto) VALUES
-('Cornelio Merchan, Lab 4', 30, 'M', 'Emu8086, Wireshark', X'89504E470D0A1A0A'),
-('Cornelio Merchan, Lab 5', 25, 'D', 'Docker, VScode', X'89504E470D0A1A0A'),
-('Cornelio Merchan, Lab 6', 20, 'D', 'OracleXE, Wireshark', X'89504E470D0A1A0A'),
-('Cornelio Merchan, Lab 7', 25, 'D', 'Ubuntu, VirtualBox', X'89504E470D0A1A0A'),
-('Cornelio Merchan, Lab 8', 10, 'D', 'Cisco Packet Tracer, Putty', X'89504E470D0A1A0A');
+('Cornelio Merchan, Lab 4', 30, 'M', 'Emu8086, Wireshark', ''),
+('Cornelio Merchan, Lab 5', 25, 'D', 'Docker, VScode', ''),
+('Cornelio Merchan, Lab 6', 20, 'D', 'OracleXE, Wireshark', ''),
+('Cornelio Merchan, Lab 7', 25, 'D', 'Ubuntu, VirtualBox', ''),
+('Cornelio Merchan, Lab 8', 10, 'D', 'Cisco Packet Tracer, Putty', '');
 
 -- C = clase fija, L = libre, F = feriado, M = mantenimiento
 INSERT INTO LAB_HORARIOS (hor_hora_inicio, hor_hora_final, hor_tipo) VALUES
@@ -15,7 +15,8 @@ INSERT INTO LAB_HORARIOS (hor_hora_inicio, hor_hora_final, hor_tipo) VALUES
 (11, 13, 'L'),
 (14, 16, 'C'),
 (16, 18, 'L'),
-(18, 20, 'M');
+(18, 20, 'M'),
+(7,20,'F');
 
 INSERT INTO LAB_MATERIAS (mat_nombre) VALUES
 ('Base de Datos'),
@@ -26,13 +27,13 @@ INSERT INTO LAB_MATERIAS (mat_nombre) VALUES
 
 -- A = administrador, D = docente, E = estudiante
 INSERT INTO LAB_USUARIOS (usu_cedula, usu_nombre, usu_username, usu_contrasenia, usu_rol) VALUES
-('0102030405', 'Carlos Mendoza', 'cmendoza', 'admin123', 'A'),
-('0103040506', 'Elena Rivas', 'erivas', 'admin456', 'A'),
-('0104050607', 'Ing. Roberto Salazar', 'rsalazar', 'docente123', 'D'),
-('0105060708', 'Mgs. Lucia Andrade', 'landrade', 'docente456', 'D'),
-('0106070809', 'Mateo Villavicencio', 'mvillavicencio', 'est123', 'E'),
-('0107080910', 'Sofia Pesantez', 'spesantez', 'est456', 'E'),
-('0108091011', 'Diego Cordero', 'dcordero', 'est789', 'E');
+('0102030405', 'Carlos Mendoza', 'cmendoza', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'A'),
+('0103040506', 'Elena Rivas', 'erivas', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'A'),
+('0104050607', 'Ing. Roberto Salazar', 'rsalazar', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'D'),
+('0105060708', 'Mgs. Lucia Andrade', 'landrade', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'D'),
+('0106070809', 'Mateo Villavicencio', 'mvillavicencio', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'E'),
+('0107080910', 'Sofia Pesantez', 'spesantez', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'E'),
+('0108091011', 'Diego Cordero', 'dcordero', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'E');
 
 -- Estados: D = disponible, M = en mantenimiento
 INSERT INTO LAB_EQUIPOS (equ_tipo, equ_estado, lab_codigo) VALUES
