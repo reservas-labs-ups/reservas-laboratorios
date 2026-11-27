@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
-import db from '../../database/connection.js';
+
+import usuariosRoutes from '../routes/usuarios.routes.js'
 
 const app = express();
 
@@ -11,12 +12,7 @@ app.get('/', (req, res) => {
     res.send('Servidor funcionando');
 });
 
-
-app.get('/api/horarios', (req, res) => {
-    const stmt = db.prepare('SELECT * FROM LAB_HORARIOS');
-    const horarios = stmt.all();
-    res.json(horarios);
-});
+app.use('/api/usuarios', usuariosRoutes);
 
 const PORT = process.env.PORT || 3000;
 
