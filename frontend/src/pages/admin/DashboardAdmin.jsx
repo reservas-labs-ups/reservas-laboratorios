@@ -1,8 +1,9 @@
+import Sidebar from '../../components/common/Sidebar'
 
 function DashboardAdmin(){
     return (
         <>
-            <h1>Dashboard admin</h1>
+            <Sidebar/>
         </>
     );
 };

@@ -1,16 +1,9 @@
 import "./style/App.css";
-import { Routes, Route } from 'react-router'
-
-import DashboardAdmin from './pages/admin/DashboardAdmin'
-import Login from './pages/auth/Login'
-
+import AppRoutes from './routes/AppRoutes'
 
 function App() {
   return (
-    <Routes>
-      <Route path='/' element={<Login />} />
-      <Route path='/dashboardAdmin' element={<DashboardAdmin />} />
-    </Routes>
+    <AppRoutes/>
   );
 }
 
