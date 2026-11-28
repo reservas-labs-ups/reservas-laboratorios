@@ -1,0 +1,22 @@
+import Sidebar from "../components/common/Sidebar";
+import Navbar from "../components/common/Navbar";
+import { Outlet } from "react-router";
+import "./Layout.css";
+
+function EstudianteLayout() {
+  return (
+    <div className="main-layout">
+      <Sidebar />
+
+      <div className="user-main">
+        <Navbar />
+
+        <main className="user-content">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default EstudianteLayout;

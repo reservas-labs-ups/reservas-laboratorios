@@ -1,0 +1,48 @@
+:root {
+  /* Administrador */
+  --admin-sidebar: #343d49;
+  --admin-secondary: #586575;
+  --admin-primary: #245b96;
+  --admin-background: #f4f6fa;
+  --admin-surface: #ffffff;
+  --admin-text: #172033;
+  --admin-border: #dce2ea;
+
+  /* Docente */
+  --docente-sidebar: #173b65;
+  --docente-primary: #245b96;
+  --docente-secondary: #4388c7;
+  --docente-background: #eaf2fa;
+  --docente-surface: #ffffff;
+
+  /* Estudiante */
+  --estudiante-sidebar: #173b65;
+  --estudiante-primary: #2878b9;
+  --estudiante-accent: #f2c94c;
+  --estudiante-background: #fff9e8;
+  --estudiante-surface: #ffffff;
+
+  /* Estados */
+  --color-success: #16a34a;
+  --color-success-bg: #dcfce7;
+
+  --color-warning: #d97706;
+  --color-warning-bg: #fef3c7;
+
+  --color-danger: #dc2626;
+  --color-danger-bg: #fee2e2;
+
+  --color-info: #2563eb;
+  --color-info-bg: #dbeafe;
+
+  /* Generales */
+  --color-text-secondary: #586575;
+  --color-text-muted: #8a94a6;
+  --color-border: #dce2ea;
+
+  --shadow-card: 0 2px 8px rgba(23, 32, 51, 0.06);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
