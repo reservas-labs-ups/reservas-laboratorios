@@ -1,0 +1,9 @@
+.main-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+}
+
+.user-main {
+  display: flex;
+  flex-direction: column;
+}
