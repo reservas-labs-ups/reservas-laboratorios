@@ -17,7 +17,6 @@ function listar(req, res) {
         validarOpcion(req.query.estado, ESTADOS_RESERVA, 'estado');
         validarFecha(req.query.dia, 'dia');
 
-        // Docentes y estudiantes solo ven su historial
         const filtros = esAdmin(req.usuario) ? req.query : { ...req.query, usuario: req.usuario.codigo };
         res.json(reservasService.obtenerTodas(filtros));
     } catch (error) {
@@ -39,11 +38,13 @@ function obtener(req, res) {
 // POST /api/reservas
 function crear(req, res) {
     try {
-        // El dueño de la reserva sale del token, no del body: así nadie reserva a nombre de otro.
-        // El admin sí puede indicar usuarioCodigo (por ejemplo, para registrar un bloqueo).
         const datos = { ...(req.body ?? {}) };
         if (!esAdmin(req.usuario) || datos.usuarioCodigo === undefined) {
             datos.usuarioCodigo = req.usuario.codigo;
+        }
+
+        if (req.usuario.rol === 'D') {
+            delete datos.equipoCodigo;
         }
 
         validarRequeridos(datos, [
