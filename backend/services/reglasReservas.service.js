@@ -47,7 +47,38 @@ function validarSinBloqueo({ dia, laboratorioCodigo, horarioCodigo }) {
         throw new HttpError(409, `La franja está bloqueada: ${bloqueo.motivo}`);
     }
 }
-const reglas = [validarNoPasada, validarLaboratorioDisponible, validarSinBloqueo];
+
+function existeReservaActiva({ dia, horarioCodigo, excluirId }, condicion, valor) {
+    return db
+        .prepare(`
+            SELECT 1 FROM LAB_RESERVAS
+            WHERE res_dia = ? AND hor_codigo = ?
+              AND res_estado IN ${ESTADOS_ACTIVOS}
+              AND res_codigo <> ?
+              AND ${condicion}
+        `)
+        .get(dia, horarioCodigo, excluirId, ...(valor !== undefined ? [valor] : []));
+}
+
+// cruces en laboratorio completo - equipo - usuario
+function validarSinCruces(contexto) {
+    const { equipoCodigo, laboratorioCodigo, usuarioCodigo } = contexto;
+
+    if (!equipoCodigo && existeReservaActiva(contexto, 'equ_codigo IS NULL AND lab_codigo = ?', laboratorioCodigo)) {
+        throw new HttpError(409, 'El laboratorio ya tiene una reserva de laboratorio completo en esa franja');
+    }
+
+    if (equipoCodigo && existeReservaActiva(contexto, 'equ_codigo = ?', equipoCodigo)) {
+        throw new HttpError(409, 'El equipo ya está reservado en esa franja');
+    }
+
+    if (existeReservaActiva(contexto, 'usu_codigo = ?', usuarioCodigo)) {
+        throw new HttpError(409, 'Ya tiene otra reserva en esa misma franja');
+    }
+}
+
+
+const reglas = [validarNoPasada, validarLaboratorioDisponible, validarSinBloqueo, validarSinCruces];
 
 function validarReserva(datos) {
     const contexto = obtenerContexto(datos);
