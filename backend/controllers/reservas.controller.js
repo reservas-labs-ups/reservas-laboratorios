@@ -47,6 +47,12 @@ function crear(req, res) {
             delete datos.equipoCodigo;
         }
 
+        if (req.usuario.rol === 'E') {
+            validarRequeridos(datos, ['equipoCodigo']);
+            validarEntero(datos.equipoCodigo, 'equipoCodigo', 1);
+            datos.cantidadEquipos = 1;
+        }
+
         validarRequeridos(datos, [
             'cantidadEquipos',
             'dia',
@@ -128,7 +134,7 @@ function cambiarEstado(req, res) {
     }
 }
 
-// PATCH /api/reservas/:id/aprobar   body opcional: { "mensaje": "..." }
+// PATCH /api/reservas/:id/aprobar
 function aprobar(req, res) {
     try {
         res.json(reservasService.responderSolicitud(obtenerId(req), 'A', req.body?.mensaje));

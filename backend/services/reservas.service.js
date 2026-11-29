@@ -72,13 +72,16 @@ function notificarAdministradores(mensaje) {
 function crear({ cantidadEquipos, dia, motivo, horarioCodigo, usuarioCodigo, materiaCodigo, laboratorioCodigo, equipoCodigo }) {
     validarReserva({ dia, horarioCodigo, usuarioCodigo, laboratorioCodigo, equipoCodigo });
 
+    const estado = equipoCodigo ? 'A' : 'P';
+
     const resultado = db
         .prepare(`
             INSERT INTO LAB_RESERVAS
                 (res_estado, res_cantidad_equipos, res_dia, res_motivo, hor_codigo, usu_codigo, mat_codigo, lab_codigo, equ_codigo)
-            VALUES ('P', ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         `)
         .run(
+            estado,
             Number(cantidadEquipos),
             dia,
             motivo,
