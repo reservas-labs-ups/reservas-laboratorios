@@ -4,7 +4,6 @@ import { verificarToken, permitirRoles } from '../middlewares/auth.middleware.js
 
 const router = Router();
 
-// Todos deben haber iniciado sesión; docentes y estudiantes solo ven y modifican sus reservas
 router.use(verificarToken);
 
 router.get('/', controller.listar);
@@ -14,4 +13,6 @@ router.put('/:id', controller.actualizar);
 router.patch('/:id/estado', controller.cambiarEstado);
 router.delete('/:id', permitirRoles('A'), controller.eliminar);
 
+router.patch('/:id/aprobar', permitirRoles('A'), controller.aprobar);
+router.patch('/:id/rechazar', permitirRoles('A'), controller.rechazar);
 export default router;
