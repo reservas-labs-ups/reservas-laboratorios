@@ -41,7 +41,7 @@ function obtenerPorId(id) {
 function crear({ tipo, estado, laboratorioCodigo }) {
     const resultado = db
         .prepare('INSERT INTO LAB_EQUIPOS (equ_tipo, equ_estado, lab_codigo) VALUES (?, ?, ?)')
-        .run(tipo, estado ?? 'D', Number(laboratorioCodigo));
+        .run(tipo, estado ?? 'O', Number(laboratorioCodigo));
 
     return obtenerPorId(resultado.lastInsertRowid);
 }
