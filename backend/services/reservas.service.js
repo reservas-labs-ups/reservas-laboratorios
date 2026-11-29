@@ -1,6 +1,7 @@
 import db from '../../database/connection.js';
 import { HttpError } from '../utils/errores.js';
 import { validarReserva } from './reglasReservas.service.js';
+import * as notificacionesService from './notificaciones.service.js';
 
 const SELECT_RESERVA = `
     SELECT
@@ -61,15 +62,21 @@ function obtenerPorId(id) {
     return reserva;
 }
 
-function crear({ cantidadEquipos, dia, motivo, horarioCodigo, usuarioCodigo, materiaCodigo, laboratorioCodigo }) {
-    
-    validarReserva({ dia, horarioCodigo, usuarioCodigo, laboratorioCodigo });
-    
+function notificarAdministradores(mensaje) {
+    const administradores = db.prepare("SELECT usu_codigo AS codigo FROM LAB_USUARIOS WHERE usu_rol = 'A'").all();
+    for (const admin of administradores) {
+        notificacionesService.crear({ mensaje, usuarioCodigo: admin.codigo });
+    }
+}
+
+function crear({ cantidadEquipos, dia, motivo, horarioCodigo, usuarioCodigo, materiaCodigo, laboratorioCodigo, equipoCodigo }) {
+    validarReserva({ dia, horarioCodigo, usuarioCodigo, laboratorioCodigo, equipoCodigo });
+
     const resultado = db
         .prepare(`
             INSERT INTO LAB_RESERVAS
-                (res_estado, res_cantidad_equipos, res_dia, res_motivo, hor_codigo, usu_codigo, mat_codigo, lab_codigo)
-            VALUES ('P', ?, ?, ?, ?, ?, ?, ?)
+                (res_estado, res_cantidad_equipos, res_dia, res_motivo, hor_codigo, usu_codigo, mat_codigo, lab_codigo, equ_codigo)
+            VALUES ('P', ?, ?, ?, ?, ?, ?, ?, ?)
         `)
         .run(
             Number(cantidadEquipos),
@@ -78,10 +85,19 @@ function crear({ cantidadEquipos, dia, motivo, horarioCodigo, usuarioCodigo, mat
             Number(horarioCodigo),
             Number(usuarioCodigo),
             Number(materiaCodigo),
-            Number(laboratorioCodigo)
+            Number(laboratorioCodigo),
+            equipoCodigo ? Number(equipoCodigo) : null
         );
 
-    return obtenerPorId(resultado.lastInsertRowid);
+    const reserva = obtenerPorId(resultado.lastInsertRowid);
+
+    if (!reserva.equipoCodigo) {
+        notificarAdministradores(
+            `Nueva solicitud de ${reserva.usuario}: ${reserva.laboratorio}, ${reserva.dia} de ${reserva.horaInicio}:00 a ${reserva.horaFinal}:00 (${reserva.materia})`
+        );
+    }
+
+    return reserva;
 }
 
 function actualizar(id, { cantidadEquipos, dia, motivo, horarioCodigo, materiaCodigo, laboratorioCodigo }) {
