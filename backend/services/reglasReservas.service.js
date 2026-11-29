@@ -2,6 +2,7 @@ import db from '../../database/connection.js';
 import { HttpError } from '../utils/errores.js';
 import * as laboratoriosService from './laboratorios.service.js';
 import * as horariosService from './horarios.service.js';
+import * as equiposService from './equipos.service.js';
 
 const ESTADOS_ACTIVOS = "('P', 'A')";
 
@@ -95,7 +96,41 @@ function validarCapacidad({ dia, horarioCodigo, laboratorioCodigo, equipoCodigo,
     }
 }
 
-const reglas = [validarNoPasada, validarLaboratorioDisponible, validarSinBloqueo, validarSinCruces, validarCapacidad];
+function validarEquipoDelLaboratorio({ equipoCodigo, laboratorioCodigo }) {
+    if (!equipoCodigo) return;
+
+    const equipo = equiposService.obtenerPorId(equipoCodigo);
+    if (equipo.laboratorioCodigo !== laboratorioCodigo) {
+        throw new HttpError(400, 'El equipo no pertenece a ese laboratorio');
+    }
+}
+
+function validarSinLaboratorioCompletoAprobado({ dia, horarioCodigo, laboratorioCodigo, equipoCodigo, excluirId }) {
+    if (!equipoCodigo) return;
+
+    const existe = db
+        .prepare(`
+            SELECT 1 FROM LAB_RESERVAS
+            WHERE res_dia = ? AND hor_codigo = ? AND lab_codigo = ?
+              AND equ_codigo IS NULL AND res_estado = 'A'
+              AND res_codigo <> ?
+        `)
+        .get(dia, horarioCodigo, laboratorioCodigo, excluirId);
+
+    if (existe) {
+        throw new HttpError(409, 'El laboratorio está reservado completo por un docente en esa franja');
+    }
+}
+
+const reglas = [
+    validarNoPasada,
+    validarLaboratorioDisponible,
+    validarSinBloqueo,
+    validarEquipoDelLaboratorio,
+    validarSinLaboratorioCompletoAprobado,
+    validarSinCruces,
+    validarCapacidad,
+];
 
 function validarReserva(datos) {
     const contexto = obtenerContexto(datos);
