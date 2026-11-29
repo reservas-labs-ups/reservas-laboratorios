@@ -6,13 +6,12 @@ import usuariosRoutes from '../routes/usuarios.routes.js';
 import authRoutes from '../routes/auth.routes.js';
 import reservasRoutes from '../routes/reservas.routes.js';
 
-/*
 import laboratoriosRoutes from '../routes/laboratorios.routes.js';
-import equiposRoutes from '../routes/equipos.routes.js';
-import horariosRoutes from '../routes/horarios.routes.js';
-import materiasRoutes from '../routes/materias.routes.js';
-import incidenciasRoutes from '../routes/incidencias.routes.js';
-*/
+// import equiposRoutes from '../routes/equipos.routes.js';
+// import horariosRoutes from '../routes/horarios.routes.js';
+// import materiasRoutes from '../routes/materias.routes.js';
+// import incidenciasRoutes from '../routes/incidencias.routes.js';
+
 import notificacionesRoutes from '../routes/notificaciones.routes.js';
 
 
@@ -28,6 +27,8 @@ app.get('/', (req, res) => {
 app.use('/api/usuarios', usuariosRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/reservas', reservasRoutes);
+
+app.use('/api/laboratorios', laboratoriosRoutes);
 
 /*
 app.use('/api/laboratorios', laboratoriosRoutes);
