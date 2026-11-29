@@ -62,3 +62,40 @@
 .sidebar-footer button:hover {
   background: rgba(255, 255, 255, 0.1);
 }
+
+/* Usuario de la sesión */
+.sidebar-usuario {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.sidebar-rol {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--admin-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Diferenciación visual por rol */
+.sidebar[data-rol="D"] {
+  background-color: var(--docente-sidebar);
+}
+
+.sidebar[data-rol="D"] .sidebar-rol {
+  background: var(--docente-secondary);
+}
+
+.sidebar[data-rol="E"] {
+  background-color: var(--estudiante-sidebar);
+  border-right: 4px solid var(--estudiante-accent);
+}
+
+.sidebar[data-rol="E"] .sidebar-rol {
+  background: var(--estudiante-accent);
+  color: var(--estudiante-sidebar);
+}

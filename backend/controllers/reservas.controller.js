@@ -1,5 +1,5 @@
 import * as reservasService from '../services/reservas.service.js';
-import { manejarError } from '../utils/errores.js';
+import { HttpError, manejarError } from '../utils/errores.js';
 import {
     obtenerId,
     validarRequeridos,
@@ -8,6 +8,7 @@ import {
     validarFecha,
 } from '../utils/validaciones.js';
 import { ESTADOS_RESERVA } from '../utils/constantes.js';
+import { esAdmin, verificarPropietario } from '../utils/permisos.js';
 
 function listar(req, res) {
     try {
@@ -15,7 +16,10 @@ function listar(req, res) {
         validarEntero(req.query.laboratorio, 'laboratorio', 1);
         validarOpcion(req.query.estado, ESTADOS_RESERVA, 'estado');
         validarFecha(req.query.dia, 'dia');
-        res.json(reservasService.obtenerTodas(req.query));
+
+        // Docentes y estudiantes solo ven su historial
+        const filtros = esAdmin(req.usuario) ? req.query : { ...req.query, usuario: req.usuario.codigo };
+        res.json(reservasService.obtenerTodas(filtros));
     } catch (error) {
         manejarError(res, error);
     }
@@ -24,7 +28,9 @@ function listar(req, res) {
 // GET /api/reservas/:id
 function obtener(req, res) {
     try {
-        res.json(reservasService.obtenerPorId(obtenerId(req)));
+        const reserva = reservasService.obtenerPorId(obtenerId(req));
+        verificarPropietario(req.usuario, reserva.usuarioCodigo);
+        res.json(reserva);
     } catch (error) {
         manejarError(res, error);
     }
@@ -33,7 +39,13 @@ function obtener(req, res) {
 // POST /api/reservas
 function crear(req, res) {
     try {
-        const datos = req.body ?? {};
+        // El dueño de la reserva sale del token, no del body: así nadie reserva a nombre de otro.
+        // El admin sí puede indicar usuarioCodigo (por ejemplo, para registrar un bloqueo).
+        const datos = { ...(req.body ?? {}) };
+        if (!esAdmin(req.usuario) || datos.usuarioCodigo === undefined) {
+            datos.usuarioCodigo = req.usuario.codigo;
+        }
+
         validarRequeridos(datos, [
             'cantidadEquipos',
             'dia',
@@ -66,20 +78,53 @@ function actualizar(req, res) {
         validarEntero(datos.materiaCodigo, 'materiaCodigo', 1);
         validarEntero(datos.laboratorioCodigo, 'laboratorioCodigo', 1);
 
-        res.json(reservasService.actualizar(obtenerId(req), datos));
+        const id = obtenerId(req);
+        verificarPropietario(req.usuario, reservasService.obtenerPorId(id).usuarioCodigo);
+        res.json(reservasService.actualizar(id, datos));
     } catch (error) {
         manejarError(res, error);
+    }
+}
+
+// Solo se cancelan reservas pendientes o aprobadas que todavía no empiezan
+function validarCancelable(reserva) {
+    if (!['P', 'A'].includes(reserva.estado)) {
+        throw new HttpError(400, 'Solo se pueden cancelar reservas pendientes o aprobadas');
+    }
+    const hora = String(reserva.horaInicio).padStart(2, '0');
+    const inicio = new Date(`${reserva.dia}T${hora}:00:00`);
+    if (inicio <= new Date()) {
+        throw new HttpError(400, 'Solo se pueden cancelar reservas que aún no inician');
     }
 }
 
 // PATCH /api/reservas/:id/estado   
 function cambiarEstado(req, res) {
     try {
-        const datos = req.body ?? {};
+        // El dueño de la reserva sale del token, no del body: así nadie reserva a nombre de otro.
+        // El admin sí puede indicar usuarioCodigo (por ejemplo, para registrar un bloqueo).
+        const datos = { ...(req.body ?? {}) };
+        if (!esAdmin(req.usuario) || datos.usuarioCodigo === undefined) {
+            datos.usuarioCodigo = req.usuario.codigo;
+        }
+
         validarRequeridos(datos, ['estado']);
         validarOpcion(datos.estado, ESTADOS_RESERVA, 'estado');
 
-        res.json(reservasService.cambiarEstado(obtenerId(req), datos.estado));
+        const id = obtenerId(req);
+        const reserva = reservasService.obtenerPorId(id);
+        verificarPropietario(req.usuario, reserva.usuarioCodigo);
+
+        // Aprobar, rechazar o finalizar es del admin; el dueño solo puede cancelar
+        if (!esAdmin(req.usuario) && datos.estado !== 'C') {
+            throw new HttpError(403, 'Solo el administrador puede aprobar, rechazar o finalizar reservas');
+        }
+
+        if (datos.estado === 'C') {
+            validarCancelable(reserva);
+        }
+
+        res.json(reservasService.cambiarEstado(id, datos.estado));
     } catch (error) {
         manejarError(res, error);
     }
