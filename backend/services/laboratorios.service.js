@@ -4,6 +4,7 @@ import { HttpError } from '../utils/errores.js';
 const SELECT_LABORATORIO = `
     SELECT
         lab_codigo AS codigo,
+        lab_nombre AS nombre,
         lab_ubicacion AS ubicacion,
         lab_capacidad AS capacidad,
         lab_estado AS estado,
@@ -12,7 +13,7 @@ const SELECT_LABORATORIO = `
     FROM LAB_LABORATORIOS
 `;
 
-// Filtro x estado
+// Filtro x parámetro ?estado=D
 function obtenerTodos({ estado } = {}) {
     if (estado) {
         return db.prepare(`${SELECT_LABORATORIO} WHERE lab_estado = ? ORDER BY lab_codigo`).all(estado);
@@ -28,23 +29,24 @@ function obtenerPorId(id) {
     return laboratorio;
 }
 
-function crear({ ubicacion, capacidad, estado, software, foto }) {
+function crear({ nombre, ubicacion, capacidad, estado, software, foto }) {
     const resultado = db
         .prepare(`
-            INSERT INTO LAB_LABORATORIOS (lab_ubicacion, lab_capacidad, lab_estado, lab_software, lab_foto)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO LAB_LABORATORIOS (lab_nombre, lab_ubicacion, lab_capacidad, lab_estado, lab_software, lab_foto)
+            VALUES (?, ?, ?, ?, ?, ?)
         `)
-        .run(ubicacion, Number(capacidad), estado ?? 'D', software, foto ?? '');
+        .run(nombre, ubicacion, Number(capacidad), estado ?? 'D', software, foto ?? '');
 
     return obtenerPorId(resultado.lastInsertRowid);
 }
 
-// Actualizar laboratorio
-function actualizar(id, { ubicacion, capacidad, estado, software, foto }) {
+// actualiza los campos
+function actualizar(id, { nombre, ubicacion, capacidad, estado, software, foto }) {
     obtenerPorId(id);
 
     db.prepare(`
         UPDATE LAB_LABORATORIOS SET
+            lab_nombre = COALESCE(?, lab_nombre),
             lab_ubicacion = COALESCE(?, lab_ubicacion),
             lab_capacidad = COALESCE(?, lab_capacidad),
             lab_estado = COALESCE(?, lab_estado),
@@ -52,6 +54,7 @@ function actualizar(id, { ubicacion, capacidad, estado, software, foto }) {
             lab_foto = COALESCE(?, lab_foto)
         WHERE lab_codigo = ?
     `).run(
+        nombre ?? null,
         ubicacion ?? null,
         capacidad !== undefined ? Number(capacidad) : null,
         estado ?? null,

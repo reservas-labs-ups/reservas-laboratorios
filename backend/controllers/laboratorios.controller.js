@@ -26,8 +26,7 @@ function obtener(req, res) {
 function crear(req, res) {
     try {
         const datos = req.body ?? {};
-        validarRequeridos(datos, ['ubicacion', 'capacidad', 'software']);
-        validarEntero(datos.capacidad, 'capacidad', 1);
+        validarRequeridos(datos, ['nombre', 'ubicacion', 'capacidad', 'software']);        validarEntero(datos.capacidad, 'capacidad', 1);
         validarOpcion(datos.estado, ESTADOS_LABORATORIO, 'estado');
 
         res.status(201).json(laboratoriosService.crear(datos));
