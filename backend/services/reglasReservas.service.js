@@ -77,8 +77,25 @@ function validarSinCruces(contexto) {
     }
 }
 
+function validarCapacidad({ dia, horarioCodigo, laboratorioCodigo, equipoCodigo, laboratorio, excluirId }) {
+    if (!equipoCodigo) return;
 
-const reglas = [validarNoPasada, validarLaboratorioDisponible, validarSinBloqueo, validarSinCruces];
+    const { ocupados } = db
+        .prepare(`
+            SELECT COUNT(*) AS ocupados FROM LAB_RESERVAS
+            WHERE res_dia = ? AND hor_codigo = ? AND lab_codigo = ?
+              AND equ_codigo IS NOT NULL
+              AND res_estado IN ${ESTADOS_ACTIVOS}
+              AND res_codigo <> ?
+        `)
+        .get(dia, horarioCodigo, laboratorioCodigo, excluirId);
+
+    if (ocupados >= laboratorio.capacidad) {
+        throw new HttpError(409, 'Sin cupo: el laboratorio ya está lleno en esa franja');
+    }
+}
+
+const reglas = [validarNoPasada, validarLaboratorioDisponible, validarSinBloqueo, validarSinCruces, validarCapacidad];
 
 function validarReserva(datos) {
     const contexto = obtenerContexto(datos);
