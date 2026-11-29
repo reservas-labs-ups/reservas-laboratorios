@@ -3,13 +3,13 @@ import Navbar from "../components/common/Navbar";
 import { Outlet } from "react-router";
 import "./Layout.css";
 
-function EstudianteLayout() {
+function DocenteLayout() {
   return (
     <div className="main-layout">
-      <Sidebar />
+      <Sidebar rol="Docente" />
 
       <div className="user-main">
-        <Navbar />
+        <Navbar rol="Docente" />
 
         <main className="user-content">
           <Outlet />
@@ -19,4 +19,4 @@ function EstudianteLayout() {
   );
 }
 
-export default EstudianteLayout;
+export default DocenteLayout;

@@ -6,14 +6,14 @@ import "./Layout.css";
 function EstudianteLayout() {
   return (
     <div className="main-layout">
-      <Sidebar />
+      <Sidebar rol="Estudiante" />
 
       <div className="user-main">
-        <Navbar />
+        <Navbar rol="Estudiante" />
 
-        <div className="user-content">
+        <main className="user-content">
           <Outlet />
-        </div>
+        </main>
       </div>
     </div>
   );

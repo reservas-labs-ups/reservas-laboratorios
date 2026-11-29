@@ -17,68 +17,36 @@ import "./style/Sidebar.css";
 
 const menus = {
   Admin: [
-    { nombre: "Dashboard", ruta: "/dashboardAdmin", icono: LayoutDashboard },
-    { nombre: "Usuarios", ruta: "/dashboardAdmin/usuarios", icono: Users },
-    {
-      nombre: "Laboratorios",
-      ruta: "/dashboardAdmin/laboratorios",
-      icono: Building2,
-    },
-    {
-      nombre: "Reservas",
-      ruta: "/dashboardAdmin/reservas",
-      icono: CalendarDays,
-    },
-    {
-      nombre: "Incidencias",
-      ruta: "/dashboardAdmin/incidencias",
-      icono: AlertTriangle,
-    },
-    {
-      nombre: "Reportes",
-      ruta: "/dashboardAdmin/reportes",
-      icono: FileBarChart,
-    },
+    { nombre: "Dashboard", ruta: "/admin", icono: LayoutDashboard },
+    { nombre: "Usuarios", ruta: "/admin/usuarios", icono: Users },
+    { nombre: "Laboratorios", ruta: "/admin/laboratorios", icono: Building2 },
+    { nombre: "Reservas", ruta: "/admin/reservas", icono: CalendarDays },
+    { nombre: "Incidencias", ruta: "/admin/incidencias", icono: AlertTriangle },
+    { nombre: "Reportes", ruta: "/admin/reportes", icono: FileBarChart },
   ],
 
   Docente: [
-    { nombre: "Dashboard", ruta: "/dashboardDocente", icono: LayoutDashboard },
-    {
-      nombre: "Laboratorios",
-      ruta: "/dashboardDocente/laboratorios",
-      icono: Building2,
-    },
-    {
-      nombre: "Reservas",
-      ruta: "/dashboardDocente/reservas",
-      icono: CalendarDays,
-    },
+    { nombre: "Dashboard", ruta: "/docente", icono: LayoutDashboard },
+    { nombre: "Laboratorios", ruta: "/docente/laboratorios", icono: Building2 },
+    { nombre: "Reservas", ruta: "/docente/reservas", icono: CalendarDays },
     {
       nombre: "Incidencias",
-      ruta: "/dashboardDocente/incidencias",
+      ruta: "/docente/incidencias",
       icono: AlertTriangle,
     },
   ],
 
   Estudiante: [
-    {
-      nombre: "Dashboard",
-      ruta: "/dashboardEstudiante",
-      icono: LayoutDashboard,
-    },
+    { nombre: "Dashboard", ruta: "/estudiante", icono: LayoutDashboard },
     {
       nombre: "Laboratorios",
-      ruta: "/dashboardEstudiante/laboratorios",
+      ruta: "/estudiante/laboratorios",
       icono: Building2,
     },
-    {
-      nombre: "Reservas",
-      ruta: "/dashboardEstudiante/reservas",
-      icono: CalendarDays,
-    },
+    { nombre: "Reservas", ruta: "/estudiante/reservas", icono: CalendarDays },
     {
       nombre: "Incidencias",
-      ruta: "/dashboardEstudiante/incidencias",
+      ruta: "/estudiante/incidencias",
       icono: AlertTriangle,
     },
   ],
