@@ -1,13 +1,11 @@
 import * as horariosService from '../services/horarios.service.js';
 import { manejarError } from '../utils/errores.js';
-import { obtenerId, validarRequeridos, validarOpcion, validarEntero } from '../utils/validaciones.js';
-import { TIPOS_HORARIO } from '../utils/constantes.js';
+import { obtenerId, validarRequeridos, validarEntero } from '../utils/validaciones.js';
 
-// GET /api/horarios?tipo=L
+// GET /api/horarios
 function listar(req, res) {
     try {
-        validarOpcion(req.query.tipo, TIPOS_HORARIO, 'tipo');
-        res.json(horariosService.obtenerTodos(req.query));
+        res.json(horariosService.obtenerTodos());
     } catch (error) {
         manejarError(res, error);
     }
@@ -29,7 +27,6 @@ function crear(req, res) {
         validarRequeridos(datos, ['horaInicio', 'horaFinal']);
         validarEntero(datos.horaInicio, 'horaInicio');
         validarEntero(datos.horaFinal, 'horaFinal');
-        validarOpcion(datos.tipo, TIPOS_HORARIO, 'tipo');
 
         res.status(201).json(horariosService.crear(datos));
     } catch (error) {
@@ -43,7 +40,6 @@ function actualizar(req, res) {
         const datos = req.body ?? {};
         validarEntero(datos.horaInicio, 'horaInicio');
         validarEntero(datos.horaFinal, 'horaFinal');
-        validarOpcion(datos.tipo, TIPOS_HORARIO, 'tipo');
 
         res.json(horariosService.actualizar(obtenerId(req), datos));
     } catch (error) {

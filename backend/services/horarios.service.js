@@ -5,16 +5,11 @@ const SELECT_HORARIO = `
     SELECT
         hor_codigo AS codigo,
         hor_hora_inicio AS horaInicio,
-        hor_hora_final AS horaFinal,
-        hor_tipo AS tipo
+        hor_hora_final AS horaFinal
     FROM LAB_HORARIOS
 `;
 
-// filtro x tipo
-function obtenerTodos({ tipo } = {}) {
-    if (tipo) {
-        return db.prepare(`${SELECT_HORARIO} WHERE hor_tipo = ? ORDER BY hor_hora_inicio`).all(tipo);
-    }
+function obtenerTodos() {
     return db.prepare(`${SELECT_HORARIO} ORDER BY hor_hora_inicio`).all();
 }
 
@@ -26,7 +21,7 @@ function obtenerPorId(id) {
     return horario;
 }
 
-// hora fin no debe ser la de inicio
+// hora no puede ser mayor o igual a hora fin
 function validarRango(horaInicio, horaFinal) {
     if (horaInicio >= horaFinal) {
         throw new HttpError(400, 'La hora de inicio debe ser menor que la hora final');
@@ -36,31 +31,26 @@ function validarRango(horaInicio, horaFinal) {
     }
 }
 
-function crear({ horaInicio, horaFinal, tipo }) {
+function crear({ horaInicio, horaFinal }) {
     validarRango(Number(horaInicio), Number(horaFinal));
 
     const resultado = db
-        .prepare('INSERT INTO LAB_HORARIOS (hor_hora_inicio, hor_hora_final, hor_tipo) VALUES (?, ?, ?)')
-        .run(Number(horaInicio), Number(horaFinal), tipo ?? 'L');
+        .prepare('INSERT INTO LAB_HORARIOS (hor_hora_inicio, hor_hora_final) VALUES (?, ?)')
+        .run(Number(horaInicio), Number(horaFinal));
 
     return obtenerPorId(resultado.lastInsertRowid);
 }
 
-function actualizar(id, { horaInicio, horaFinal, tipo }) {
+function actualizar(id, { horaInicio, horaFinal }) {
     const actual = obtenerPorId(id);
 
-    // Validar rango anterior ocn el nuevo
+// valida lo nuevo con lo actual
     const nuevoInicio = horaInicio !== undefined ? Number(horaInicio) : actual.horaInicio;
     const nuevoFinal = horaFinal !== undefined ? Number(horaFinal) : actual.horaFinal;
     validarRango(nuevoInicio, nuevoFinal);
 
-    db.prepare(`
-        UPDATE LAB_HORARIOS SET
-            hor_hora_inicio = ?,
-            hor_hora_final = ?,
-            hor_tipo = COALESCE(?, hor_tipo)
-        WHERE hor_codigo = ?
-    `).run(nuevoInicio, nuevoFinal, tipo ?? null, id);
+    db.prepare('UPDATE LAB_HORARIOS SET hor_hora_inicio = ?, hor_hora_final = ? WHERE hor_codigo = ?')
+        .run(nuevoInicio, nuevoFinal, id);
 
     return obtenerPorId(id);
 }
