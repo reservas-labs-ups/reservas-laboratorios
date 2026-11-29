@@ -6,6 +6,9 @@
   padding: 20px 30px;
   background-color: var(--admin-sidebar);
   border-bottom: 1px solid var(--admin-border);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
 }
 
 .navbar-titulo {
@@ -43,16 +46,40 @@
   color: var(--admin-text);
   cursor: pointer;
   transition:
-    background 0.2s,
+    background-color 0.2s,
     color 0.2s;
 }
 
 #navbar-btn-notification:hover {
-  background-color: var(--admin-background-second);
+  background-color: var(--admin-background);
   color: var(--admin-primary);
 }
 
 #navbar-btn-notification svg {
   width: 22px;
   height: 22px;
+}
+
+/* Docente */
+
+.navbar-main[data-rol="Docente"] {
+  background-color: var(--docente-sidebar);
+  border-bottom-color: var(--docente-secondary);
+}
+
+.navbar-main[data-rol="Docente"] #navbar-btn-notification:hover {
+  background-color: var(--docente-background);
+  color: var(--docente-primary);
+}
+
+/* Estudiante */
+
+.navbar-main[data-rol="Estudiante"] {
+  background-color: var(--estudiante-sidebar);
+  border-bottom: 4px solid var(--estudiante-accent);
+}
+
+.navbar-main[data-rol="Estudiante"] #navbar-btn-notification:hover {
+  background-color: var(--estudiante-background);
+  color: var(--estudiante-primary);
 }
