@@ -26,7 +26,28 @@ function validarNoPasada({ dia, horario }) {
     }
 }
 
-const reglas = [validarNoPasada];
+function validarLaboratorioDisponible({ laboratorio }) {
+    if (laboratorio.estado === 'M') {
+        throw new HttpError(409, 'El laboratorio está en mantenimiento');
+    }
+}
+
+function validarSinBloqueo({ dia, laboratorioCodigo, horarioCodigo }) {
+    const bloqueo = db
+        .prepare(`
+            SELECT blo_motivo AS motivo
+            FROM LAB_BLOQUEOS
+            WHERE blo_fecha = ?
+              AND (lab_codigo = ? OR lab_codigo IS NULL)
+              AND (hor_codigo = ? OR hor_codigo IS NULL)
+        `)
+        .get(dia, laboratorioCodigo, horarioCodigo);
+
+    if (bloqueo) {
+        throw new HttpError(409, `La franja está bloqueada: ${bloqueo.motivo}`);
+    }
+}
+const reglas = [validarNoPasada, validarLaboratorioDisponible, validarSinBloqueo];
 
 function validarReserva(datos) {
     const contexto = obtenerContexto(datos);
