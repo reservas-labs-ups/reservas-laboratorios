@@ -1,8 +1,12 @@
 import { Router } from 'express';
-import { listarUsuarios } from '../controllers/usuarios.controller.js';
+import * as controller from '../controllers/usuarios.controller.js';
 
 const router = Router();
 
-router.get('/', listarUsuarios);
+router.get('/', controller.listar);
+router.get('/:id', controller.obtener);
+router.post('/', controller.crear);
+router.put('/:id', controller.actualizar);
+router.delete('/:id', controller.eliminar);
 
 export default router;
