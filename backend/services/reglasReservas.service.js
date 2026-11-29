@@ -122,6 +122,17 @@ function validarSinLaboratorioCompletoAprobado({ dia, horarioCodigo, laboratorio
     }
 }
 
+function validarCancelable(reserva) {
+    if (!['P', 'A'].includes(reserva.estado)) {
+        throw new HttpError(400, 'Solo se pueden cancelar reservas pendientes o aprobadas');
+    }
+    const hora = String(reserva.horaInicio).padStart(2, '0');
+    const inicio = new Date(`${reserva.dia}T${hora}:00:00`);
+    if (inicio <= new Date()) {
+        throw new HttpError(400, 'Solo se pueden cancelar reservas que aún no inician');
+    }
+}
+
 const reglas = [
     validarNoPasada,
     validarLaboratorioDisponible,
@@ -139,4 +150,4 @@ function validarReserva(datos) {
     }
 }
 
-export { validarReserva };
+export { validarReserva, validarCancelable };
