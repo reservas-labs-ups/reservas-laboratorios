@@ -9,8 +9,7 @@ import reservasRoutes from '../routes/reservas.routes.js';
 import laboratoriosRoutes from '../routes/laboratorios.routes.js';
 import equiposRoutes from '../routes/equipos.routes.js';
 import horariosRoutes from '../routes/horarios.routes.js';
-// import materiasRoutes from '../routes/materias.routes.js';
-// import incidenciasRoutes from '../routes/incidencias.routes.js';
+import bloqueosRoutes from '../routes/bloqueos.routes.js';
 
 import notificacionesRoutes from '../routes/notificaciones.routes.js';
 
@@ -31,9 +30,7 @@ app.use('/api/reservas', reservasRoutes);
 app.use('/api/laboratorios', laboratoriosRoutes);
 app.use('/api/equipos', equiposRoutes);
 app.use('/api/horarios', horariosRoutes);
-
-// app.use('/api/materias', materiasRoutes);
-// app.use('/api/incidencias', incidenciasRoutes);
+app.use('/api/bloqueos', bloqueosRoutes);
 
 app.use('/api/notificaciones', notificacionesRoutes);
 
