@@ -9,8 +9,9 @@ import horariosRoutes from '../routes/horarios.routes.js';
 import materiasRoutes from '../routes/materias.routes.js';
 import reservasRoutes from '../routes/reservas.routes.js';
 import incidenciasRoutes from '../routes/incidencias.routes.js';
-import notificacionesRoutes from '../routes/notificaciones.routes.js';
 */
+import notificacionesRoutes from '../routes/notificaciones.routes.js';
+
 
 const app = express();
 
@@ -29,8 +30,9 @@ app.use('/api/horarios', horariosRoutes);
 app.use('/api/materias', materiasRoutes);
 app.use('/api/reservas', reservasRoutes);
 app.use('/api/incidencias', incidenciasRoutes);
-app.use('/api/notificaciones', notificacionesRoutes);
 */
+app.use('/api/notificaciones', notificacionesRoutes);
+
 
 // Ruta no encontrada
 app.use((req, res) => {
