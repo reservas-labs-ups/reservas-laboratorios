@@ -36,8 +36,31 @@
 }
 
 .sidebar-nav {
+  display: flex;
+  flex-direction: column;
   flex: 1;
+  gap: 10px;
   margin-top: 30px;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  color: white;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  transition: background 0.2s;
+}
+
+.sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-nav a[aria-current="page"] {
+  background: var(--admin-primary);
 }
 
 .sidebar-footer {
