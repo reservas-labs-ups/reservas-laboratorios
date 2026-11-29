@@ -29,7 +29,18 @@ const SELECT_RESERVA = `
     JOIN LAB_LABORATORIOS l ON l.lab_codigo = r.lab_codigo
 `;
 
+function finalizarVencidas() {
+    db.prepare(`
+        UPDATE LAB_RESERVAS SET res_estado = 'F'
+        WHERE res_estado = 'A'
+          AND res_dia || ' ' || printf('%02d:00:00', (
+                SELECT hor_hora_final FROM LAB_HORARIOS h WHERE h.hor_codigo = LAB_RESERVAS.hor_codigo
+              )) <= datetime('now', 'localtime')
+    `).run();
+}
+
 function obtenerTodas({ usuario, laboratorio, estado, dia } = {}) {
+    finalizarVencidas();
     const condiciones = [];
     const valores = [];
 
@@ -55,6 +66,7 @@ function obtenerTodas({ usuario, laboratorio, estado, dia } = {}) {
 }
 
 function obtenerPorId(id) {
+    finalizarVencidas();
     const reserva = db.prepare(`${SELECT_RESERVA} WHERE r.res_codigo = ?`).get(id);
     if (!reserva) {
         throw new HttpError(404, 'Reserva no encontrada');
