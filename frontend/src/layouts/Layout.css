@@ -1,9 +1,16 @@
 .main-layout {
   display: grid;
   grid-template-columns: 240px 1fr;
+  min-height: 100vh;
 }
 
 .user-main {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+}
+
+.user-content {
+  flex: 1;
+  min-width: 0;
 }
