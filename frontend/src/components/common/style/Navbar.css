@@ -4,7 +4,7 @@
   justify-content: space-between;
   width: 100%;
   padding: 20px 30px;
-  background-color: var(--admin-surface);
+  background-color: var(--admin-sidebar);
   border-bottom: 1px solid var(--admin-border);
 }
 
@@ -18,12 +18,12 @@
   margin: 0;
   font-size: 24px;
   font-weight: 700;
-  color: var(--admin-text);
+  color: var(--admin-surface);
 }
 
 .navbar-titulo span {
   font-size: 14px;
-  color: var(--color-text-secondary);
+  color: var(--admin-surface);
 }
 
 .navbar-notification {
@@ -48,7 +48,7 @@
 }
 
 #navbar-btn-notification:hover {
-  background-color: var(--admin-background);
+  background-color: var(--admin-background-second);
   color: var(--admin-primary);
 }
 
