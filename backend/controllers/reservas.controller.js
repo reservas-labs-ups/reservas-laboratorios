@@ -87,7 +87,6 @@ function actualizar(req, res) {
     }
 }
 
-// Solo se cancelan reservas pendientes o aprobadas que todavía no empiezan
 function validarCancelable(reserva) {
     if (!['P', 'A'].includes(reserva.estado)) {
         throw new HttpError(400, 'Solo se pueden cancelar reservas pendientes o aprobadas');
@@ -102,8 +101,7 @@ function validarCancelable(reserva) {
 // PATCH /api/reservas/:id/estado   
 function cambiarEstado(req, res) {
     try {
-        // El dueño de la reserva sale del token, no del body: así nadie reserva a nombre de otro.
-        // El admin sí puede indicar usuarioCodigo (por ejemplo, para registrar un bloqueo).
+
         const datos = { ...(req.body ?? {}) };
         if (!esAdmin(req.usuario) || datos.usuarioCodigo === undefined) {
             datos.usuarioCodigo = req.usuario.codigo;
@@ -116,7 +114,6 @@ function cambiarEstado(req, res) {
         const reserva = reservasService.obtenerPorId(id);
         verificarPropietario(req.usuario, reserva.usuarioCodigo);
 
-        // Aprobar, rechazar o finalizar es del admin; el dueño solo puede cancelar
         if (!esAdmin(req.usuario) && datos.estado !== 'C') {
             throw new HttpError(403, 'Solo el administrador puede aprobar, rechazar o finalizar reservas');
         }
@@ -126,6 +123,26 @@ function cambiarEstado(req, res) {
         }
 
         res.json(reservasService.cambiarEstado(id, datos.estado));
+    } catch (error) {
+        manejarError(res, error);
+    }
+}
+
+// PATCH /api/reservas/:id/aprobar   body opcional: { "mensaje": "..." }
+function aprobar(req, res) {
+    try {
+        res.json(reservasService.responderSolicitud(obtenerId(req), 'A', req.body?.mensaje));
+    } catch (error) {
+        manejarError(res, error);
+    }
+}
+
+// PATCH /api/reservas/:id/rechazar
+function rechazar(req, res) {
+    try {
+        const datos = req.body ?? {};
+        validarRequeridos(datos, ['mensaje']);
+        res.json(reservasService.responderSolicitud(obtenerId(req), 'R', datos.mensaje));
     } catch (error) {
         manejarError(res, error);
     }
@@ -141,4 +158,4 @@ function eliminar(req, res) {
     }
 }
 
-export { listar, obtener, crear, actualizar, cambiarEstado, eliminar };
+export { listar, obtener, crear, actualizar, cambiarEstado, aprobar, rechazar, eliminar };
