@@ -136,6 +136,35 @@ function actualizar(id, { cantidadEquipos, dia, motivo, horarioCodigo, materiaCo
     return obtenerPorId(id);
 }
 
+function responderSolicitud(id, estado, mensaje) {
+    const reserva = obtenerPorId(id);
+    if (reserva.estado !== 'P') {
+        throw new HttpError(400, 'Solo se pueden aprobar o rechazar reservas pendientes');
+    }
+
+    if (estado === 'A') {
+        validarReserva({
+            dia: reserva.dia,
+            horarioCodigo: reserva.horarioCodigo,
+            usuarioCodigo: reserva.usuarioCodigo,
+            laboratorioCodigo: reserva.laboratorioCodigo,
+            equipoCodigo: reserva.equipoCodigo,
+            excluirId: id,
+        });
+    }
+
+    db.prepare('UPDATE LAB_RESERVAS SET res_estado = ?, res_mensaje = ? WHERE res_codigo = ?')
+        .run(estado, mensaje ?? null, id);
+
+    const resultado = estado === 'A' ? 'aprobada' : 'rechazada';
+    notificacionesService.crear({
+        usuarioCodigo: reserva.usuarioCodigo,
+        mensaje: `Su reserva de ${reserva.laboratorio} para el ${reserva.dia} fue ${resultado}${mensaje ? `: ${mensaje}` : ''}`,
+    });
+
+    return obtenerPorId(id);
+}
+
 function cambiarEstado(id, estado) {
     obtenerPorId(id);
     db.prepare('UPDATE LAB_RESERVAS SET res_estado = ? WHERE res_codigo = ?').run(estado, id);
@@ -147,4 +176,4 @@ function eliminar(id) {
     db.prepare('DELETE FROM LAB_RESERVAS WHERE res_codigo = ?').run(id);
 }
 
-export { obtenerTodas, obtenerPorId, crear, actualizar, cambiarEstado, eliminar };
+export { obtenerTodas, obtenerPorId, crear, actualizar, responderSolicitud, cambiarEstado, eliminar };
