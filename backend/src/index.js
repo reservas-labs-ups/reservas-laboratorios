@@ -1,16 +1,19 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 
 import usuariosRoutes from '../routes/usuarios.routes.js';
-/*
+import authRoutes from '../routes/auth.routes.js';
+import reservasRoutes from '../routes/reservas.routes.js';
+
 import laboratoriosRoutes from '../routes/laboratorios.routes.js';
 import equiposRoutes from '../routes/equipos.routes.js';
-import horariosRoutes from '../routes/horarios.routes.js';
-import materiasRoutes from '../routes/materias.routes.js';
-import reservasRoutes from '../routes/reservas.routes.js';
-import incidenciasRoutes from '../routes/incidencias.routes.js';
+// import horariosRoutes from '../routes/horarios.routes.js';
+// import materiasRoutes from '../routes/materias.routes.js';
+// import incidenciasRoutes from '../routes/incidencias.routes.js';
+
 import notificacionesRoutes from '../routes/notificaciones.routes.js';
-*/
+
 
 const app = express();
 
@@ -22,22 +25,24 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/usuarios', usuariosRoutes);
-/*
+app.use('/api/auth', authRoutes);
+app.use('/api/reservas', reservasRoutes);
+
 app.use('/api/laboratorios', laboratoriosRoutes);
 app.use('/api/equipos', equiposRoutes);
-app.use('/api/horarios', horariosRoutes);
-app.use('/api/materias', materiasRoutes);
-app.use('/api/reservas', reservasRoutes);
-app.use('/api/incidencias', incidenciasRoutes);
+
+// app.use('/api/horarios', horariosRoutes);
+// app.use('/api/materias', materiasRoutes);
+// app.use('/api/incidencias', incidenciasRoutes);
+
 app.use('/api/notificaciones', notificacionesRoutes);
-*/
 
 // Ruta no encontrada
 app.use((req, res) => {
     res.status(404).json({ error: `No existe la ruta ${req.method} ${req.originalUrl}` });
 });
 
-// Errores no controlados (por ejemplo, un JSON mal formado en el body)
+// Manejo de errores
 app.use((error, req, res, next) => {
     if (error.type === 'entity.parse.failed') {
         return res.status(400).json({ error: 'El cuerpo de la petición no es un JSON válido' });

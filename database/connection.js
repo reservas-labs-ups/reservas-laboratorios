@@ -4,7 +4,7 @@
     import { fileURLToPath } from 'node:url';
 
     const __dirname = path.dirname(fileURLToPath(import.meta.url));
-    const dbPath = path.join(__dirname, 'app.db');
+    const dbPath = path.resolve(__dirname, process.env.DB_PATH || 'app.db');
     const schemaPath = path.join(__dirname, 'schema.sql');
 
     const db = new DatabaseSync(dbPath);

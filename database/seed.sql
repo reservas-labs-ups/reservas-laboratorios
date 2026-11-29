@@ -27,13 +27,13 @@ INSERT INTO LAB_MATERIAS (mat_nombre) VALUES
 
 -- A = administrador, D = docente, E = estudiante
 INSERT INTO LAB_USUARIOS (usu_cedula, usu_nombre, usu_username, usu_contrasenia, usu_rol) VALUES
-('0102030405', 'Carlos Mendoza', 'cmendoza', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'A'),
-('0103040506', 'Elena Rivas', 'erivas', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'A'),
-('0104050607', 'Ing. Roberto Salazar', 'rsalazar', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'D'),
-('0105060708', 'Mgs. Lucia Andrade', 'landrade', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'D'),
-('0106070809', 'Mateo Villavicencio', 'mvillavicencio', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'E'),
-('0107080910', 'Sofia Pesantez', 'spesantez', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'E'),
-('0108091011', 'Diego Cordero', 'dcordero', '$2y$10$IysdEPrAquADNKsDTA76oOrE9n2qJDa2m9DzUu5DQN0FtI7SLp.iq', 'E');
+('0102030405', 'Carlos Mendoza', 'cmendoza', '$2b$10$COjCRLfMeoKuCoFLCk..cuaVqrN8WQmqW3Jk3wAaj2gs44Kn2QdJO', 'A'),
+('0103040506', 'Elena Rivas', 'erivas', '$2b$10$COjCRLfMeoKuCoFLCk..cuaVqrN8WQmqW3Jk3wAaj2gs44Kn2QdJO', 'A'),
+('0104050607', 'Ing. Roberto Salazar', 'rsalazar', '$2b$10$COjCRLfMeoKuCoFLCk..cuaVqrN8WQmqW3Jk3wAaj2gs44Kn2QdJO', 'D'),
+('0105060708', 'Mgs. Lucia Andrade', 'landrade', '$2b$10$COjCRLfMeoKuCoFLCk..cuaVqrN8WQmqW3Jk3wAaj2gs44Kn2QdJO', 'D'),
+('0106070809', 'Mateo Villavicencio', 'mvillavicencio', '$2b$10$COjCRLfMeoKuCoFLCk..cuaVqrN8WQmqW3Jk3wAaj2gs44Kn2QdJO', 'E'),
+('0107080910', 'Sofia Pesantez', 'spesantez', '$2b$10$COjCRLfMeoKuCoFLCk..cuaVqrN8WQmqW3Jk3wAaj2gs44Kn2QdJO', 'E'),
+('0108091011', 'Diego Cordero', 'dcordero', '$2b$10$COjCRLfMeoKuCoFLCk..cuaVqrN8WQmqW3Jk3wAaj2gs44Kn2QdJO', 'E');
 
 -- Estados: D = disponible, M = en mantenimiento
 INSERT INTO LAB_EQUIPOS (equ_tipo, equ_estado, lab_codigo) VALUES

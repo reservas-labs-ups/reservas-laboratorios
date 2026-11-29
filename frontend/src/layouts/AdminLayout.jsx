@@ -6,7 +6,7 @@ import "./Layout.css";
 function AdminLayout() {
   return (
     <div className="main-layout">
-      <Sidebar rol="Admin" />
+      <Sidebar />
 
       <div className="user-main">
         <Navbar />
