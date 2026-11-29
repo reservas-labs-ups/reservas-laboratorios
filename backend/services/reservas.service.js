@@ -1,5 +1,6 @@
 import db from '../../database/connection.js';
 import { HttpError } from '../utils/errores.js';
+import { validarReserva } from './reglasReservas.service.js';
 
 const SELECT_RESERVA = `
     SELECT
@@ -8,6 +9,8 @@ const SELECT_RESERVA = `
         r.res_cantidad_equipos AS cantidadEquipos,
         r.res_dia AS dia,
         r.res_motivo AS motivo,
+        r.res_mensaje AS mensaje,
+        r.equ_codigo AS equipoCodigo,
         r.hor_codigo AS horarioCodigo,
         h.hor_hora_inicio AS horaInicio,
         h.hor_hora_final AS horaFinal,
@@ -59,6 +62,9 @@ function obtenerPorId(id) {
 }
 
 function crear({ cantidadEquipos, dia, motivo, horarioCodigo, usuarioCodigo, materiaCodigo, laboratorioCodigo }) {
+    
+    validarReserva({ dia, horarioCodigo, usuarioCodigo, laboratorioCodigo });
+    
     const resultado = db
         .prepare(`
             INSERT INTO LAB_RESERVAS
@@ -79,7 +85,16 @@ function crear({ cantidadEquipos, dia, motivo, horarioCodigo, usuarioCodigo, mat
 }
 
 function actualizar(id, { cantidadEquipos, dia, motivo, horarioCodigo, materiaCodigo, laboratorioCodigo }) {
-    obtenerPorId(id);
+    
+    const actual = obtenerPorId(id);
+    validarReserva({
+        dia: dia ?? actual.dia,
+        usuarioCodigo: actual.usuarioCodigo,
+        laboratorioCodigo: laboratorioCodigo ?? actual.laboratorioCodigo,
+        horarioCodigo: horarioCodigo ?? actual.horarioCodigo,
+        equipoCodigo: actual.equipoCodigo,
+        excluirId: id,
+    });
 
     const aNumero = (valor) => (valor !== undefined ? Number(valor) : null);
 
