@@ -1,8 +1,50 @@
+import {useState, useEffect} from 'react'
 import { PcCase, Monitor, Calendar, TriangleAlert } from "lucide-react";
 import { Link } from "react-router";
+import {obtenerIncidencias} from '../../services/incidenciaService.js'
 import "./style/dashboard.css";
 
 function DashboardAdmin() {
+
+  const [incidencias, setIncidencias] = useState([]);
+  const [incidenciasPendientes, setIncidenciasPendientes] = useState([]);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+
+    async function obtIncidencias(){
+        try{
+          const datos = await obtenerIncidencias();
+          const filtradas = datos.filter((dato) => dato.estado !== "A");
+          setIncidenciasPendientes(datos.filter((dato) => dato.estado === "P"));
+          setIncidencias(filtradas);
+        }catch(error){
+          setError(error.message);
+        }
+    }
+
+    obtIncidencias();
+
+  },[]);
+
+  function cambiarEstadoANombre(estado){
+    if (estado === 'P'){
+      return 'Pendiente';
+    }else{
+      return 'En Revisión';
+    }
+  };
+
+  function setClaseEstadoIncidencia(estado){
+    if (estado === 'P'){
+      return 'estado-incidencia pendiente';
+    }else{
+      return 'estado-incidencia revision';
+    }
+  }
+
+  if (error) return <p>Error: {error}</p>;
+
   return (
     <section className="dashboard-admin">
       <section className="dashboard-resumen">
@@ -49,8 +91,8 @@ function DashboardAdmin() {
 
           <div className="desc-resumen-card">
             <h1>Incidencias</h1>
-            <h2>3</h2>
-            <span>Pendientes: 2</span>
+            <h2>{incidencias.length}</h2>
+            <span>Pendientes: {incidenciasPendientes.length}</span>
           </div>
         </aside>
       </section>
@@ -157,38 +199,20 @@ function DashboardAdmin() {
           </thead>
 
           <tbody>
-            <tr>
-              <td>INC-043</td>
-              <td>PC-14</td>
-              <td>Lab. 2 – Redes</td>
-              <td>No enciende.</td>
-              <td>Hoy, 12:30</td>
-              <td>
-                <span className="estado-incidencia pendiente">Pendiente</span>
-              </td>
-            </tr>
 
-            <tr>
-              <td>INC-042</td>
-              <td>PC-07</td>
-              <td>Lab. 1 – Base de Datos</td>
-              <td>Teclado dañado (varias teclas no responden).</td>
-              <td>Hoy, 10:15</td>
-              <td>
-                <span className="estado-incidencia proceso">En proceso</span>
-              </td>
-            </tr>
+            {incidencias.map((i) => (
+              <tr>
+                <td>{i.codigo}</td>
+                <td>{i.equipo}</td>
+                <td>{i.laboratorio}</td>
+                <td>{i.descripcion}</td>
+                <td>{i.fecha}</td>
+                <td>
+                  <span className={setClaseEstadoIncidencia(i.estado)}>{cambiarEstadoANombre(i.estado)}</span>
+                </td>
+              </tr>
+            ))}
 
-            <tr>
-              <td>INC-041</td>
-              <td>Monitor-03</td>
-              <td>Lab. 3 – Programación</td>
-              <td>Presenta fallas de imagen (parpadeo).</td>
-              <td>Ayer, 16:20</td>
-              <td>
-                <span className="estado-incidencia pendiente">Pendiente</span>
-              </td>
-            </tr>
           </tbody>
         </table>
       </section>
