@@ -12,7 +12,7 @@ import horariosRoutes from '../routes/horarios.routes.js';
 import bloqueosRoutes from '../routes/bloqueos.routes.js';
 import notificacionesRoutes from '../routes/notificaciones.routes.js';
 import incidenciasRoutes from '../routes/incidencias.routes.js';
-
+import reportesRoutes from '../routes/reportes.routes.js';
 
 const app = express();
 
@@ -32,6 +32,7 @@ app.use('/api/equipos', equiposRoutes);
 app.use('/api/horarios', horariosRoutes);
 app.use('/api/bloqueos', bloqueosRoutes);
 app.use('/api/incidencias', incidenciasRoutes);
+app.use('/api/reportes', reportesRoutes);
 
 app.use('/api/notificaciones', notificacionesRoutes);
 
