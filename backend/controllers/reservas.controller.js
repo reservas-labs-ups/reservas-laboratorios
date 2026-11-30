@@ -94,18 +94,7 @@ function actualizar(req, res) {
     }
 }
 
-function validarCancelable(reserva) {
-    if (!['P', 'A'].includes(reserva.estado)) {
-        throw new HttpError(400, 'Solo se pueden cancelar reservas pendientes o aprobadas');
-    }
-    const hora = String(reserva.horaInicio).padStart(2, '0');
-    const inicio = new Date(`${reserva.dia}T${hora}:00:00`);
-    if (inicio <= new Date()) {
-        throw new HttpError(400, 'Solo se pueden cancelar reservas que aún no inician');
-    }
-}
-
-// PATCH /api/reservas/:id/estado   
+// PATCH /api/reservas/:id/estado
 function cambiarEstado(req, res) {
     try {
 
