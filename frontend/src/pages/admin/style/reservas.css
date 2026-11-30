@@ -1,0 +1,44 @@
+/* Encabezado de página */
+.dashboard-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dashboard-page-header h1,
+.dashboard-page-header p {
+  margin: 0;
+}
+
+.dashboard-page-header h1 {
+  font-size: 24px;
+}
+
+.dashboard-page-header p {
+  color: var(--admin-text);
+  font-size: 14px;
+}
+
+/* Estados de reservas */
+.estado-reserva {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estado-reserva.pendiente {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.estado-reserva.aprobada {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.estado-reserva.rechazada {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
