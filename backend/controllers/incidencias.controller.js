@@ -1,7 +1,7 @@
 import * as incidenciasService from '../services/incidencias.service.js';
-import { manejarError } from '../utils/errores.js';
+import { HttpError, manejarError } from '../utils/errores.js';
 import { obtenerId, validarRequeridos, validarOpcion, validarEntero } from '../utils/validaciones.js';
-import { PRIORIDADES_INCIDENCIA, ESTADOS_INCIDENCIA } from '../utils/constantes.js';
+import { PRIORIDADES_INCIDENCIA, ESTADOS_INCIDENCIA, ESTADOS_EQUIPO } from '../utils/constantes.js';
 import { esAdmin, verificarPropietario } from '../utils/permisos.js';
 
 // GET /api/incidencias?estado=P&prioridad=A
@@ -44,4 +44,20 @@ function crear(req, res) {
     }
 }
 
-export { listar, obtener, crear };
+// PATCH /api/incidencias/:id
+function gestionar(req, res) {
+    try {
+        const datos = req.body ?? {};
+        if (!datos.estado && !datos.estadoEquipo) {
+            throw new HttpError(400, 'Debe enviar estado o estadoEquipo');
+        }
+        validarOpcion(datos.estado, ESTADOS_INCIDENCIA, 'estado');
+        validarOpcion(datos.estadoEquipo, ESTADOS_EQUIPO, 'estadoEquipo');
+
+        res.json(incidenciasService.gestionar(obtenerId(req), datos));
+    } catch (error) {
+        manejarError(res, error);
+    }
+}
+
+export { listar, obtener, crear, gestionar };
