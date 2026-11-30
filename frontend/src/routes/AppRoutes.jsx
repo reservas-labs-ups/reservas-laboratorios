@@ -15,10 +15,16 @@ import DashboardAdmin from "../pages/admin/DashboardAdmin.jsx";
 import DashboardDocente from "../pages/docente/DashboardDocente.jsx";
 import DashboardEstudiante from "../pages/estudiante/DashboardEstudiante.jsx";
 
+import ReservasAdmin from "../pages/admin/Reservas.jsx";
+
 function RutaLogin() {
   const { usuario, cargando } = useAuth();
   if (cargando) return <p className="estado-sesion">Verificando sesión…</p>;
-  return usuario ? <Navigate to={RUTA_INICIO[usuario.rol]} replace /> : <Login />;
+  return usuario ? (
+    <Navigate to={RUTA_INICIO[usuario.rol]} replace />
+  ) : (
+    <Login />
+  );
 }
 
 function AppRoutes() {
@@ -29,6 +35,7 @@ function AppRoutes() {
       <Route element={<ProtectedRoute rolesPermitidos={[ROLES.ADMIN]} />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<DashboardAdmin />} />
+          <Route path="reservas" element={<ReservasAdmin />} />
         </Route>
       </Route>
 
