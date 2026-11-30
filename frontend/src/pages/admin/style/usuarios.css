@@ -1,3 +1,24 @@
+/* Encabezado de página */
+.dashboard-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dashboard-page-header h1,
+.dashboard-page-header p {
+  margin: 0;
+}
+
+.dashboard-page-header h1 {
+  font-size: 24px;
+}
+
+.dashboard-page-header p {
+  color: var(--admin-text);
+  font-size: 14px;
+}
+
 /* Tabla de usuarios */
 .dashboard-usuarios {
   display: flex;
@@ -41,13 +62,13 @@
 }
 
 .etiqueta-rol.administrador {
-  background-color: #ede9fe;
-  color: #6d28d9;
+  background-color: #f3f4f6;
+  color: #4b5563;
 }
 
 .etiqueta-rol.estudiante {
-  background-color: #dbeafe;
-  color: #1d4ed8;
+  background-color: #eff6ff;
+  color: #5276a5;
 }
 
 .etiqueta-rol.docente {
@@ -116,24 +137,24 @@
 }
 
 .btn-icono-usuario.editar {
-  color: #1d4ed8;
+  color: var(--admin-primary);
 }
 
 .btn-icono-usuario.editar:hover {
-  background: #dbeafe;
+  background: var(--admin-background);
 }
 
 .btn-icono-usuario.eliminar {
-  color: #dc2626;
+  color: #b45353;
 }
 
 .btn-icono-usuario.eliminar:hover {
-  background: #fee2e2;
+  background: #fef2f2;
 }
 
 .usuarios-error {
   margin: 0;
-  color: #b91c1c;
+  color: #b45353;
   font-size: 14px;
 }
 

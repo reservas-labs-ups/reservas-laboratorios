@@ -1,3 +1,4 @@
+/* Encabezado de página */
 .dashboard-page-header h1,
 .dashboard-page-header p {
   margin: 0;
@@ -98,19 +99,19 @@
 }
 
 .btn-icono-laboratorio.editar {
-  color: #1d4ed8;
+  color: var(--admin-primary);
 }
 
 .btn-icono-laboratorio.editar:hover {
-  background: #dbeafe;
+  background: var(--admin-background);
 }
 
 .btn-icono-laboratorio.eliminar {
-  color: #dc2626;
+  color: #b45353;
 }
 
 .btn-icono-laboratorio.eliminar:hover {
-  background: #fee2e2;
+  background: #fef2f2;
 }
 
 .miniatura-laboratorio,
@@ -140,23 +141,23 @@
 }
 
 .etiqueta-estado-laboratorio.disponible {
-  background: #dcfce7;
+  background-color: #dcfce7;
   color: #166534;
 }
 
 .etiqueta-estado-laboratorio.mantenimiento {
-  background: #fff3cd;
-  color: #856404;
+  background-color: #fef3c7;
+  color: #a16207;
 }
 
 .etiqueta-estado-laboratorio.desconocido {
-  background: #f3f4f6;
+  background-color: #f3f4f6;
   color: #4b5563;
 }
 
 .laboratorios-error {
   margin: 0;
-  color: #b91c1c;
+  color: #b45353;
   font-size: 14px;
 }
 
