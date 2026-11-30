@@ -89,4 +89,13 @@ function eliminar(req, res) {
     }
 }
 
-export { listar, obtener, crear, actualizar, marcarLeida, marcarTodasLeidas, eliminar };
+// GET /api/notificaciones/no-leidas
+function contarNoLeidas(req, res) {
+    try {
+        res.json(notificacionesService.contarNoLeidas(req.usuario.codigo));
+    } catch (error) {
+        manejarError(res, error);
+    }
+}
+
+export { listar, obtener, crear, actualizar, marcarLeida, marcarTodasLeidas, eliminar, contarNoLeidas };
