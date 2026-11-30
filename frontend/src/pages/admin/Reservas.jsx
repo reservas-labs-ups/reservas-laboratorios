@@ -1,8 +1,28 @@
 import { Clock, CheckCircle, XCircle, CalendarDays } from "lucide-react";
-
+import { useEffect, useState } from "react";
+import { obtenerResumenReservas } from "../../services/reservaService";
 import "./style/reservas.css";
 
 function Reservas() {
+  const [resumen, setResumen] = useState({
+    pendientes: 0,
+    aprobadas: 0,
+    rechazadas: 0,
+  });
+
+  async function cargarResumen() {
+    try {
+      const datos = await obtenerResumenReservas();
+      setResumen(datos);
+    } catch (error) {
+      console.error("Error al cargar el resumen de reservas:", error);
+    }
+  }
+
+  useEffect(() => {
+    cargarResumen();
+  }, []);
+
   return (
     <section className="dashboard-admin">
       {/* Encabezado */}
@@ -20,7 +40,7 @@ function Reservas() {
 
           <div className="desc-resumen-card">
             <h1>Pendientes</h1>
-            <h2>5</h2>
+            <h2>{resumen.pendientes}</h2>
           </div>
         </aside>
 
@@ -31,7 +51,7 @@ function Reservas() {
 
           <div className="desc-resumen-card">
             <h1>Aprobadas</h1>
-            <h2>12</h2>
+            <h2>{resumen.aprobadas}</h2>
           </div>
         </aside>
 
@@ -42,7 +62,7 @@ function Reservas() {
 
           <div className="desc-resumen-card">
             <h1>Rechazadas</h1>
-            <h2>3</h2>
+            <h2>{resumen.rechazadas}</h2>
           </div>
         </aside>
       </section>
