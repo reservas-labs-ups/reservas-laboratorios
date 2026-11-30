@@ -7,3 +7,8 @@ export function obtenerResumenReservas() {
 export function obtenerReservas(){
   return api.get("/reservas");
 }
+
+export function cambiarEstado(reserva){
+  console.log(reserva.codigo);
+  return api.patch(`/reservas/${reserva.codigo}/estado`,reserva)
+}

@@ -89,8 +89,8 @@ INSERT INTO LAB_RESERVAS (res_estado, res_cantidad_equipos, res_dia, res_motivo,
 ('A', 20, '2026-11-25', 'Despliegue de contenedores Docker', NULL, 1, 4, 2, 2, NULL),
 ('A', 18, '2026-11-26', 'Administracion de tablas en OracleXE', NULL, 4, 3, 1, 3, NULL),
 ('F', 1, '2026-11-27', 'Practica libre de maquinas virtuales', NULL, 2, 5, 4, 4, 76),
-('P', 10, '2026-11-28', 'Simulacion de topologias de red', NULL, 3, 4, 3, 5, NULL),
+('P', 10, '2026-12-05', 'Simulacion de topologias de red', NULL, 3, 4, 3, 5, NULL),
 ('A', 22, '2026-11-30', 'Evaluacion practica de POO', NULL, 1, 3, 5, 2, NULL),
 ('A', 1, '2026-12-01', 'Desarrollo de frontend en grupo', NULL, 5, 6, 2, 2, 31),
 ('C', 15, '2026-12-02', 'Taller de consultas PL/SQL', NULL, 4, 4, 1, 3, NULL),
-('A', 1, '2026-12-03', 'Configuracion de routers en Packet Tracer', NULL, 2, 7, 3, 5, 101);
+('A', 1, '2026-12-05', 'Configuracion de routers en Packet Tracer', NULL, 2, 7, 3, 5, 101);

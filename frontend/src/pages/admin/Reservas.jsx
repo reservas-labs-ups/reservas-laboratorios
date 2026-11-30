@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import {
   obtenerResumenReservas,
   obtenerReservas,
+  cambiarEstado,
 } from "../../services/reservaService";
 import "./style/reservas.css";
 
@@ -23,9 +24,32 @@ function Reservas() {
 
   const [reservas, setReservas] = useState(null);
   const [errorReservas, setErrorReservas] = useState("");
+  const [errorAccion, setErrorAccion] = useState("");
 
   function estaPendiente(reserva){
     return reserva.estado === 'P' ? true : false;
+  }
+
+  async function actualizarEstadoReserva(reserva, nuevoEstado) {
+    try {
+      await cambiarEstado({ ...reserva, estado: nuevoEstado });
+      setReservas((actuales) =>
+        actuales.map((actual) =>
+          actual.codigo === reserva.codigo
+            ? { ...actual, estado: nuevoEstado }
+            : actual,
+        ),
+      );
+      setResumen((actual) => ({
+        ...actual,
+        pendientes: Math.max(0, actual.pendientes - 1),
+        [nuevoEstado === "A" ? "aprobadas" : "rechazadas"]:
+          actual[nuevoEstado === "A" ? "aprobadas" : "rechazadas"] + 1,
+      }));
+      setErrorAccion("");
+    } catch (error) {
+      setErrorAccion(`No se pudo actualizar la reserva: ${error.message}`);
+    }
   }
 
   useEffect(() => {
@@ -103,6 +127,8 @@ function Reservas() {
           <h1>Solicitudes de reserva</h1>
         </header>
 
+        {errorAccion && <p role="alert">{errorAccion}</p>}
+
         <table>
           <thead>
             <tr>
@@ -159,10 +185,10 @@ function Reservas() {
 
                       {estaPendiente(reserva) && (
                         <div className="acciones-reserva">
-                          <button className="btn-aceptar" type="button">
+                          <button className="btn-aceptar" type="button" onClick={() => actualizarEstadoReserva(reserva, "A")}>
                             Aprobar
                           </button>
-                          <button className="btn-rechazar" type="button">
+                          <button className="btn-rechazar" type="button" onClick={() => actualizarEstadoReserva(reserva, "R")}>
                             Rechazar
                           </button>
                         </div>

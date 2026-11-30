@@ -2,7 +2,7 @@ import {useState, useEffect} from 'react'
 import { PcCase, Monitor, Calendar, TriangleAlert } from "lucide-react";
 import { Link } from "react-router";
 
-import {obtenerReservas} from "../../services/reservaService";
+import {obtenerReservas, cambiarEstado} from "../../services/reservaService";
 import {obtenerIncidencias} from '../../services/incidenciaService.js'
 import {obtenerLaboratorios} from '../../services/laboratorioService.js'
 import {obtenerEquipos} from '../../services/equiposService.js'
@@ -82,6 +82,17 @@ function DashboardAdmin() {
     }
   }
 
+  async function cambiarEstadoReserva(reserva, estado){
+    try {
+      await cambiarEstado({ ...reserva, estado });
+      setReservas((actuales) =>
+        actuales.filter((actual) => actual.codigo !== reserva.codigo),
+      );
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   if (error) return <p>Error: {error}</p>;
 
   return (
@@ -118,8 +129,8 @@ function DashboardAdmin() {
 
           <div className="desc-resumen-card">
             <h1>Reservas</h1>
-            <h2>12</h2>
-            <span>Pendientes: 5</span>
+            <h2>{reservas.length}</h2>
+            <span>Pendientes</span>
           </div>
         </aside>
 
@@ -174,10 +185,10 @@ function DashboardAdmin() {
                 <td>{reserva.motivo}</td>
                 <td>
                   <div className="acciones-reserva">
-                    <button className="btn-aceptar" type="button">
+                    <button className="btn-aceptar" type="button" onClick={() => cambiarEstadoReserva(reserva, 'A')}>
                       Aprobar
                     </button>
-                    <button className="btn-rechazar" type="button">
+                    <button className="btn-rechazar" type="button" onClick={() => cambiarEstadoReserva(reserva, 'R')}>
                       Rechazar
                     </button>
                   </div>
