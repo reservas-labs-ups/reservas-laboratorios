@@ -70,4 +70,12 @@ function disponibilidad(req, res) {
     }
 }
 
-export { listar, obtener, crear, actualizar, eliminar, disponibilidad };
+// POST /api/laboratorios/:id/foto
+function actualizarFoto(req, res) {
+    try {
+        res.json(laboratoriosService.actualizar(obtenerId(req), { foto: `/uploads/${req.file.filename}` }));
+    } catch (error) {
+        manejarError(res, error);
+    }
+}
+export { listar, obtener, crear, actualizar, eliminar, disponibilidad, actualizarFoto };
