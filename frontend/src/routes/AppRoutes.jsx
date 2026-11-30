@@ -17,6 +17,11 @@ import DashboardEstudiante from "../pages/estudiante/DashboardEstudiante.jsx";
 
 import ReservasAdmin from "../pages/admin/Reservas.jsx";
 import UsuariosAdmin from "../pages/admin/Usuarios.jsx";
+import IncidenciasAdmin from "../pages/admin/Incidencias.jsx";
+import LabsAdmin from "../pages/admin/Laboratorios.jsx";
+import ReportesAdmin from "../pages/admin/Reportes.jsx";
+
+
 
 function RutaLogin() {
   const { usuario, cargando } = useAuth();
@@ -38,6 +43,9 @@ function AppRoutes() {
           <Route index element={<DashboardAdmin />} />
           <Route path="reservas" element={<ReservasAdmin />} />
           <Route path="usuarios" element={<UsuariosAdmin />}/>
+          <Route path="incidencias" element={<IncidenciasAdmin />}/>
+          <Route path="laboratorios" element={<LabsAdmin />}/>
+          <Route path="reportes" element={<ReportesAdmin />}/>
         </Route>
       </Route>
 
