@@ -1,6 +1,7 @@
 import db from '../../database/connection.js';
 import { HttpError } from '../utils/errores.js';
 import * as equiposService from './equipos.service.js';
+import * as notificacionesService from './notificaciones.service.js';
 
 const SELECT_INCIDENCIA = `
     SELECT
@@ -65,4 +66,25 @@ function crear({ descripcion, prioridad, usuarioCodigo, equipoCodigo }) {
     return obtenerPorId(resultado.lastInsertRowid);
 }
 
-export { obtenerTodas, obtenerPorId, crear };
+const NOMBRES_ESTADO = { P: 'pendiente', R: 'en revisión', A: 'arreglada' };
+
+function gestionar(id, { estado, estadoEquipo }) {
+    const incidencia = obtenerPorId(id);
+
+    if (estado) {
+        db.prepare('UPDATE LAB_INCIDENCIAS SET inc_estado = ? WHERE inc_codigo = ?').run(estado, id);
+    }
+    if (estadoEquipo) {
+        equiposService.actualizar(incidencia.equipoCodigo, { estado: estadoEquipo });
+    }
+
+    const nuevoEstado = NOMBRES_ESTADO[estado ?? incidencia.estado];
+    notificacionesService.crear({
+        usuarioCodigo: incidencia.usuarioCodigo,
+        mensaje: `Su incidencia sobre ${incidencia.equipo} (${incidencia.laboratorio}) ahora está ${nuevoEstado}`,
+    });
+
+    return obtenerPorId(id);
+}
+
+export { obtenerTodas, obtenerPorId, crear, gestionar };

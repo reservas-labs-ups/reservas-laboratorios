@@ -13,8 +13,8 @@ export const TIPOS_BLOQUEO = ['C', 'M', 'F'];
 // Baja, Media, Alta
 export const PRIORIDADES_INCIDENCIA = ['B', 'M', 'A'];
 
-// Pendiente, Arreglada
-export const ESTADOS_INCIDENCIA = ['P', 'A'];
+// Pendiente, En revisión, Arreglada
+export const ESTADOS_INCIDENCIA = ['P', 'R', 'A'];
 
 // No leída, Leída
 export const ESTADOS_NOTIFICACION = ['N', 'L'];
