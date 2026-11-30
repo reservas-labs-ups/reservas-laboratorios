@@ -16,6 +16,7 @@ import DashboardDocente from "../pages/docente/DashboardDocente.jsx";
 import DashboardEstudiante from "../pages/estudiante/DashboardEstudiante.jsx";
 
 import ReservasAdmin from "../pages/admin/Reservas.jsx";
+import UsuariosAdmin from "../pages/admin/Usuarios.jsx";
 
 function RutaLogin() {
   const { usuario, cargando } = useAuth();
@@ -36,6 +37,7 @@ function AppRoutes() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<DashboardAdmin />} />
           <Route path="reservas" element={<ReservasAdmin />} />
+          <Route path="usuarios" element={<UsuariosAdmin />}/>
         </Route>
       </Route>
 
