@@ -9,6 +9,7 @@ import {
 } from '../utils/validaciones.js';
 import { ESTADOS_RESERVA } from '../utils/constantes.js';
 import { esAdmin, verificarPropietario } from '../utils/permisos.js';
+import { validarCancelable } from '../services/reglasReservas.service.js';
 
 function listar(req, res) {
     try {
