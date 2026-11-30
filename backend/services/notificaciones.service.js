@@ -6,6 +6,7 @@ const SELECT_NOTIFICACION = `
         not_codigo AS codigo,
         not_mensaje AS mensaje,
         not_estado AS estado,
+        not_fecha AS fecha,
         usu_codigo AS usuarioCodigo
     FROM LAB_NOTIFICACIONES
 `;
@@ -25,7 +26,7 @@ function obtenerTodas({ usuario, estado } = {}) {
     }
 
     const where = condiciones.length ? `WHERE ${condiciones.join(' AND ')}` : '';
-    return db.prepare(`${SELECT_NOTIFICACION} ${where} ORDER BY not_codigo DESC`).all(...valores);
+    return db.prepare(`${SELECT_NOTIFICACION} ${where} ORDER BY not_fecha DESC, not_codigo DESC`).all(...valores);
 }
 
 function obtenerPorId(id) {
@@ -36,8 +37,6 @@ function obtenerPorId(id) {
     return notificacion;
 }
 
-// Toda notificación nueva nace como No leída.
-// Los demás services pueden importar esta función para avisar a un usuario.
 function crear({ mensaje, usuarioCodigo }) {
     const resultado = db
         .prepare(`INSERT INTO LAB_NOTIFICACIONES (not_mensaje, not_estado, usu_codigo) VALUES (?, 'N', ?)`)
@@ -78,4 +77,11 @@ function eliminar(id) {
     db.prepare('DELETE FROM LAB_NOTIFICACIONES WHERE not_codigo = ?').run(id);
 }
 
-export { obtenerTodas, obtenerPorId, crear, actualizar, marcarLeida, marcarTodasLeidas, eliminar };
+function contarNoLeidas(usuarioCodigo) {
+    const { total } = db
+        .prepare("SELECT COUNT(*) AS total FROM LAB_NOTIFICACIONES WHERE usu_codigo = ? AND not_estado = 'N'")
+        .get(Number(usuarioCodigo));
+    return { total };
+}
+
+export { obtenerTodas, obtenerPorId, crear, actualizar, marcarLeida, marcarTodasLeidas, eliminar, contarNoLeidas };
