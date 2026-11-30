@@ -133,6 +133,16 @@ function validarCancelable(reserva) {
     }
 }
 
+function validarEquipoOperativo({ equipoCodigo }) {
+    if (!equipoCodigo) return;
+
+    const equipo = equiposService.obtenerPorId(equipoCodigo);
+    if (equipo.estado !== 'O') {
+        const estado = equipo.estado === 'D' ? 'dañado' : 'en reparación';
+        throw new HttpError(409, `El equipo está ${estado} y no se puede reservar`);
+    }
+}
+
 const reglas = [
     validarNoPasada,
     validarLaboratorioDisponible,
@@ -141,6 +151,7 @@ const reglas = [
     validarSinLaboratorioCompletoAprobado,
     validarSinCruces,
     validarCapacidad,
+    validarEquipoOperativo,
 ];
 
 function validarReserva(datos) {
