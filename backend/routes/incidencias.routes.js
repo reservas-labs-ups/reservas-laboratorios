@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import * as controller from '../controllers/incidencias.controller.js';
-import { verificarToken } from '../middlewares/auth.middleware.js';
 import { verificarToken, permitirRoles } from '../middlewares/auth.middleware.js';
 
 const router = Router();
