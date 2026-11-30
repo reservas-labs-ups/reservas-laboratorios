@@ -14,6 +14,7 @@ import notificacionesRoutes from '../routes/notificaciones.routes.js';
 import incidenciasRoutes from '../routes/incidencias.routes.js';
 import reportesRoutes from '../routes/reportes.routes.js';
 import { CARPETA_UPLOADS } from '../middlewares/subirFoto.middleware.js';
+import { rutaNoEncontrada, manejadorErrores } from '../middlewares/errores.middleware.js';
 
 const app = express();
 
@@ -39,18 +40,10 @@ app.use('/uploads', express.static(CARPETA_UPLOADS));
 app.use('/api/notificaciones', notificacionesRoutes);
 
 // Ruta no encontrada
-app.use((req, res) => {
-    res.status(404).json({ error: `No existe la ruta ${req.method} ${req.originalUrl}` });
-});
+app.use(rutaNoEncontrada);
 
 // Manejo de errores
-app.use((error, req, res, next) => {
-    if (error.type === 'entity.parse.failed') {
-        return res.status(400).json({ error: 'El cuerpo de la petición no es un JSON válido' });
-    }
-    console.error(error);
-    res.status(500).json({ error: 'Error interno del servidor' });
-});
+app.use(manejadorErrores);
 
 const PORT = process.env.PORT || 3000;
 
