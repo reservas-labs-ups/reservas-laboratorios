@@ -29,8 +29,8 @@
 }
 
 .estado-reserva.pendiente {
-  background-color: #fff3cd;
-  color: #856404;
+  background-color: #fef3c7;
+  color: #a16207;
 }
 
 .estado-reserva.aprobada {
@@ -39,6 +39,6 @@
 }
 
 .estado-reserva.rechazada {
-  background-color: #fee2e2;
-  color: #991b1b;
+  background-color: #fef2f2;
+  color: #b45353;
 }

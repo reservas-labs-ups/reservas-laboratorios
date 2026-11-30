@@ -143,13 +143,13 @@
 }
 
 .estado-incidencia.pendiente {
-  background-color: #fff3cd;
-  color: #856404;
+  background-color: #fef3c7;
+  color: #a16207;
 }
 
 .estado-incidencia.revision {
-  background-color: #dbeafe;
-  color: #1d4ed8;
+  background-color: #eff6ff;
+  color: #5276a5;
 }
 
 /* Contenedor de botones */
@@ -163,7 +163,7 @@
   padding: 8px 14px;
   border: none;
   border-radius: 8px;
-  background-color: #16a34a;
+  background-color: var(--color-success);
   color: white;
   font-size: 13px;
   font-weight: 600;
@@ -178,7 +178,7 @@
   padding: 8px 14px;
   border: none;
   border-radius: 8px;
-  background-color: #dc2626;
+  background-color: var(--color-danger);
   color: white;
   font-size: 13px;
   font-weight: 600;
