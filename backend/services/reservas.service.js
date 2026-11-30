@@ -1,5 +1,5 @@
-import db from '../../database/connection.js';
-import { HttpError } from '../utils/errores.js';
+import db from "../../database/connection.js";
+import { HttpError } from "../utils/errores.js";
 
 const SELECT_RESERVA = `
     SELECT
@@ -26,64 +26,91 @@ const SELECT_RESERVA = `
 `;
 
 function obtenerTodas({ usuario, laboratorio, estado, dia } = {}) {
-    const condiciones = [];
-    const valores = [];
+  const condiciones = [];
+  const valores = [];
 
-    if (usuario) {
-        condiciones.push('r.usu_codigo = ?');
-        valores.push(Number(usuario));
-    }
-    if (laboratorio) {
-        condiciones.push('r.lab_codigo = ?');
-        valores.push(Number(laboratorio));
-    }
-    if (estado) {
-        condiciones.push('r.res_estado = ?');
-        valores.push(estado);
-    }
-    if (dia) {
-        condiciones.push('r.res_dia = ?');
-        valores.push(dia);
-    }
+  if (usuario) {
+    condiciones.push("r.usu_codigo = ?");
+    valores.push(Number(usuario));
+  }
+  if (laboratorio) {
+    condiciones.push("r.lab_codigo = ?");
+    valores.push(Number(laboratorio));
+  }
+  if (estado) {
+    condiciones.push("r.res_estado = ?");
+    valores.push(estado);
+  }
+  if (dia) {
+    condiciones.push("r.res_dia = ?");
+    valores.push(dia);
+  }
 
-    const where = condiciones.length ? `WHERE ${condiciones.join(' AND ')}` : '';
-    return db.prepare(`${SELECT_RESERVA} ${where} ORDER BY r.res_dia DESC, h.hor_hora_inicio`).all(...valores);
+  const where = condiciones.length ? `WHERE ${condiciones.join(" AND ")}` : "";
+  return db
+    .prepare(
+      `${SELECT_RESERVA} ${where} ORDER BY r.res_dia DESC, h.hor_hora_inicio`,
+    )
+    .all(...valores);
 }
 
 function obtenerPorId(id) {
-    const reserva = db.prepare(`${SELECT_RESERVA} WHERE r.res_codigo = ?`).get(id);
-    if (!reserva) {
-        throw new HttpError(404, 'Reserva no encontrada');
-    }
-    return reserva;
+  const reserva = db
+    .prepare(`${SELECT_RESERVA} WHERE r.res_codigo = ?`)
+    .get(id);
+  if (!reserva) {
+    throw new HttpError(404, "Reserva no encontrada");
+  }
+  return reserva;
 }
 
-function crear({ cantidadEquipos, dia, motivo, horarioCodigo, usuarioCodigo, materiaCodigo, laboratorioCodigo }) {
-    const resultado = db
-        .prepare(`
+function crear({
+  cantidadEquipos,
+  dia,
+  motivo,
+  horarioCodigo,
+  usuarioCodigo,
+  materiaCodigo,
+  laboratorioCodigo,
+}) {
+  const resultado = db
+    .prepare(
+      `
             INSERT INTO LAB_RESERVAS
                 (res_estado, res_cantidad_equipos, res_dia, res_motivo, hor_codigo, usu_codigo, mat_codigo, lab_codigo)
             VALUES ('P', ?, ?, ?, ?, ?, ?, ?)
-        `)
-        .run(
-            Number(cantidadEquipos),
-            dia,
-            motivo,
-            Number(horarioCodigo),
-            Number(usuarioCodigo),
-            Number(materiaCodigo),
-            Number(laboratorioCodigo)
-        );
+        `,
+    )
+    .run(
+      Number(cantidadEquipos),
+      dia,
+      motivo,
+      Number(horarioCodigo),
+      Number(usuarioCodigo),
+      Number(materiaCodigo),
+      Number(laboratorioCodigo),
+    );
 
-    return obtenerPorId(resultado.lastInsertRowid);
+  return obtenerPorId(resultado.lastInsertRowid);
 }
 
-function actualizar(id, { cantidadEquipos, dia, motivo, horarioCodigo, materiaCodigo, laboratorioCodigo }) {
-    obtenerPorId(id);
+function actualizar(
+  id,
+  {
+    cantidadEquipos,
+    dia,
+    motivo,
+    horarioCodigo,
+    materiaCodigo,
+    laboratorioCodigo,
+  },
+) {
+  obtenerPorId(id);
 
-    const aNumero = (valor) => (valor !== undefined ? Number(valor) : null);
+  const aNumero = (valor) => (valor !== undefined ? Number(valor) : null);
 
-    db.prepare(`
+  db.prepare(
+    `
         UPDATE LAB_RESERVAS SET
             res_cantidad_equipos = COALESCE(?, res_cantidad_equipos),
             res_dia = COALESCE(?, res_dia),
@@ -92,28 +119,72 @@ function actualizar(id, { cantidadEquipos, dia, motivo, horarioCodigo, materiaCo
             mat_codigo = COALESCE(?, mat_codigo),
             lab_codigo = COALESCE(?, lab_codigo)
         WHERE res_codigo = ?
-    `).run(
-        aNumero(cantidadEquipos),
-        dia ?? null,
-        motivo ?? null,
-        aNumero(horarioCodigo),
-        aNumero(materiaCodigo),
-        aNumero(laboratorioCodigo),
-        id
-    );
+    `,
+  ).run(
+    aNumero(cantidadEquipos),
+    dia ?? null,
+    motivo ?? null,
+    aNumero(horarioCodigo),
+    aNumero(materiaCodigo),
+    aNumero(laboratorioCodigo),
+    id,
+  );
 
-    return obtenerPorId(id);
+  return obtenerPorId(id);
 }
 
 function cambiarEstado(id, estado) {
-    obtenerPorId(id);
-    db.prepare('UPDATE LAB_RESERVAS SET res_estado = ? WHERE res_codigo = ?').run(estado, id);
-    return obtenerPorId(id);
+  obtenerPorId(id);
+  db.prepare("UPDATE LAB_RESERVAS SET res_estado = ? WHERE res_codigo = ?").run(
+    estado,
+    id,
+  );
+  return obtenerPorId(id);
 }
 
 function eliminar(id) {
-    obtenerPorId(id);
-    db.prepare('DELETE FROM LAB_RESERVAS WHERE res_codigo = ?').run(id);
+  obtenerPorId(id);
+  db.prepare("DELETE FROM LAB_RESERVAS WHERE res_codigo = ?").run(id);
 }
 
-export { obtenerTodas, obtenerPorId, crear, actualizar, cambiarEstado, eliminar };
+function obtenerResumen() {
+  const resultados = db
+    .prepare(
+      `
+        SELECT res_estado AS estado, COUNT(*) AS cantidad
+        FROM LAB_RESERVAS
+        GROUP BY res_estado
+    `,
+    )
+    .all();
+
+  const resumen = {
+    pendientes: 0,
+    aprobadas: 0,
+    rechazadas: 0,
+  };
+
+  for (const reserva of resultados) {
+    if (reserva.estado === "P") {
+      resumen.pendientes = reserva.cantidad;
+    }
+    if (reserva.estado === "A") {
+      resumen.aprobadas = reserva.cantidad;
+    }
+    if (reserva.estado === "R") {
+      resumen.rechazadas = reserva.cantidad;
+    }
+  }
+
+  return resumen;
+}
+
+export {
+  obtenerTodas,
+  obtenerPorId,
+  crear,
+  actualizar,
+  cambiarEstado,
+  eliminar,
+  obtenerResumen,
+};
