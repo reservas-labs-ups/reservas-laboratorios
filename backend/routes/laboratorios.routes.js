@@ -11,5 +11,6 @@ router.get('/:id', controller.obtener);
 router.post('/', permitirRoles('A'), controller.crear);
 router.put('/:id', permitirRoles('A'), controller.actualizar);
 router.delete('/:id', permitirRoles('A'), controller.eliminar);
+router.get('/:id/disponibilidad', controller.disponibilidad);
 
 export default router;
