@@ -1,5 +1,5 @@
 // Cliente HTTP único para todo el frontend: agrega el token y maneja los errores
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000/api";
+export const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000/api";
 
 const TOKEN_KEY = "token";
 
@@ -21,7 +21,8 @@ export class ApiError extends Error {
 }
 
 async function request(metodo, ruta, body) {
-  const headers = { "Content-Type": "application/json" };
+  const esFormulario = typeof FormData !== "undefined" && body instanceof FormData;
+  const headers = esFormulario ? {} : { "Content-Type": "application/json" };
   const token = obtenerToken();
   if (token) {
     headers.Authorization = `Bearer ${token}`;
@@ -32,7 +33,7 @@ async function request(metodo, ruta, body) {
     respuesta = await fetch(`${API_URL}${ruta}`, {
       method: metodo,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: body === undefined ? undefined : esFormulario ? body : JSON.stringify(body),
     });
   } catch {
     throw new ApiError(0, "No se pudo conectar con el servidor. Verifique que el backend esté ejecutándose.");
@@ -60,6 +61,7 @@ const api = {
   put: (ruta, body) => request("PUT", ruta, body),
   patch: (ruta, body) => request("PATCH", ruta, body),
   delete: (ruta) => request("DELETE", ruta),
+  postFormData: (ruta, body) => request("POST", ruta, body),
 };
 
 export default api;
