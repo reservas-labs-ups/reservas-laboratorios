@@ -1,7 +1,8 @@
 import * as laboratoriosService from '../services/laboratorios.service.js';
 import { manejarError } from '../utils/errores.js';
-import { obtenerId, validarRequeridos, validarOpcion, validarEntero } from '../utils/validaciones.js';
+import { obtenerId, validarRequeridos, validarOpcion, validarEntero, validarFecha } from '../utils/validaciones.js';
 import { ESTADOS_LABORATORIO } from '../utils/constantes.js';
+import * as disponibilidadService from '../services/disponibilidad.service.js';
 
 // GET /api/laboratorios?estado=D
 function listar(req, res) {
@@ -26,8 +27,7 @@ function obtener(req, res) {
 function crear(req, res) {
     try {
         const datos = req.body ?? {};
-        validarRequeridos(datos, ['ubicacion', 'capacidad', 'software']);
-        validarEntero(datos.capacidad, 'capacidad', 1);
+        validarRequeridos(datos, ['nombre', 'ubicacion', 'capacidad', 'software']);        validarEntero(datos.capacidad, 'capacidad', 1);
         validarOpcion(datos.estado, ESTADOS_LABORATORIO, 'estado');
 
         res.status(201).json(laboratoriosService.crear(datos));
@@ -59,4 +59,23 @@ function eliminar(req, res) {
     }
 }
 
-export { listar, obtener, crear, actualizar, eliminar };
+// GET /api/laboratorios/:id/disponibilidad?semana=2026-12-07
+function disponibilidad(req, res) {
+    try {
+        validarRequeridos(req.query, ['semana']);
+        validarFecha(req.query.semana, 'semana');
+        res.json(disponibilidadService.disponibilidadSemanal(obtenerId(req), req.query.semana));
+    } catch (error) {
+        manejarError(res, error);
+    }
+}
+
+// POST /api/laboratorios/:id/foto
+function actualizarFoto(req, res) {
+    try {
+        res.json(laboratoriosService.actualizar(obtenerId(req), { foto: `/uploads/${req.file.filename}` }));
+    } catch (error) {
+        manejarError(res, error);
+    }
+}
+export { listar, obtener, crear, actualizar, eliminar, disponibilidad, actualizarFoto };

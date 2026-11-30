@@ -6,6 +6,8 @@
   padding: 20px 15px;
   background-color: var(--admin-sidebar);
   color: var(--admin-surface);
+  position:sticky;
+  top:0;
 }
 
 .sidebar-header {

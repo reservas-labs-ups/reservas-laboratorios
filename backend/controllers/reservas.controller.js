@@ -1,3 +1,4 @@
+
 import * as reservasService from "../services/reservas.service.js";
 import { HttpError, manejarError } from "../utils/errores.js";
 import {
@@ -9,6 +10,7 @@ import {
 } from "../utils/validaciones.js";
 import { ESTADOS_RESERVA } from "../utils/constantes.js";
 import { esAdmin, verificarPropietario } from "../utils/permisos.js";
+import { validarCancelable } from "../services/reglasReservas.service.js";
 
 function listar(req, res) {
   try {
@@ -21,6 +23,7 @@ function listar(req, res) {
     const filtros = esAdmin(req.usuario)
       ? req.query
       : { ...req.query, usuario: req.usuario.codigo };
+
     res.json(reservasService.obtenerTodas(filtros));
   } catch (error) {
     manejarError(res, error);
@@ -41,11 +44,20 @@ function obtener(req, res) {
 // POST /api/reservas
 function crear(req, res) {
   try {
-    // El dueño de la reserva sale del token, no del body: así nadie reserva a nombre de otro.
-    // El admin sí puede indicar usuarioCodigo (por ejemplo, para registrar un bloqueo).
     const datos = { ...(req.body ?? {}) };
+
     if (!esAdmin(req.usuario) || datos.usuarioCodigo === undefined) {
       datos.usuarioCodigo = req.usuario.codigo;
+    }
+
+    if (req.usuario.rol === "D") {
+      delete datos.equipoCodigo;
+    }
+
+    if (req.usuario.rol === "E") {
+      validarRequeridos(datos, ["equipoCodigo"]);
+      validarEntero(datos.equipoCodigo, "equipoCodigo", 1);
+      datos.cantidadEquipos = 1;
     }
 
     validarRequeridos(datos, [
@@ -57,6 +69,7 @@ function crear(req, res) {
       "materiaCodigo",
       "laboratorioCodigo",
     ]);
+
     validarEntero(datos.cantidadEquipos, "cantidadEquipos", 1);
     validarFecha(datos.dia, "dia");
     validarEntero(datos.horarioCodigo, "horarioCodigo", 1);
@@ -74,6 +87,7 @@ function crear(req, res) {
 function actualizar(req, res) {
   try {
     const datos = req.body ?? {};
+
     validarEntero(datos.cantidadEquipos, "cantidadEquipos", 1);
     validarFecha(datos.dia, "dia");
     validarEntero(datos.horarioCodigo, "horarioCodigo", 1);
@@ -81,40 +95,23 @@ function actualizar(req, res) {
     validarEntero(datos.laboratorioCodigo, "laboratorioCodigo", 1);
 
     const id = obtenerId(req);
+
     verificarPropietario(
       req.usuario,
       reservasService.obtenerPorId(id).usuarioCodigo,
     );
+
     res.json(reservasService.actualizar(id, datos));
   } catch (error) {
     manejarError(res, error);
   }
 }
 
-// Solo se cancelan reservas pendientes o aprobadas que todavía no empiezan
-function validarCancelable(reserva) {
-  if (!["P", "A"].includes(reserva.estado)) {
-    throw new HttpError(
-      400,
-      "Solo se pueden cancelar reservas pendientes o aprobadas",
-    );
-  }
-  const hora = String(reserva.horaInicio).padStart(2, "0");
-  const inicio = new Date(`${reserva.dia}T${hora}:00:00`);
-  if (inicio <= new Date()) {
-    throw new HttpError(
-      400,
-      "Solo se pueden cancelar reservas que aún no inician",
-    );
-  }
-}
-
 // PATCH /api/reservas/:id/estado
 function cambiarEstado(req, res) {
   try {
-    // El dueño de la reserva sale del token, no del body: así nadie reserva a nombre de otro.
-    // El admin sí puede indicar usuarioCodigo (por ejemplo, para registrar un bloqueo).
     const datos = { ...(req.body ?? {}) };
+
     if (!esAdmin(req.usuario) || datos.usuarioCodigo === undefined) {
       datos.usuarioCodigo = req.usuario.codigo;
     }
@@ -124,6 +121,7 @@ function cambiarEstado(req, res) {
 
     const id = obtenerId(req);
     const reserva = reservasService.obtenerPorId(id);
+
     verificarPropietario(req.usuario, reserva.usuarioCodigo);
 
     // Aprobar, rechazar o finalizar es del admin; el dueño solo puede cancelar
@@ -139,6 +137,40 @@ function cambiarEstado(req, res) {
     }
 
     res.json(reservasService.cambiarEstado(id, datos.estado));
+  } catch (error) {
+    manejarError(res, error);
+  }
+}
+
+// PATCH /api/reservas/:id/aprobar
+function aprobar(req, res) {
+  try {
+    res.json(
+      reservasService.responderSolicitud(
+        obtenerId(req),
+        "A",
+        req.body?.mensaje,
+      ),
+    );
+  } catch (error) {
+    manejarError(res, error);
+  }
+}
+
+// PATCH /api/reservas/:id/rechazar
+function rechazar(req, res) {
+  try {
+    const datos = req.body ?? {};
+
+    validarRequeridos(datos, ["mensaje"]);
+
+    res.json(
+      reservasService.responderSolicitud(
+        obtenerId(req),
+        "R",
+        datos.mensaje,
+      ),
+    );
   } catch (error) {
     manejarError(res, error);
   }
@@ -169,6 +201,8 @@ export {
   crear,
   actualizar,
   cambiarEstado,
+  aprobar,
+  rechazar,
   eliminar,
   obtenerResumen,
 };
