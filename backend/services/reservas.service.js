@@ -22,7 +22,8 @@ const SELECT_RESERVA = `
         r.mat_codigo AS materiaCodigo,
         m.mat_nombre AS materia,
         r.lab_codigo AS laboratorioCodigo,
-        l.lab_ubicacion AS laboratorio
+        l.lab_ubicacion AS laboratorio,
+        l.lab_nombre AS labNombre
     FROM LAB_RESERVAS r
     JOIN LAB_HORARIOS h ON h.hor_codigo = r.hor_codigo
     JOIN LAB_USUARIOS u ON u.usu_codigo = r.usu_codigo

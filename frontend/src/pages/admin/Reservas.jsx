@@ -1,7 +1,18 @@
 import { Clock, CheckCircle, XCircle, CalendarDays } from "lucide-react";
 import { useEffect, useState } from "react";
-import { obtenerResumenReservas } from "../../services/reservaService";
+import {
+  obtenerResumenReservas,
+  obtenerTodas,
+} from "../../services/reservaService";
 import "./style/reservas.css";
+
+const estadosReserva = {
+  P: { nombre: "Pendiente", clase: "pendiente" },
+  A: { nombre: "Aprobada", clase: "aprobada" },
+  R: { nombre: "Rechazada", clase: "rechazada" },
+  C: { nombre: "Cancelada", clase: "cancelada" },
+  F: { nombre: "Finalizada", clase: "finalizada" },
+};
 
 function Reservas() {
   const [resumen, setResumen] = useState({
@@ -10,17 +21,35 @@ function Reservas() {
     rechazadas: 0,
   });
 
-  async function cargarResumen() {
-    try {
-      const datos = await obtenerResumenReservas();
-      setResumen(datos);
-    } catch (error) {
-      console.error("Error al cargar el resumen de reservas:", error);
-    }
+  const [reservas, setReservas] = useState(null);
+  const [errorReservas, setErrorReservas] = useState("");
+
+  function estaPendiente(reserva){
+    return reserva.estado === 'P' ? true : false;
   }
 
   useEffect(() => {
+    async function cargarResumen() {
+      try {
+        const datos = await obtenerResumenReservas();
+        setResumen(datos);
+      } catch (error) {
+        console.error("Error al cargar el resumen de reservas:", error);
+      }
+    }
+
+    async function cargarTodas() {
+      try {
+        const datos = await obtenerTodas();
+        setReservas(datos);
+      } catch (error) {
+        console.error("Error al cargar las reservas:", error);
+        setErrorReservas(error.message);
+      }
+    }
+
     cargarResumen();
+    cargarTodas();
   }, []);
 
   return (
@@ -88,83 +117,68 @@ function Reservas() {
           </thead>
 
           <tbody>
-            <tr>
-              <td>R-0158</td>
-              <td>María Torres (Docente)</td>
-              <td>Lab. 2 – Redes</td>
-              <td>29 Nov. – 14:00 a 16:00</td>
-              <td>Práctica de configuración</td>
-              <td>
-                <span className="estado-reserva pendiente">Pendiente</span>
-              </td>
-              <td>
-                <div className="acciones-reserva">
-                  <button className="btn-aceptar" type="button">
-                    Aprobar
-                  </button>
-                  <button className="btn-rechazar" type="button">
-                    Rechazar
-                  </button>
-                </div>
-              </td>
-            </tr>
+            {errorReservas ? (
+              <tr>
+                <td colSpan="7">No se pudieron cargar las reservas: {errorReservas}</td>
+              </tr>
+            ) : reservas === null ? (
+              <tr>
+                <td colSpan="7">Cargando reservas...</td>
+              </tr>
+            ) : reservas.length === 0 ? (
+              <tr>
+                <td colSpan="7">No hay reservas registradas.</td>
+              </tr>
+            ) : (
+              reservas.map((reserva) => {
+                const estado = estadosReserva[reserva.estado] ?? {
+                  nombre: reserva.estado,
+                  clase: "",
+                };
 
-            <tr>
-              <td>R-0159</td>
-              <td>Carlos Andrade (Docente)</td>
-              <td>Lab. 1 – Base de Datos</td>
-              <td>30 Nov. – 10:00 a 12:00</td>
-              <td>Clase – Gestión de BD</td>
-              <td>
-                <span className="estado-reserva pendiente">Pendiente</span>
-              </td>
-              <td>
-                <div className="acciones-reserva">
-                  <button className="btn-aceptar" type="button">
-                    Aprobar
-                  </button>
-                  <button className="btn-rechazar" type="button">
-                    Rechazar
-                  </button>
-                </div>
-              </td>
-            </tr>
+                return (
+                  <tr key={reserva.codigo}>
+                    <td>{reserva.codigo}</td>
+                    <td>{reserva.usuario}</td>
+                    <td>{reserva.labNombre}</td>
+                    <td>
+                      {new Date(`${reserva.dia}T00:00:00`).toLocaleDateString(
+                        "es-EC",
+                      )}
+                      {" – "}
+                      {String(reserva.horaInicio).padStart(2, "0")}:00 a{" "}
+                      {String(reserva.horaFinal).padStart(2, "0")}:00
+                    </td>
+                    <td>{reserva.motivo}</td>
+                    <td>
+                      <span className={`estado-reserva ${estado.clase}`}>
+                        {estado.nombre}
+                      </span>
+                    </td>
+                    <td>
 
-            <tr>
-              <td>R-0157</td>
-              <td>Pedro Jiménez (Estudiante)</td>
-              <td>Lab. 3 – Programación</td>
-              <td>28 Nov. – 15:00 a 17:00</td>
-              <td>Proyecto grupal</td>
-              <td>
-                <span className="estado-reserva aprobada">Aprobada</span>
-              </td>
-              <td>—</td>
-            </tr>
+                      {estaPendiente(reserva) && (
+                        <div className="acciones-reserva">
+                          <button className="btn-aceptar" type="button">
+                            Aprobar
+                          </button>
+                          <button className="btn-rechazar" type="button">
+                            Rechazar
+                          </button>
+                        </div>
+                      )}
+                      
+                      {!estaPendiente(reserva) && (
+                        <div className="acciones-reserva">
+                          <p>-</p>
+                        </div>
+                      )}
 
-            <tr>
-              <td>R-0156</td>
-              <td>Laura Méndez (Docente)</td>
-              <td>Lab. 2 – Redes</td>
-              <td>28 Nov. – 08:00 a 10:00</td>
-              <td>Práctica de redes</td>
-              <td>
-                <span className="estado-reserva rechazada">Rechazada</span>
-              </td>
-              <td>—</td>
-            </tr>
-
-            <tr>
-              <td>R-0155</td>
-              <td>Andrés Flores (Estudiante)</td>
-              <td>Lab. 1 – Base de Datos</td>
-              <td>27 Nov. – 13:00 a 15:00</td>
-              <td>Proyecto de base de datos</td>
-              <td>
-                <span className="estado-reserva aprobada">Aprobada</span>
-              </td>
-              <td>—</td>
-            </tr>
+                    </td>
+                  </tr>
+                );
+              })
+            )}
           </tbody>
         </table>
       </section>
