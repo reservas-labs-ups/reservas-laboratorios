@@ -2,8 +2,10 @@ import {useState, useEffect} from 'react'
 import { PcCase, Monitor, Calendar, TriangleAlert } from "lucide-react";
 import { Link } from "react-router";
 
+import {obtenerReservas} from "../../services/reservaService";
 import {obtenerIncidencias} from '../../services/incidenciaService.js'
 import {obtenerLaboratorios} from '../../services/laboratorioService.js'
+import {obtenerEquipos} from '../../services/equiposService.js'
 
 import "./style/dashboard.css";
 
@@ -11,6 +13,8 @@ function DashboardAdmin() {
 
   const [incidencias, setIncidencias] = useState([]);
   const [incidenciasPendientes, setIncidenciasPendientes] = useState([]);
+  const [reservas,setReservas] = useState([]);
+  const [equipos,setEquipos] = useState([]);
 
   const [laboratorios, setLaboratorios] = useState([]);
   const [error, setError] = useState(null);
@@ -37,8 +41,28 @@ function DashboardAdmin() {
       }
     }
 
+    async function cargarReservasPendientes() {
+      try {
+        const datos = await obtenerReservas();
+        setReservas(datos.filter((r) => r.estado === 'P'));
+      } catch (error) {
+        setError(error.message);
+      }
+    }
+
+    async function cargarCantEquipos(){
+      try{
+        const datos = await obtenerEquipos();
+        setEquipos(datos);
+      }catch(err){
+        setError(err.message);
+      }
+    }
+
     obtIncidencias();
     obtLaboratorios();
+    cargarReservasPendientes();
+    cargarCantEquipos();
 
   },[]);
 
@@ -82,8 +106,8 @@ function DashboardAdmin() {
 
           <div className="desc-resumen-card">
             <h1>Equipos</h1>
-            <h2>96</h2>
-            <span>Disponibles: 86</span>
+            <h2>{equipos.length}</h2>
+            <span>Disponibles: {equipos.filter((e) => e.estado === 'O').length}</span>
           </div>
         </aside>
 
@@ -133,62 +157,35 @@ function DashboardAdmin() {
           </thead>
 
           <tbody>
-            <tr>
-              <td>R-0158</td>
-              <td>María Torres (Docente)</td>
-              <td>Lab. 2 – Redes</td>
-              <td>Hoy, 14:00 – 16:00</td>
-              <td>Práctica de configuración</td>
-              <td>
-                <div className="acciones-reserva">
-                  <button className="btn-aceptar" type="button">
-                    Aprobar
-                  </button>
 
-                  <button className="btn-rechazar" type="button">
-                    Rechazar
-                  </button>
-                </div>
-              </td>
-            </tr>
+            {reservas.map((reserva) => (
+              <tr key={reserva.codigo}>
+                <td>{reserva.codigo}</td>
+                <td>{reserva.usuario}</td>
+                <td>{reserva.labNombre}</td>
+                <td>
+                  {new Date(`${reserva.dia}T00:00:00`).toLocaleDateString(
+                    "es-EC",
+                  )}
+                  {" – "}
+                  {String(reserva.horaInicio).padStart(2, "0")}:00 a{" "}
+                  {String(reserva.horaFinal).padStart(2, "0")}:00
+                </td>
+                <td>{reserva.motivo}</td>
+                <td>
+                  <div className="acciones-reserva">
+                    <button className="btn-aceptar" type="button">
+                      Aprobar
+                    </button>
+                    <button className="btn-rechazar" type="button">
+                      Rechazar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
 
-            <tr>
-              <td>R-0159</td>
-              <td>Carlos Andrade (Docente)</td>
-              <td>Lab. 1 – Base de Datos</td>
-              <td>Mañana, 10:00 – 12:00</td>
-              <td>Clase – Gestión de BD</td>
-              <td>
-                <div className="acciones-reserva">
-                  <button className="btn-aceptar" type="button">
-                    Aprobar
-                  </button>
-
-                  <button className="btn-rechazar" type="button">
-                    Rechazar
-                  </button>
-                </div>
-              </td>
-            </tr>
-
-            <tr>
-              <td>R-0160</td>
-              <td>Elena Paredes (Docente)</td>
-              <td>Lab. 3 – Programación</td>
-              <td>Mañana, 15:00 – 17:00</td>
-              <td>Práctica de desarrollo</td>
-              <td>
-                <div className="acciones-reserva">
-                  <button className="btn-aceptar" type="button">
-                    Aprobar
-                  </button>
-
-                  <button className="btn-rechazar" type="button">
-                    Rechazar
-                  </button>
-                </div>
-              </td>
-            </tr>
+          
           </tbody>
         </table>
       </section>

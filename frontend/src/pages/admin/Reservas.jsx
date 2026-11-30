@@ -2,7 +2,7 @@ import { Clock, CheckCircle, XCircle, CalendarDays } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   obtenerResumenReservas,
-  obtenerTodas,
+  obtenerReservas,
 } from "../../services/reservaService";
 import "./style/reservas.css";
 
@@ -40,7 +40,7 @@ function Reservas() {
 
     async function cargarTodas() {
       try {
-        const datos = await obtenerTodas();
+        const datos = await obtenerReservas();
         setReservas(datos);
       } catch (error) {
         console.error("Error al cargar las reservas:", error);

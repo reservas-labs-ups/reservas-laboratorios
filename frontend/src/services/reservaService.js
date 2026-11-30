@@ -4,6 +4,6 @@ export function obtenerResumenReservas() {
   return api.get("/reservas/resumen");
 }
 
-export function obtenerTodas(){
+export function obtenerReservas(){
   return api.get("/reservas");
 }
