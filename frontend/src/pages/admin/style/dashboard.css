@@ -1,0 +1,190 @@
+/* Dashboard general */
+
+.dashboard-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 30px;
+}
+
+/* Resumen */
+
+.dashboard-resumen {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.aside-dashboard-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background-color: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-md);
+}
+
+.icon-resumen-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background-color: var(--admin-background);
+  border-radius: var(--radius-md);
+  color: var(--admin-primary);
+}
+
+.icon-resumen-card svg {
+  width: 30px;
+  height: 30px;
+}
+
+.desc-resumen-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.desc-resumen-card h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.desc-resumen-card h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.desc-resumen-card span {
+  font-size: 13px;
+  color: var(--admin-text);
+}
+
+/* Secciones de reservas e incidencias */
+
+.dashboard-reservas,
+.dashboard-incidencias {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 25px;
+  background-color: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-md);
+}
+
+/* Encabezados */
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.dashboard-header svg {
+  color: var(--admin-primary);
+}
+
+.dashboard-header a {
+  margin-left: auto;
+  color: var(--admin-primary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dashboard-header a:hover {
+  text-decoration: underline;
+}
+
+/* Tablas */
+
+.dashboard-reservas table,
+.dashboard-incidencias table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dashboard-reservas th,
+.dashboard-reservas td,
+.dashboard-incidencias th,
+.dashboard-incidencias td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--admin-border);
+  font-size: 14px;
+}
+
+.dashboard-reservas th,
+.dashboard-incidencias th {
+  background-color: var(--admin-background);
+  font-weight: 600;
+}
+
+.dashboard-reservas tbody tr:hover,
+.dashboard-incidencias tbody tr:hover {
+  background-color: var(--admin-background);
+}
+
+/* Estados de incidencias */
+
+.estado-incidencia {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estado-incidencia.pendiente {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.estado-incidencia.proceso {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* Contenedor de botones */
+.acciones-reserva {
+  display: flex;
+  gap: 10px;
+}
+
+/* Botones */
+.btn-aceptar {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #16a34a;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-aceptar:hover {
+  background-color: #15803d;
+}
+
+.btn-rechazar {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #dc2626;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-rechazar:hover {
+  background-color: #b91c1c;
+}
