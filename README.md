@@ -79,3 +79,15 @@ Todos tienen la contraseña **`Admin123`**.
 | Reportes | `/api/reportes/ocupacion` - `/equipos-incidencias` | Admin |
 
 Todas las rutas, menos el login, requieren el header `Authorization: Bearer <token>`.
+
+## Pruebas automáticas
+
+Con el servidor encendido y la base recién creada:
+
+```bash
+cd backend
+npm run db:reset   # en una terminal, luego: npm run dev
+npm test           # en otra terminal
+```
+
+Prueban los permisos por rol y las reglas de reservas. Al terminar, ejecuta `npm run db:reset` para restaurar los datos de prueba.
