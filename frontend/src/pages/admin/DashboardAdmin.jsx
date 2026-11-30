@@ -1,13 +1,18 @@
 import {useState, useEffect} from 'react'
 import { PcCase, Monitor, Calendar, TriangleAlert } from "lucide-react";
 import { Link } from "react-router";
+
 import {obtenerIncidencias} from '../../services/incidenciaService.js'
+import {obtenerLaboratorios} from '../../services/laboratorioService.js'
+
 import "./style/dashboard.css";
 
 function DashboardAdmin() {
 
   const [incidencias, setIncidencias] = useState([]);
   const [incidenciasPendientes, setIncidenciasPendientes] = useState([]);
+
+  const [laboratorios, setLaboratorios] = useState([]);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -23,7 +28,17 @@ function DashboardAdmin() {
         }
     }
 
+    async function obtLaboratorios(){
+      try{
+        const datos = await obtenerLaboratorios();
+        setLaboratorios(datos);
+      }catch(err){
+        setError(err.message);
+      }
+    }
+
     obtIncidencias();
+    obtLaboratorios();
 
   },[]);
 
@@ -55,7 +70,7 @@ function DashboardAdmin() {
 
           <div className="desc-resumen-card">
             <h1>Laboratorios</h1>
-            <h2>4</h2>
+            <h2>{laboratorios.length}</h2>
             <span>Operativos</span>
           </div>
         </aside>
