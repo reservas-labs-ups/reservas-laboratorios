@@ -9,6 +9,8 @@ router.use(verificarToken);
 router.get('/', controller.listar);
 router.get('/:id', controller.obtener);
 router.post('/', controller.crear);
+router.put('/:id', permitirRoles('A'), controller.actualizar);
 router.patch('/:id', permitirRoles('A'), controller.gestionar);
+router.delete('/:id', permitirRoles('A'), controller.eliminar);
 
 export default router;

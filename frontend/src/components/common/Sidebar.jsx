@@ -20,6 +20,7 @@ const menus = {
     { nombre: "Dashboard", ruta: "/admin", icono: LayoutDashboard },
     { nombre: "Usuarios", ruta: "/admin/usuarios", icono: Users },
     { nombre: "Laboratorios", ruta: "/admin/laboratorios", icono: Building2 },
+    { nombre: "Equipos", ruta: "/admin/equipos", icono: PcCase },
     { nombre: "Reservas", ruta: "/admin/reservas", icono: CalendarDays },
     { nombre: "Incidencias", ruta: "/admin/incidencias", icono: AlertTriangle },
     { nombre: "Reportes", ruta: "/admin/reportes", icono: FileBarChart },

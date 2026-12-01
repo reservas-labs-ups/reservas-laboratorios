@@ -60,4 +60,25 @@ function gestionar(req, res) {
     }
 }
 
-export { listar, obtener, crear, gestionar };
+function actualizar(req, res) {
+    try {
+        const datos = req.body ?? {};
+        validarRequeridos(datos, ['descripcion', 'equipoCodigo', 'prioridad']);
+        validarEntero(datos.equipoCodigo, 'equipoCodigo', 1);
+        validarOpcion(datos.prioridad, PRIORIDADES_INCIDENCIA, 'prioridad');
+        res.json(incidenciasService.actualizar(obtenerId(req), datos));
+    } catch (error) {
+        manejarError(res, error);
+    }
+}
+
+function eliminar(req, res) {
+    try {
+        incidenciasService.eliminar(obtenerId(req));
+        res.status(204).send();
+    } catch (error) {
+        manejarError(res, error);
+    }
+}
+
+export { listar, obtener, crear, gestionar, actualizar, eliminar };

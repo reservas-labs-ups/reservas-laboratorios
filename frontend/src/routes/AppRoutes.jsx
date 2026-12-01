@@ -19,6 +19,7 @@ import ReservasAdmin from "../pages/admin/Reservas.jsx";
 import UsuariosAdmin from "../pages/admin/Usuarios.jsx";
 import IncidenciasAdmin from "../pages/admin/Incidencias.jsx";
 import LabsAdmin from "../pages/admin/Laboratorios.jsx";
+import EquiposAdmin from "../pages/admin/Equipos.jsx";
 import ReportesAdmin from "../pages/admin/Reportes.jsx";
 
 
@@ -45,6 +46,7 @@ function AppRoutes() {
           <Route path="usuarios" element={<UsuariosAdmin />}/>
           <Route path="incidencias" element={<IncidenciasAdmin />}/>
           <Route path="laboratorios" element={<LabsAdmin />}/>
+          <Route path="equipos" element={<EquiposAdmin />}/>
           <Route path="reportes" element={<ReportesAdmin />}/>
         </Route>
       </Route>

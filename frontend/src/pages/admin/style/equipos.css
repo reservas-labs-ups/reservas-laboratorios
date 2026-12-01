@@ -1,0 +1,34 @@
+.equipos-titulo-fila { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.equipos-titulo-fila h1 { margin:0; }
+.btn-agregar-equipo { display:flex; align-items:center; gap:8px; padding:10px 16px; border:0; border-radius:var(--radius-md); background:var(--admin-primary); color:#fff; cursor:pointer; }
+.dashboard-equipos { display:flex; flex-direction:column; gap:20px; padding:25px; overflow-x:auto; background:var(--admin-surface); border:1px solid var(--admin-border); border-radius:var(--radius-md); }
+.dashboard-equipos table { width:100%; border-collapse:collapse; }
+.dashboard-equipos th,.dashboard-equipos td { padding:15px; border-bottom:1px solid var(--admin-border); text-align:left; font-size:14px; }
+.dashboard-equipos th { background:var(--admin-background); font-weight:600; }
+.dashboard-equipos tbody tr:hover { background:var(--admin-background); }
+.etiqueta-estado-equipo { display:inline-block; padding:5px 10px; border-radius:20px; font-size:12px; font-weight:600; }
+.etiqueta-estado-equipo.operativo { background:#dcfce7; color:#166534; }
+.etiqueta-estado-equipo.danado { background:#fef2f2; color:#b45353; }
+.etiqueta-estado-equipo.reparacion { background:#fef3c7; color:#a16207; }
+.acciones-equipo { display:flex; gap:8px; }
+.btn-icono-equipo { display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:9px; background:transparent; cursor:pointer; }
+.btn-icono-equipo.editar { border:1px solid var(--admin-primary); color:var(--admin-primary); }
+.btn-icono-equipo.eliminar { border:1px solid #b45353; color:#b45353; }
+.equipos-error { margin:0; color:#b42318; }
+.footer-equipos,.paginacion-equipos { display:flex; align-items:center; gap:12px; }
+.footer-equipos { justify-content:space-between; }
+.paginacion-equipos button { display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); cursor:pointer; }
+.paginacion-equipos button:disabled { opacity:.45; cursor:not-allowed; }
+.modal-equipo-fondo { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:20px; background:rgba(15,23,42,.55); }
+.modal-equipo { width:min(100%,500px); background:var(--admin-surface); border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+.modal-equipo>header { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--admin-border); }
+.modal-equipo h2 { margin:0; font-size:20px; }
+.modal-equipo header button { border:0; background:transparent; color:var(--admin-text); cursor:pointer; }
+.modal-equipo form { display:grid; gap:16px; padding:22px; }
+.modal-equipo label { display:grid; gap:7px; color:var(--admin-text); font-size:14px; }
+.modal-equipo input,.modal-equipo select { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); font:inherit; }
+.modal-equipo form footer { display:flex; justify-content:flex-end; gap:10px; }
+.modal-equipo form footer button { padding:9px 15px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); cursor:pointer; }
+.modal-equipo form footer .btn-guardar-equipo { border-color:var(--admin-primary); background:var(--admin-primary); color:white; }
+.modal-equipo form footer button:disabled { opacity:.6; cursor:not-allowed; }
+@media(max-width:700px) { .equipos-titulo-fila,.footer-equipos { align-items:flex-start; flex-direction:column; } }

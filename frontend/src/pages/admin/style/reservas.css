@@ -42,3 +42,10 @@
   background-color: #fef2f2;
   color: #b45353;
 }
+.filtros-reservas { display:flex; flex-wrap:wrap; gap:8px; padding:16px 20px; }
+.filtros-reservas button, .paginacion-reservas button { border:1px solid var(--admin-border); border-radius:8px; padding:8px 12px; background:var(--admin-surface); color:var(--admin-text); cursor:pointer; }
+.filtros-reservas button.filtro-reserva-activo { background:var(--admin-primary); border-color:var(--admin-primary); color:#fff; }
+.paginacion-reservas { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 20px; }
+.paginacion-reservas div { display:flex; align-items:center; gap:12px; }
+.paginacion-reservas button:disabled { opacity:.45; cursor:not-allowed; }
+@media(max-width:700px) { .paginacion-reservas { flex-direction:column; align-items:flex-start; } }

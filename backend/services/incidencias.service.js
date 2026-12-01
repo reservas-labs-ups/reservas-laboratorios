@@ -87,4 +87,17 @@ function gestionar(id, { estado, estadoEquipo }) {
     return obtenerPorId(id);
 }
 
-export { obtenerTodas, obtenerPorId, crear, gestionar };
+function actualizar(id, { descripcion, prioridad, equipoCodigo }) {
+    obtenerPorId(id);
+    equiposService.obtenerPorId(Number(equipoCodigo));
+    db.prepare(`UPDATE LAB_INCIDENCIAS SET inc_descripcion = ?, inc_prioridad = ?, equ_codigo = ? WHERE inc_codigo = ?`)
+        .run(descripcion, prioridad, Number(equipoCodigo), id);
+    return obtenerPorId(id);
+}
+
+function eliminar(id) {
+    obtenerPorId(id);
+    db.prepare('DELETE FROM LAB_INCIDENCIAS WHERE inc_codigo = ?').run(id);
+}
+
+export { obtenerTodas, obtenerPorId, crear, gestionar, actualizar, eliminar };

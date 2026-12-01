@@ -255,6 +255,7 @@
   font-size: 12px;
   font-weight: 600;
 }
+.estado-revision { display:inline-block; padding:5px 10px; border-radius:20px; font-size:12px; font-weight:600; background:#dbeafe; color:#1d4ed8; }
 
 .estado-pendiente {
   background: #fef3c7;
@@ -316,6 +317,23 @@
   color: #9ca3af;
   cursor: default;
 }
+.select-estado-incidencia { max-width:140px; padding:7px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); }
+.btn-eliminar-incidencia { display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; cursor:pointer; background:transparent; border:1px solid #b45353; color:#b45353; }
+.btn-eliminar-incidencia svg { width:17px; height:17px; }
+.incidencia-error { margin:0 24px; color:#b42318; }
+.modal-incidencia-fondo { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:20px; background:rgba(15,23,42,.55); }
+.modal-incidencia { width:min(100%,520px); background:var(--admin-surface); border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+.modal-incidencia>header { display:flex; justify-content:space-between; align-items:center; padding:18px 22px; border-bottom:1px solid var(--admin-border); }
+.modal-incidencia h2 { margin:0; font-size:20px; }
+.modal-incidencia header button { border:0; background:transparent; color:var(--admin-text); cursor:pointer; }
+.modal-incidencia form { display:grid; gap:16px; padding:22px; }
+.modal-incidencia label { display:grid; gap:7px; color:var(--admin-text); font-size:14px; }
+.modal-incidencia input,.modal-incidencia select,.modal-incidencia textarea { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); font:inherit; }
+.modal-incidencia textarea { min-height:100px; resize:vertical; }
+.modal-incidencia form footer { display:flex; justify-content:flex-end; gap:10px; }
+.modal-incidencia form footer button { padding:9px 15px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); cursor:pointer; }
+.modal-incidencia form footer button[type=submit] { background:var(--admin-primary); border-color:var(--admin-primary); color:white; }
+.modal-incidencia form footer button:disabled { opacity:.6; cursor:not-allowed; }
 
 /* Paginación */
 .footer-incidencias {
