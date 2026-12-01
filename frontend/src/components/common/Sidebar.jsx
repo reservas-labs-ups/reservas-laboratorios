@@ -39,11 +39,6 @@ const menus = {
 
   Estudiante: [
     { nombre: "Dashboard", ruta: "/estudiante", icono: LayoutDashboard },
-    {
-      nombre: "Laboratorios",
-      ruta: "/estudiante/laboratorios",
-      icono: Building2,
-    },
     { nombre: "Reservas", ruta: "/estudiante/reservas", icono: CalendarDays },
     {
       nombre: "Incidencias",
@@ -88,7 +83,11 @@ function Sidebar({ rol }) {
           const Icono = opcion.icono;
 
           return (
-            <NavLink to={opcion.ruta} key={opcion.ruta} end={opcion.ruta === `/${rol?.toLowerCase()}`}>
+            <NavLink
+              to={opcion.ruta}
+              key={opcion.ruta}
+              end={opcion.ruta === `/${rol?.toLowerCase()}`}
+            >
               <Icono size={20} />
               <span>{opcion.nombre}</span>
             </NavLink>
