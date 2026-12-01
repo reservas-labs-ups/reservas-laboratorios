@@ -196,7 +196,7 @@ function Equipos() {
                 };
                 return (
                   <tr key={equipo.codigo}>
-                    <td>EQ-{String(equipo.codigo).padStart(4, "0")}</td>
+                    <td>{equipo.codigo}</td>
                     <td>{equipo.tipo}</td>
                     <td>{equipo.laboratorio}</td>
                     <td>

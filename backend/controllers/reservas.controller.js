@@ -10,7 +10,7 @@ import {
 } from "../utils/validaciones.js";
 import { ESTADOS_RESERVA } from "../utils/constantes.js";
 import { esAdmin, verificarPropietario } from "../utils/permisos.js";
-import { validarCancelable } from "../services/reglasReservas.service.js";
+import { validarCancelable, validarReserva } from "../services/reglasReservas.service.js";
 
 function listar(req, res) {
   try {
@@ -134,6 +134,19 @@ function cambiarEstado(req, res) {
 
     if (datos.estado === "C") {
       validarCancelable(reserva);
+    }
+    if (datos.estado === "A") {
+      if (reserva.estado !== "P") {
+        throw new HttpError(400, "Solo se pueden aprobar solicitudes pendientes");
+      }
+      validarReserva({
+        dia: reserva.dia,
+        horarioCodigo: reserva.horarioCodigo,
+        usuarioCodigo: reserva.usuarioCodigo,
+        laboratorioCodigo: reserva.laboratorioCodigo,
+        equipoCodigo: reserva.equipoCodigo,
+        excluirId: id,
+      });
     }
 
     res.json(reservasService.cambiarEstado(id, datos.estado));

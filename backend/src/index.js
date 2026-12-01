@@ -14,10 +14,25 @@ import notificacionesRoutes from '../routes/notificaciones.routes.js';
 import incidenciasRoutes from '../routes/incidencias.routes.js';
 import reportesRoutes from '../routes/reportes.routes.js';
 import materiasRoutes from '../routes/materias.routes.js';
+import { finalizarVencidas } from '../services/reservas.service.js';
 import { CARPETA_UPLOADS } from '../middlewares/subirFoto.middleware.js';
 import { rutaNoEncontrada, manejadorErrores } from '../middlewares/errores.middleware.js';
 
 const app = express();
+
+try {
+    finalizarVencidas();
+} catch (error) {
+    console.error('No se pudieron finalizar las reservas vencidas al iniciar:', error);
+}
+const temporizadorReservas = setInterval(() => {
+    try {
+        finalizarVencidas();
+    } catch (error) {
+        console.error('No se pudieron finalizar las reservas vencidas:', error);
+    }
+}, 15_000);
+temporizadorReservas.unref();
 
 app.use(cors());
 app.use(express.json());

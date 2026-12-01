@@ -31,14 +31,33 @@ const SELECT_RESERVA = `
     JOIN LAB_LABORATORIOS l ON l.lab_codigo = r.lab_codigo
 `;
 
+function textoFranja(reserva) {
+    return `${reserva.labNombre}, ${reserva.dia} de ${String(reserva.horaInicio).padStart(2, '0')}:00 a ${String(reserva.horaFinal).padStart(2, '0')}:00`;
+}
+
 function finalizarVencidas() {
-    db.prepare(`
-        UPDATE LAB_RESERVAS SET res_estado = 'F'
-        WHERE res_estado = 'A'
-          AND res_dia || ' ' || printf('%02d:00:00', (
-                SELECT hor_hora_final FROM LAB_HORARIOS h WHERE h.hor_codigo = LAB_RESERVAS.hor_codigo
-              )) <= datetime('now', 'localtime')
-    `).run();
+    const vencidas = db.prepare(`
+        ${SELECT_RESERVA}
+        WHERE r.res_estado = 'A'
+          AND r.res_dia || ' ' || printf('%02d:00:00', h.hor_hora_final) <= datetime('now', 'localtime')
+    `).all();
+    if (!vencidas.length) return 0;
+
+    const finalizar = db.transaction(() => {
+        let cantidad = 0;
+        const actualizar = db.prepare("UPDATE LAB_RESERVAS SET res_estado = 'F' WHERE res_codigo = ? AND res_estado = 'A'");
+        for (const reserva of vencidas) {
+            const resultado = actualizar.run(reserva.codigo);
+            if (!resultado.changes) continue;
+            cantidad += 1;
+            notificacionesService.crear({
+                usuarioCodigo: reserva.usuarioCodigo,
+                mensaje: `Tu reserva de ${textoFranja(reserva)} finalizó automáticamente.`,
+            });
+        }
+        return cantidad;
+    });
+    return finalizar();
 }
 
 function obtenerTodas({ usuario, laboratorio, estado, dia } = {}) {
@@ -100,6 +119,13 @@ function notificarAdministradores(mensaje) {
     }
 }
 
+function notificarUsuarioReserva(reserva, mensaje) {
+    notificacionesService.crear({
+        usuarioCodigo: reserva.usuarioCodigo,
+        mensaje: `${mensaje}: ${textoFranja(reserva)}.`,
+    });
+}
+
 function crear({
     cantidadEquipos,
     dia,
@@ -140,10 +166,11 @@ function crear({
 
     const reserva = obtenerPorId(resultado.lastInsertRowid);
 
-    if (!reserva.equipoCodigo) {
-        notificarAdministradores(
-            `Nueva solicitud de ${reserva.usuario}: ${reserva.laboratorio}, ${reserva.dia} de ${reserva.horaInicio}:00 a ${reserva.horaFinal}:00 (${reserva.materia})`,
-        );
+    notificarAdministradores(
+        `${reserva.equipoCodigo ? 'Nueva reserva' : 'Nueva solicitud de laboratorio'} de ${reserva.usuario}: ${textoFranja(reserva)} (${reserva.materia})`,
+    );
+    if (reserva.equipoCodigo) {
+        notificarUsuarioReserva(reserva, 'Tu reserva fue aprobada automáticamente');
     }
 
     return reserva;
@@ -221,22 +248,24 @@ function responderSolicitud(id, estado, mensaje) {
     ).run(estado, mensaje ?? null, id);
 
     const resultado = estado === "A" ? "aprobada" : "rechazada";
-
-    notificacionesService.crear({
-        usuarioCodigo: reserva.usuarioCodigo,
-        mensaje: `Su reserva de ${reserva.laboratorio} para el ${reserva.dia} fue ${resultado}${mensaje ? `: ${mensaje}` : ""}`,
-    });
+    notificarUsuarioReserva(reserva, `Tu solicitud fue ${resultado}${mensaje ? `: ${mensaje}` : ""}`);
 
     return obtenerPorId(id);
 }
 
 function cambiarEstado(id, estado) {
-    obtenerPorId(id);
+    const reserva = obtenerPorId(id);
+    if (reserva.estado === estado) return reserva;
 
     db.prepare("UPDATE LAB_RESERVAS SET res_estado = ? WHERE res_codigo = ?").run(
         estado,
         id,
     );
+
+    if (estado === 'C') notificarUsuarioReserva(reserva, 'Tu reserva fue cancelada');
+    else if (estado === 'A') notificarUsuarioReserva(reserva, 'Tu solicitud fue aprobada');
+    else if (estado === 'R') notificarUsuarioReserva(reserva, 'Tu solicitud fue rechazada');
+    else if (estado === 'F') notificarUsuarioReserva(reserva, 'Tu reserva finalizó');
 
     return obtenerPorId(id);
 }
@@ -289,4 +318,5 @@ export {
     cambiarEstado,
     eliminar,
     obtenerResumen,
+    finalizarVencidas,
 };

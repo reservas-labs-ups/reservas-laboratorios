@@ -63,7 +63,15 @@ function crear({ descripcion, prioridad, usuarioCodigo, equipoCodigo }) {
         `)
         .run(descripcion, prioridad ?? 'M', Number(usuarioCodigo), Number(equipoCodigo));
 
-    return obtenerPorId(resultado.lastInsertRowid);
+    const incidencia = obtenerPorId(resultado.lastInsertRowid);
+    const administradores = db.prepare("SELECT usu_codigo AS codigo FROM LAB_USUARIOS WHERE usu_rol = 'A'").all();
+    for (const administrador of administradores) {
+        notificacionesService.crear({
+            usuarioCodigo: administrador.codigo,
+            mensaje: `Nueva incidencia de ${incidencia.usuario}: ${incidencia.equipo} en ${incidencia.laboratorio} (prioridad ${incidencia.prioridad}).`,
+        });
+    }
+    return incidencia;
 }
 
 const NOMBRES_ESTADO = { P: 'pendiente', R: 'en revisión', A: 'arreglada' };

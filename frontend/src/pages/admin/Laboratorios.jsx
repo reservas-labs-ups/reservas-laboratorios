@@ -181,7 +181,6 @@ function Laboratorios() {
                 <table>
                     <thead>
                         <tr>
-                            <th>Foto</th>
                             <th>Id</th>
                             <th>Nombre</th>
                             <th>Ubicación</th>
@@ -207,13 +206,7 @@ function Laboratorios() {
 
                                 return (
                                     <tr key={laboratorio.codigo}>
-                                        <td>
-                                            {laboratorio.foto ? (
-                                                <img className="miniatura-laboratorio" src={obtenerUrlFoto(laboratorio.foto)} alt={`Foto de ${laboratorio.nombre}`} />
-                                            ) : (
-                                                <span className="sin-foto-laboratorio" aria-label="Sin foto"><ImageIcon size={20} /></span>
-                                            )}
-                                        </td>
+
                                         <td>{laboratorio.codigo}</td>
                                         <td>{laboratorio.nombre}</td>
                                         <td>{laboratorio.ubicacion}</td>

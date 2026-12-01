@@ -1,5 +1,6 @@
 import db from '../../database/connection.js';
 import { HttpError } from '../utils/errores.js';
+import * as notificacionesService from './notificaciones.service.js';
 
 const SELECT_LABORATORIO = `
     SELECT
@@ -42,9 +43,11 @@ function crear({ nombre, ubicacion, capacidad, estado, software, foto }) {
 
 // actualiza los campos
 function actualizar(id, { nombre, ubicacion, capacidad, estado, software, foto }) {
-    obtenerPorId(id);
+    const anterior = obtenerPorId(id);
+    const pasarAMantenimiento = estado === 'M' && anterior.estado !== 'M';
 
-    db.prepare(`
+    const actualizarDatos = db.transaction(() => {
+        db.prepare(`
         UPDATE LAB_LABORATORIOS SET
             lab_nombre = COALESCE(?, lab_nombre),
             lab_ubicacion = COALESCE(?, lab_ubicacion),
@@ -53,17 +56,44 @@ function actualizar(id, { nombre, ubicacion, capacidad, estado, software, foto }
             lab_software = COALESCE(?, lab_software),
             lab_foto = COALESCE(?, lab_foto)
         WHERE lab_codigo = ?
-    `).run(
-        nombre ?? null,
-        ubicacion ?? null,
-        capacidad !== undefined ? Number(capacidad) : null,
-        estado ?? null,
-        software ?? null,
-        foto ?? null,
-        id
-    );
+        `).run(
+            nombre ?? null,
+            ubicacion ?? null,
+            capacidad !== undefined ? Number(capacidad) : null,
+            estado ?? null,
+            software ?? null,
+            foto ?? null,
+            id
+        );
 
-    return obtenerPorId(id);
+        if (pasarAMantenimiento) {
+            const reservas = db.prepare(`
+                SELECT r.res_codigo AS codigo, r.usu_codigo AS usuarioCodigo,
+                       r.res_dia AS dia, h.hor_hora_inicio AS horaInicio,
+                       h.hor_hora_final AS horaFinal, l.lab_nombre AS laboratorio
+                FROM LAB_RESERVAS r
+                JOIN LAB_HORARIOS h ON h.hor_codigo = r.hor_codigo
+                JOIN LAB_LABORATORIOS l ON l.lab_codigo = r.lab_codigo
+                WHERE r.lab_codigo = ? AND r.res_estado IN ('P', 'A')
+            `).all(id);
+            const mensajeCancelacion = 'Cancelada automáticamente porque el laboratorio pasó a mantenimiento';
+            const cancelar = db.prepare(`
+                UPDATE LAB_RESERVAS
+                SET res_estado = 'C', res_mensaje = ?
+                WHERE res_codigo = ? AND res_estado IN ('P', 'A')
+            `);
+            for (const reserva of reservas) {
+                if (!cancelar.run(mensajeCancelacion, reserva.codigo).changes) continue;
+                notificacionesService.crear({
+                    usuarioCodigo: reserva.usuarioCodigo,
+                    mensaje: `Tu reserva de ${reserva.laboratorio} del ${reserva.dia}, de ${String(reserva.horaInicio).padStart(2, '0')}:00 a ${String(reserva.horaFinal).padStart(2, '0')}:00 se canceló porque el laboratorio pasó a mantenimiento.`,
+                });
+            }
+        }
+
+        return obtenerPorId(id);
+    });
+    return actualizarDatos();
 }
 
 function eliminar(id) {

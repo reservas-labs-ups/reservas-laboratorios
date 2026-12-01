@@ -2,6 +2,7 @@ import db from '../../database/connection.js';
 import { HttpError } from '../utils/errores.js';
 import * as horariosService from './horarios.service.js';
 import * as laboratoriosService from './laboratorios.service.js';
+import * as notificacionesService from './notificaciones.service.js';
 
 const SELECT_BLOQUEO = `
     SELECT
@@ -99,7 +100,16 @@ function crearClaseFija(datos, usuarioCodigo) {
     if (reservaExistente) {
         throw new HttpError(409, 'Ya hay una reserva en esa franja; no se puede registrar la clase fija');
     }
-    return crear({ ...datos, tipo: 'C' });
+    const bloqueo = crear({ ...datos, tipo: 'C' });
+    const docente = db.prepare('SELECT usu_nombre AS nombre FROM LAB_USUARIOS WHERE usu_codigo = ?').get(Number(usuarioCodigo));
+    const administradores = db.prepare("SELECT usu_codigo AS codigo FROM LAB_USUARIOS WHERE usu_rol = 'A'").all();
+    for (const administrador of administradores) {
+        notificacionesService.crear({
+            usuarioCodigo: administrador.codigo,
+            mensaje: `Nueva clase fija de ${docente?.nombre ?? 'un docente'} en ${laboratorio.nombre}, ${fecha} de ${String(horario.horaInicio).padStart(2, '0')}:00 a ${String(horario.horaFinal).padStart(2, '0')}:00.`,
+        });
+    }
+    return bloqueo;
 }
 
 function eliminar(id) {

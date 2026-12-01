@@ -38,7 +38,7 @@ const ESTADOS = {
 const FORMULARIO_VACIO = { descripcion: "", prioridad: "M", equipoCodigo: "" };
 
 function etiquetaEquipo(equipo) {
-  const codigo = `EQ-${String(equipo.codigo).padStart(4, "0")}`;
+  const codigo = equipo.codigo;
   return `${codigo} · ${equipo.tipo} · ${equipo.laboratorio}`;
 }
 
@@ -352,7 +352,7 @@ function Incidencias() {
                     <tr key={incidencia.codigo}>
                       <td>{incidencia.codigo}</td>
                       <td>{incidencia.descripcion}</td>
-                      <td>{`EQ-${String(incidencia.equipoCodigo).padStart(4, "0")} · ${incidencia.equipo} · ${incidencia.laboratorio}`}</td>
+                      <td>{`${incidencia.equipoCodigo} · ${incidencia.equipo} · ${incidencia.laboratorio}`}</td>
                       <td>{incidencia.usuario}</td>
                       <td>
                         <span className={clasePrioridad}>{prioridad}</span>

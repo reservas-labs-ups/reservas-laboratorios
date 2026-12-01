@@ -1,4 +1,4 @@
-import { Bell } from "lucide-react";
+import NotificationPanel from "./NotificationPanel.jsx";
 import "./style/Navbar.css";
 
 function Navbar({ rol }) {
@@ -25,9 +25,7 @@ function Navbar({ rol }) {
       </div>
 
       <div className="navbar-notification">
-        <button id="navbar-btn-notification" type="button">
-          <Bell />
-        </button>
+        <NotificationPanel />
       </div>
     </header>
   );

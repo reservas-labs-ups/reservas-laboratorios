@@ -60,6 +60,21 @@
   height: 22px;
 }
 
+.panel-notificaciones { position:relative; }
+.btn-notificaciones { position:relative; display:flex; align-items:center; justify-content:center; width:45px; height:45px; border:1px solid var(--admin-border); border-radius:var(--radius-md); background:var(--admin-surface); color:var(--admin-text); cursor:pointer; }
+.btn-notificaciones:hover { background:var(--admin-background); color:var(--admin-primary); }
+.btn-notificaciones > svg { width:22px; height:22px; }
+.contador-notificaciones { position:absolute; top:-7px; right:-7px; min-width:19px; padding:2px 4px; border:2px solid var(--admin-sidebar); border-radius:999px; background:#dc2626; color:white; font-size:10px; font-weight:700; line-height:14px; text-align:center; }
+.lista-notificaciones { position:absolute; z-index:40; top:56px; right:0; display:flex; width:min(380px,calc(100vw - 32px)); max-height:min(520px,calc(100vh - 100px)); flex-direction:column; overflow:hidden; border:1px solid var(--admin-border); border-radius:12px; background:var(--admin-surface); color:var(--admin-text); box-shadow:0 16px 40px #0003; }
+.lista-notificaciones > header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 16px; border-bottom:1px solid var(--admin-border); }
+.lista-notificaciones > header h2,.lista-notificaciones > header span { margin:0; }.lista-notificaciones > header h2 { font-size:17px; }.lista-notificaciones > header span { font-size:12px; opacity:.7; }
+.lista-notificaciones > header button { display:grid; place-items:center; width:30px; height:30px; border:0; border-radius:6px; background:transparent; color:inherit; cursor:pointer; }
+.marcar-notificaciones-leidas { display:flex; align-items:center; gap:7px; margin:10px 12px 0; padding:8px; border:0; border-radius:7px; background:var(--admin-background); color:var(--admin-primary); font-size:12px; cursor:pointer; }
+.items-notificaciones { overflow-y:auto; }
+.notificacion { padding:13px 15px; border-bottom:1px solid var(--admin-border); }.notificacion.sin-leer { background:color-mix(in srgb,var(--admin-primary) 7%,var(--admin-surface)); }
+.notificacion p { margin:0 0 7px; font-size:13px; line-height:1.45; }.notificacion time { font-size:11px; opacity:.65; }
+.sin-notificaciones,.error-notificaciones { margin:0; padding:18px; font-size:13px; }.error-notificaciones { color:#b42318; }
+
 /* Docente */
 
 .navbar-main[data-rol="Docente"] {
