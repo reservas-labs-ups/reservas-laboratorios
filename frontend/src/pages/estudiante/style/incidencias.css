@@ -1,0 +1,201 @@
+.incidencias-estudiante {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+.incidencias-header h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  color: var(--admin-text);
+}
+
+.incidencias-header p {
+  margin: 0;
+  color: var(--admin-text);
+  opacity: 0.75;
+}
+
+.contenido-incidencias-estudiante {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.lista-reservas-incidencias,
+.formulario-incidencia-estudiante {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  background: var(--estudiante-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+.header-reservas-incidencias,
+.header-formulario-incidencia {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.header-reservas-incidencias > svg,
+.header-formulario-incidencia > svg {
+  flex-shrink: 0;
+  color: var(--estudiante-primary);
+}
+
+.header-reservas-incidencias h2,
+.header-formulario-incidencia h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: var(--admin-text);
+}
+
+.header-reservas-incidencias p,
+.header-formulario-incidencia p {
+  margin: 0;
+  color: var(--admin-text);
+  opacity: 0.75;
+  line-height: 1.5;
+}
+
+.lista-reservas-incidencias table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.lista-reservas-incidencias th,
+.lista-reservas-incidencias td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--admin-border);
+  font-size: 14px;
+}
+
+.lista-reservas-incidencias th {
+  font-weight: 600;
+}
+
+.estado-reserva-incidencia {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estado-reserva-incidencia.aprobada {
+  background: var(--color-success-bg);
+  color: #166534;
+}
+
+.estado-reserva-incidencia.finalizada {
+  background: var(--estudiante-background);
+  color: var(--admin-text);
+}
+
+.btn-reportar-reserva {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--estudiante-primary);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--estudiante-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-reportar-reserva:hover {
+  background: var(--estudiante-primary);
+  color: white;
+}
+
+.form-incidencia-estudiante {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.campo-incidencia-estudiante {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-incidencia-estudiante label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--admin-text);
+}
+
+.campo-incidencia-estudiante select,
+.campo-incidencia-estudiante textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  background: var(--estudiante-surface);
+  color: var(--admin-text);
+  font: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.campo-incidencia-estudiante select:focus,
+.campo-incidencia-estudiante textarea:focus {
+  border-color: var(--estudiante-primary);
+}
+
+.campo-incidencia-estudiante textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.btn-registrar-incidencia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--estudiante-primary);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-registrar-incidencia:hover {
+  filter: brightness(0.92);
+}
+
+@media (max-width: 1200px) {
+  .contenido-incidencias-estudiante {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .incidencias-estudiante {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .lista-reservas-incidencias,
+  .formulario-incidencia-estudiante {
+    padding: 16px;
+  }
+}
