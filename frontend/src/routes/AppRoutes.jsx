@@ -22,7 +22,6 @@ import LabsAdmin from "../pages/admin/Laboratorios.jsx";
 import EquiposAdmin from "../pages/admin/Equipos.jsx";
 import ReportesAdmin from "../pages/admin/Reportes.jsx";
 
-import LaboratoriosEstudiante from "../pages/estudiante/Laboratorios";
 import ReservasEstudiante from "../pages/estudiante/Reservas";
 import IncidenciasEstudiante from "../pages/estudiante/Incidencias";
 
@@ -64,7 +63,6 @@ function AppRoutes() {
       <Route element={<ProtectedRoute rolesPermitidos={[ROLES.ESTUDIANTE]} />}>
         <Route path="/estudiante" element={<EstudianteLayout />}>
           <Route index element={<DashboardEstudiante />} />
-          <Route path="laboratorios" element={<LaboratoriosEstudiante />} />
           <Route path="reservas" element={<ReservasEstudiante />} />
           <Route path="incidencias" element={<IncidenciasEstudiante />} />
         </Route>
