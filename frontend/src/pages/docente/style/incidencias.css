@@ -1,0 +1,205 @@
+.incidencias-docente {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+.incidencias-docente-header h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  color: var(--admin-text);
+}
+
+.incidencias-docente-header p {
+  margin: 0;
+  color: var(--admin-text);
+  opacity: 0.75;
+}
+
+.contenido-incidencias-docente {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.lista-reservas-docente,
+.formulario-incidencia-docente {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+.header-lista-reservas-docente,
+.header-form-incidencia-docente {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.header-lista-reservas-docente > svg {
+  flex-shrink: 0;
+  color: var(--admin-primary);
+}
+
+.header-lista-reservas-docente h2,
+.header-form-incidencia-docente h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: var(--admin-text);
+}
+
+.header-lista-reservas-docente p,
+.header-form-incidencia-docente p {
+  margin: 0;
+  color: var(--admin-text);
+  opacity: 0.75;
+  line-height: 1.5;
+}
+
+.lista-reservas-docente table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.lista-reservas-docente th,
+.lista-reservas-docente td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--admin-border);
+  font-size: 14px;
+}
+
+.lista-reservas-docente th {
+  font-weight: 600;
+}
+
+.estado-reserva-incidencia-docente {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estado-reserva-incidencia-docente.aprobada {
+  background: var(--color-success-bg);
+  color: #166534;
+}
+
+.estado-reserva-incidencia-docente.pendiente {
+  background: var(--color-warning-bg);
+  color: #92400e;
+}
+
+.estado-reserva-incidencia-docente.finalizada {
+  background: var(--admin-background);
+  color: var(--admin-text);
+}
+
+.btn-reportar-docente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--admin-primary);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--admin-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-reportar-docente:hover {
+  background: var(--admin-primary);
+  color: white;
+}
+
+.formulario-incidencia-docente form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.campo-incidencia-docente {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-incidencia-docente label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--admin-text);
+}
+
+.campo-incidencia-docente select,
+.campo-incidencia-docente textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  background: var(--admin-surface);
+  color: var(--admin-text);
+  font: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.campo-incidencia-docente select:focus,
+.campo-incidencia-docente textarea:focus {
+  border-color: var(--admin-primary);
+}
+
+.campo-incidencia-docente textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.btn-registrar-incidencia-docente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--admin-primary);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-registrar-incidencia-docente:hover {
+  filter: brightness(0.92);
+}
+
+@media (max-width: 1200px) {
+  .contenido-incidencias-docente {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .incidencias-docente {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .lista-reservas-docente,
+  .formulario-incidencia-docente {
+    padding: 16px;
+  }
+}
