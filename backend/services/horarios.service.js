@@ -31,8 +31,22 @@ function validarRango(horaInicio, horaFinal) {
     }
 }
 
+function validarSinCruce(horaInicio, horaFinal, excluirCodigo) {
+    const cruce = db.prepare(`
+        SELECT hor_codigo AS codigo
+        FROM LAB_HORARIOS
+        WHERE hor_hora_inicio < ? AND hor_hora_final > ?
+          AND (? IS NULL OR hor_codigo <> ?)
+        LIMIT 1
+    `).get(horaFinal, horaInicio, excluirCodigo ?? null, excluirCodigo ?? null);
+    if (cruce) {
+        throw new HttpError(400, 'El horario se cruza con otra franja registrada');
+    }
+}
+
 function crear({ horaInicio, horaFinal }) {
     validarRango(Number(horaInicio), Number(horaFinal));
+    validarSinCruce(Number(horaInicio), Number(horaFinal));
 
     const resultado = db
         .prepare('INSERT INTO LAB_HORARIOS (hor_hora_inicio, hor_hora_final) VALUES (?, ?)')
@@ -48,6 +62,7 @@ function actualizar(id, { horaInicio, horaFinal }) {
     const nuevoInicio = horaInicio !== undefined ? Number(horaInicio) : actual.horaInicio;
     const nuevoFinal = horaFinal !== undefined ? Number(horaFinal) : actual.horaFinal;
     validarRango(nuevoInicio, nuevoFinal);
+    validarSinCruce(nuevoInicio, nuevoFinal, id);
 
     db.prepare('UPDATE LAB_HORARIOS SET hor_hora_inicio = ?, hor_hora_final = ? WHERE hor_codigo = ?')
         .run(nuevoInicio, nuevoFinal, id);

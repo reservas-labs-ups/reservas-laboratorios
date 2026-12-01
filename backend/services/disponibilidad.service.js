@@ -20,7 +20,7 @@ function diasDeLaSemana(fecha) {
     });
 }
 
-function disponibilidadSemanal(laboratorioCodigo, semana) {
+function disponibilidadSemanal(laboratorioCodigo, semana, usuario) {
     const laboratorio = laboratoriosService.obtenerPorId(laboratorioCodigo);
     const horarios = horariosService.obtenerTodos();
     const dias = diasDeLaSemana(semana);
@@ -29,7 +29,7 @@ function disponibilidadSemanal(laboratorioCodigo, semana) {
 
     const bloqueos = db
         .prepare(`
-            SELECT blo_fecha AS fecha, hor_codigo AS horarioCodigo, blo_motivo AS motivo
+            SELECT blo_fecha AS fecha, hor_codigo AS horarioCodigo, blo_tipo AS tipo, blo_motivo AS motivo
             FROM LAB_BLOQUEOS
             WHERE blo_fecha BETWEEN ? AND ? AND (lab_codigo = ? OR lab_codigo IS NULL)
         `)
@@ -37,9 +37,16 @@ function disponibilidadSemanal(laboratorioCodigo, semana) {
 
     const reservas = db
         .prepare(`
-            SELECT res_dia AS dia, hor_codigo AS horarioCodigo, equ_codigo AS equipoCodigo, res_estado AS estado
-            FROM LAB_RESERVAS
-            WHERE lab_codigo = ? AND res_dia BETWEEN ? AND ? AND res_estado IN ('P', 'A')
+            SELECT r.res_codigo AS codigo, r.res_dia AS dia, r.hor_codigo AS horarioCodigo,
+                   r.equ_codigo AS equipoCodigo, r.res_estado AS estado, r.res_motivo AS motivo,
+                   r.res_cantidad_equipos AS cantidadEquipos, r.usu_codigo AS usuarioCodigo,
+                   u.usu_nombre AS usuario, m.mat_nombre AS materia,
+                   e.equ_tipo AS equipo
+            FROM LAB_RESERVAS r
+            JOIN LAB_USUARIOS u ON u.usu_codigo = r.usu_codigo
+            LEFT JOIN LAB_MATERIAS m ON m.mat_codigo = r.mat_codigo
+            LEFT JOIN LAB_EQUIPOS e ON e.equ_codigo = r.equ_codigo
+            WHERE r.lab_codigo = ? AND r.res_dia BETWEEN ? AND ? AND r.res_estado IN ('P', 'A')
         `)
         .all(laboratorioCodigo, desde, hasta);
 
@@ -62,16 +69,25 @@ function disponibilidadSemanal(laboratorioCodigo, semana) {
             const enFranja = reservas.filter((r) => r.dia === dia && r.horarioCodigo === horario.codigo);
             const completaAprobada = enFranja.some((r) => r.equipoCodigo === null && r.estado === 'A');
             const puestosOcupados = enFranja.filter((r) => r.equipoCodigo !== null).length;
+            const reservasVisibles = usuario?.rol === 'A'
+                ? enFranja
+                : enFranja.filter((r) => r.usuarioCodigo === usuario?.codigo);
+            franja.reservas = reservasVisibles.map(({ usuarioCodigo, ...reserva }) => reserva);
+            franja.bloqueoTipo = bloqueo?.tipo ?? null;
 
             if (laboratorio.estado === 'M') {
                 Object.assign(franja, { estado: 'bloqueada', cuposLibres: 0, motivo: 'Laboratorio en mantenimiento' });
             } else if (bloqueo) {
                 Object.assign(franja, { estado: 'bloqueada', cuposLibres: 0, motivo: bloqueo.motivo });
-            } else if (completaAprobada) {
+            } else if (usuario?.rol !== 'A' && reservasVisibles.length) {
+                Object.assign(franja, { estado: 'reservada', cuposLibres: 0, motivo: reservasVisibles[0].motivo });
+            } else if (completaAprobada && usuario?.rol === 'A') {
                 Object.assign(franja, { estado: 'reservada', cuposLibres: 0, motivo: 'Reservado completo por un docente' });
             } else {
-                franja.cuposLibres = Math.max(laboratorio.capacidad - puestosOcupados, 0);
-                if (franja.cuposLibres === 0) {
+                franja.cuposLibres = usuario?.rol === 'A'
+                    ? Math.max(laboratorio.capacidad - puestosOcupados, 0)
+                    : laboratorio.capacidad;
+                if (franja.cuposLibres === 0 && usuario?.rol === 'A') {
                     Object.assign(franja, { estado: 'reservada', motivo: 'Sin cupos' });
                 }
             }

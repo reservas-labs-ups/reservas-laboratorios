@@ -1,0 +1,32 @@
+.calendario-reservas-panel { grid-column:1 / -1; display:flex; flex-direction:column; gap:18px; padding:22px; background:var(--admin-surface); border:1px solid var(--admin-border); border-radius:var(--radius-md); color:var(--admin-text); }
+.calendario-reservas-header { display:flex; align-items:center; gap:12px; }
+.calendario-reservas-header > svg { color:var(--admin-primary); }
+.calendario-reservas-header h2,.calendario-reservas-header p { margin:0; }
+.calendario-reservas-header h2 { font-size:19px; }
+.calendario-reservas-header p { margin-top:4px; font-size:13px; opacity:.75; }
+.calendario-reservas-panel .calendario-controles { display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.calendario-reservas-panel .calendario-controles label { display:flex; flex-direction:column; gap:6px; font-size:14px; font-weight:600; }
+.calendario-reservas-panel .calendario-controles select { min-height:40px; padding:8px 10px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); }
+.calendario-reservas-panel .navegacion-semana { display:flex; align-items:center; gap:12px; }
+.calendario-reservas-panel .navegacion-semana button { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); cursor:pointer; }
+.calendario-reservas-panel .navegacion-semana svg { width:18px; }
+.calendario-tabla-wrap { overflow-x:auto; }
+.calendario-tabla { width:100%; border-collapse:collapse; min-width:700px; }
+.calendario-tabla th,.calendario-tabla td { padding:8px; border:1px solid var(--admin-border); text-align:left; vertical-align:top; font-size:12px; }
+.calendario-tabla thead th { background:var(--admin-background); font-weight:650; }
+.calendario-tabla tbody th { min-width:116px; white-space:nowrap; background:var(--admin-background); }
+.celda-calendario { display:flex; min-height:56px; flex-direction:column; gap:4px; padding:7px; border-radius:6px; }
+.celda-vacia { background:transparent; }
+.estado-libre { background:#ecfdf3; color:#166534; }
+.estado-reservada { background:#fff7e6; color:#9a6700; }
+.estado-bloqueada { background:#fef2f2; color:#b42318; }
+.sin-datos { background:var(--admin-background); color:var(--admin-text); }
+.evento-calendario { display:flex; flex-direction:column; gap:3px; padding-bottom:5px; border-bottom:1px solid currentColor; }
+.evento-calendario:last-child { padding:0; border:0; }
+.evento-calendario small { font-size:10px; font-weight:600; }
+.leyenda-calendario { display:flex; flex-wrap:wrap; gap:16px; font-size:12px; }
+.leyenda-calendario span { display:flex; align-items:center; gap:6px; }
+.leyenda-calendario i { width:12px; height:12px; border-radius:3px; }
+.leyenda-libre { background:#86efac; }.leyenda-reservado { background:#fcd34d; }.leyenda-bloqueado { background:#fca5a5; }
+.horarios-mensaje.error { margin:0; padding:11px 13px; border-radius:8px; background:#fef2f2; color:#b42318; }
+@media(max-width:620px) { .calendario-reservas-panel { padding:15px; }.calendario-reservas-panel .navegacion-semana { width:100%; justify-content:space-between; } }

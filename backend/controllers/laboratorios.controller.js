@@ -64,7 +64,7 @@ function disponibilidad(req, res) {
     try {
         validarRequeridos(req.query, ['semana']);
         validarFecha(req.query.semana, 'semana');
-        res.json(disponibilidadService.disponibilidadSemanal(obtenerId(req), req.query.semana));
+        res.json(disponibilidadService.disponibilidadSemanal(obtenerId(req), req.query.semana, req.usuario));
     } catch (error) {
         manejarError(res, error);
     }

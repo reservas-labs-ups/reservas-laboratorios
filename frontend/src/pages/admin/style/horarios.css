@@ -1,0 +1,38 @@
+.pagina-horarios { gap: 20px; }
+.horarios-panel { display:flex; flex-direction:column; gap:18px; padding:22px; background:var(--admin-surface); border:1px solid var(--admin-border); border-radius:var(--radius-md); }
+.calendario-controles { display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.calendario-controles label,.modal-horario label { display:flex; flex-direction:column; gap:6px; color:var(--admin-text); font-size:14px; font-weight:600; }
+.calendario-controles select,.modal-horario input { min-height:40px; padding:8px 10px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); }
+.navegacion-semana { display:flex; align-items:center; gap:12px; }
+.navegacion-semana button,.acciones-horario button,.modal-horario header button { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); cursor:pointer; }
+.navegacion-semana svg { width:18px; }
+.calendario-tabla-wrap,.tabla-horarios-wrap { overflow-x:auto; }
+.calendario-tabla,.tabla-horarios { width:100%; border-collapse:collapse; min-width:700px; }
+.calendario-tabla th,.calendario-tabla td,.tabla-horarios th,.tabla-horarios td { padding:9px; border:1px solid var(--admin-border); text-align:left; vertical-align:top; font-size:13px; }
+.calendario-tabla thead th,.tabla-horarios th { background:var(--admin-background); font-weight:650; }
+.calendario-tabla tbody th { min-width:120px; white-space:nowrap; background:var(--admin-background); }
+.celda-calendario { display:flex; min-height:58px; flex-direction:column; gap:4px; padding:8px; border-radius:7px; }
+.celda-calendario span { font-size:11px; }
+.estado-libre { background:#ecfdf3; color:#166534; }
+.estado-reservada { background:#fff7e6; color:#9a6700; }
+.estado-bloqueada { background:#fef2f2; color:#b42318; }
+.sin-datos { background:var(--admin-background); color:var(--admin-text); }
+.leyenda-calendario { display:flex; gap:18px; color:var(--admin-text); font-size:12px; }
+.leyenda-calendario span { display:flex; align-items:center; gap:6px; }
+.leyenda-calendario i { width:12px; height:12px; border-radius:3px; }
+.leyenda-libre { background:#86efac; }.leyenda-reservado { background:#fcd34d; }.leyenda-bloqueado { background:#fca5a5; }
+.horarios-lista-titulo { align-items:center; }
+.horarios-lista-titulo > div { flex:1; }
+.btn-nuevo-horario { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:38px; padding:8px 13px; border:0; border-radius:8px; background:var(--admin-primary); color:white; font-weight:600; cursor:pointer; }
+.btn-nuevo-horario:disabled { opacity:.65; cursor:wait; }
+.acciones-horario { display:flex; gap:8px; }
+.acciones-horario button { width:34px; height:34px; }
+.horarios-mensaje { margin:0; padding:11px 13px; border-radius:8px; font-size:14px; }
+.horarios-mensaje.error { background:#fef2f2; color:#b42318; }.horarios-mensaje.exito { background:#ecfdf3; color:#166534; }
+.modal-horario-fondo { position:fixed; z-index:30; inset:0; display:grid; place-items:center; padding:20px; background:#11182780; }
+.modal-horario { display:flex; width:min(100%,420px); flex-direction:column; gap:16px; padding:22px; border-radius:12px; background:var(--admin-surface); box-shadow:0 18px 50px #0003; }
+.modal-horario header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.modal-horario header h2 { margin:0; font-size:19px; }.modal-horario header button { border:0; }
+.acciones-modal-horario { display:flex; justify-content:flex-end; gap:10px; margin-top:4px; }
+.acciones-modal-horario > button:first-child { padding:8px 13px; border:1px solid var(--admin-border); border-radius:8px; background:transparent; color:var(--admin-text); cursor:pointer; }
+@media(max-width:620px) { .horarios-panel { padding:15px; }.horarios-lista-titulo { align-items:flex-start; flex-wrap:wrap; }.horarios-lista-titulo .btn-nuevo-horario { width:100%; }.navegacion-semana { width:100%; justify-content:space-between; } }

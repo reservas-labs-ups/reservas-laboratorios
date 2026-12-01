@@ -7,6 +7,7 @@ import {
   CalendarDays,
   AlertTriangle,
   FileBarChart,
+  Clock3,
 } from "lucide-react";
 
 import { NavLink, useNavigate } from "react-router";
@@ -22,6 +23,7 @@ const menus = {
     { nombre: "Laboratorios", ruta: "/admin/laboratorios", icono: Building2 },
     { nombre: "Equipos", ruta: "/admin/equipos", icono: PcCase },
     { nombre: "Reservas", ruta: "/admin/reservas", icono: CalendarDays },
+    { nombre: "Horarios", ruta: "/admin/horarios", icono: Clock3 },
     { nombre: "Incidencias", ruta: "/admin/incidencias", icono: AlertTriangle },
     { nombre: "Reportes", ruta: "/admin/reportes", icono: FileBarChart },
   ],

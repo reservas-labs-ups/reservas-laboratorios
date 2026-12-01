@@ -1,5 +1,6 @@
 import { MapPin, Users, CalendarDays, Monitor, Building2 } from "lucide-react";
 import imgLab from "../../assets/imagen-laboratorio.jpeg";
+import CalendarioReservas from "../../components/calendar/CalendarioReservas.jsx";
 
 import "./style/laboratorios.css";
 
@@ -38,6 +39,8 @@ function ReservasEstudiante() {
           </div>
         </article>
       </section>
+
+      <CalendarioReservas />
 
       <section className="laboratorios-disponibles">
         <header className="laboratorios-disponibles-header">
