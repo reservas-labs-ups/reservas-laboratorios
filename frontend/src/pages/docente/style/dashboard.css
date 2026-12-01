@@ -6,6 +6,8 @@
   box-sizing: border-box;
 }
 
+.dashboard-page-header h1,.dashboard-page-header p { margin:0; }.dashboard-page-header p { margin-top:5px; color:var(--admin-text); opacity:.75; }
+
 .resumen-docente {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -28,6 +28,7 @@ import IncidenciasEstudiante from "../pages/estudiante/Incidencias";
 
 import Reservas from "../pages/docente/Reservas";
 import Incidencias from "../pages/docente/Incidencias";
+import LaboratoriosDocente from "../pages/docente/Laboratorios.jsx";
 
 function RutaLogin() {
   const { usuario, cargando } = useAuth();
@@ -62,9 +63,9 @@ function AppRoutes() {
       <Route element={<ProtectedRoute rolesPermitidos={[ROLES.DOCENTE]} />}>
         <Route path="/docente" element={<DocenteLayout />}>
           <Route index element={<DashboardDocente />} />
-          <Route path="/docente" element={<DashboardDocente />} />
-          <Route path="/docente/reservas" element={<Reservas />} />
-          <Route path="/docente/incidencias" element={<Incidencias />} />
+          <Route path="laboratorios" element={<LaboratoriosDocente />} />
+          <Route path="reservas" element={<Reservas />} />
+          <Route path="incidencias" element={<Incidencias />} />
         </Route>
       </Route>
 

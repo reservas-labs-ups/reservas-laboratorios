@@ -70,8 +70,9 @@ Todos tienen la contraseña **`Admin123`**.
 | Perfil | `GET /api/auth/perfil` | Con sesión |
 | Laboratorios | `/api/laboratorios` | Ver: todos - Modificar: admin |
 | Equipos | `/api/equipos` | Ver: todos - Modificar: admin |
-| Horarios | `/api/horarios` | Ver: todos - Modificar: admin |
-| Bloqueos | `/api/bloqueos` | Ver: todos - Modificar: admin |
+| Horarios | `GET /api/horarios` | Ver: todos (franjas definidas por seed) |
+| Bloqueos | `/api/bloqueos` | Ver: todos - Crear clase fija: docentes - Crear/eliminar cualquier bloqueo: admin |
+| Asignaturas | `GET /api/materias` | Con sesión |
 | Reservas | `/api/reservas` | Cada uno las suyas -Admin todas |
 | Aprobar / rechazar | `PATCH /api/reservas/:id/aprobar` - `/rechazar` | Admin |
 | Incidencias | `/api/incidencias` | Reportar: todos - Gestionar: admin |

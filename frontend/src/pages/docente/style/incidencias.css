@@ -1,3 +1,22 @@
+.incidencias { display:flex; flex-direction:column; gap:20px; padding:25px; box-sizing:border-box; }
+.incidencias-docente-conectadas .formulario-incidencia-docente,.lista-incidencias-docente { display:flex; flex-direction:column; gap:16px; padding:22px; border:1px solid var(--admin-border); border-radius:var(--radius-md); background:var(--admin-surface); }
+.incidencias-docente-conectadas .header-form-incidencia-docente,.lista-incidencias-docente header { padding:0; border:0; }
+.incidencias-docente-conectadas .header-form-incidencia-docente h2 { display:flex; align-items:center; gap:8px; margin:0 0 5px; }
+.incidencias-docente-conectadas .header-form-incidencia-docente p,.lista-incidencias-docente header p { margin:0; color:var(--admin-text); opacity:.75; }
+.incidencias-docente-conectadas .formulario-incidencia-docente form { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.incidencias-docente-conectadas .formulario-incidencia-docente form label { display:flex; flex-direction:column; gap:7px; font-size:14px; font-weight:600; }
+.incidencias-docente-conectadas .formulario-incidencia-docente input,.incidencias-docente-conectadas .formulario-incidencia-docente select,.incidencias-docente-conectadas .formulario-incidencia-docente textarea { min-height:42px; padding:10px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); font:inherit; }
+.incidencias-docente-conectadas .formulario-incidencia-docente .descripcion-incidencia-docente { grid-column:1/-1; }
+.incidencias-docente-conectadas .formulario-incidencia-docente textarea { min-height:100px; resize:vertical; }
+.incidencias-docente-conectadas .btn-registrar-incidencia-docente { display:flex; align-items:center; justify-content:center; gap:8px; width:max-content; padding:10px 15px; border:0; border-radius:8px; background:var(--admin-primary); color:white; cursor:pointer; }
+.incidencias-docente-conectadas .btn-registrar-incidencia-docente:disabled { opacity:.55; cursor:not-allowed; }
+.lista-incidencias-docente header h2 { margin:0 0 5px; font-size:20px; }
+.tabla-incidencias-docente-wrap { overflow-x:auto; }
+.tabla-incidencias-docente-wrap table { width:100%; min-width:760px; border-collapse:collapse; }
+.tabla-incidencias-docente-wrap th,.tabla-incidencias-docente-wrap td { padding:11px; border-bottom:1px solid var(--admin-border); text-align:left; font-size:13px; }
+.tabla-incidencias-docente-wrap th { background:var(--admin-background); }
+@media(max-width:650px) { .incidencias-docente-conectadas .formulario-incidencia-docente form { grid-template-columns:1fr; }.incidencias-docente-conectadas .formulario-incidencia-docente .descripcion-incidencia-docente { grid-column:auto; } }
+
 .incidencias-docente {
   display: flex;
   flex-direction: column;

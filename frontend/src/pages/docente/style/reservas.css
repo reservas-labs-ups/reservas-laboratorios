@@ -6,6 +6,29 @@
   box-sizing: border-box;
 }
 
+.formulario-reserva-docente,.panel-reservas-propias-docente { display:flex; flex-direction:column; gap:18px; padding:24px; background:var(--admin-surface); border:1px solid var(--admin-border); border-radius:var(--radius-md); }
+.formulario-reserva-docente > header h2,.formulario-reserva-docente > header p,.panel-reservas-propias-docente header h2,.panel-reservas-propias-docente header p { margin:0; }
+.formulario-reserva-docente > header p,.panel-reservas-propias-docente header p { margin-top:5px; color:var(--admin-text); opacity:.75; }
+.formulario-reserva-docente form { display:flex; flex-direction:column; gap:18px; }
+.modo-reserva-docente { display:flex; gap:20px; flex-wrap:wrap; }
+.modo-reserva-docente label { display:flex; align-items:center; gap:8px; font-size:14px; }
+.campos-reserva-docente { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.campos-reserva-docente label { display:flex; flex-direction:column; gap:7px; font-size:14px; font-weight:600; }
+.campos-reserva-docente input,.campos-reserva-docente select { min-height:42px; padding:10px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); font:inherit; }
+.campos-reserva-docente .motivo-reserva-docente { grid-column:1/-1; }
+.formulario-reserva-docente .btn-reservar-docente { width:max-content; min-width:190px; }
+.panel-reservas-propias-docente header h2 { display:flex; align-items:center; gap:9px; font-size:20px; }
+.panel-reservas-propias-docente header h2 svg { color:var(--admin-primary); }
+.tabla-docente-wrap { overflow-x:auto; }
+.tabla-docente-wrap table { width:100%; min-width:760px; border-collapse:collapse; }
+.tabla-docente-wrap th,.tabla-docente-wrap td { padding:12px; border-bottom:1px solid var(--admin-border); text-align:left; font-size:13px; }
+.tabla-docente-wrap th { background:var(--admin-background); }
+.estado-docente { display:inline-block; padding:4px 9px; border-radius:20px; background:var(--admin-background); font-size:12px; font-weight:600; }
+.estado-docente.pendiente { background:#fef3c7; color:#92400e; }.estado-docente.aprobada { background:#dcfce7; color:#166534; }.estado-docente.rechazada { background:#fee2e2; color:#991b1b; }.estado-docente.cancelada,.estado-docente.finalizada { color:#475569; }
+.mensaje-reserva-docente { display:block; max-width:220px; margin-top:5px; color:var(--admin-text); }
+.btn-cancelar-reserva-docente { display:inline-flex; align-items:center; gap:6px; padding:7px 9px; border:1px solid #ef4444; border-radius:7px; background:transparent; color:#b91c1c; cursor:pointer; }
+.mensaje-pagina-docente { margin:0; padding:12px 14px; border-radius:8px; }.mensaje-pagina-docente.error { background:#fef2f2; color:#b42318; }.mensaje-pagina-docente.exito { background:#ecfdf3; color:#166534; }
+
 .reservas-docente-header h1 {
   margin: 0 0 6px;
   font-size: 24px;
@@ -257,4 +280,6 @@
   .btn-reservar-equipo-docente {
     width: 100%;
   }
+
+  .campos-reserva-docente { grid-template-columns:1fr; }
 }

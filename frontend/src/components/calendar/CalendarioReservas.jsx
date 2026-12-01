@@ -21,7 +21,9 @@ function semanaActual(fecha) {
 function CalendarioReservas() {
   const [laboratorios, setLaboratorios] = useState([]);
   const [laboratorioCodigo, setLaboratorioCodigo] = useState("");
-  const [semana, setSemana] = useState(() => semanaActual(fechaLocal(new Date())));
+  const [semana, setSemana] = useState(() =>
+    semanaActual(fechaLocal(new Date())),
+  );
   const [disponibilidad, setDisponibilidad] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
@@ -40,7 +42,11 @@ function CalendarioReservas() {
     setCargando(true);
     setError("");
     try {
-      setDisponibilidad(await api.get(`/laboratorios/${laboratorioCodigo}/disponibilidad?semana=${semana}`));
+      setDisponibilidad(
+        await api.get(
+          `/laboratorios/${laboratorioCodigo}/disponibilidad?semana=${semana}`,
+        ),
+      );
     } catch (err) {
       setError(err.message);
       setDisponibilidad(null);
@@ -49,7 +55,9 @@ function CalendarioReservas() {
     }
   }, [laboratorioCodigo, semana]);
 
-  useEffect(() => { cargar(); }, [cargar]);
+  useEffect(() => {
+    cargar();
+  }, [cargar]);
 
   function cambiarSemana(delta) {
     const fecha = new Date(`${semana}T00:00:00`);
@@ -59,19 +67,57 @@ function CalendarioReservas() {
 
   return (
     <section className="calendario-reservas-panel">
-      <header className="calendario-reservas-header"><CalendarDays /><div><h2>Calendario de reservas</h2><p>Se muestran los bloqueos y tus propias reservas.</p></div></header>
+      <header className="calendario-reservas-header">
+        <CalendarDays />
+        <div>
+          <h2>Calendario de reservas</h2>
+          <p>Se muestran los bloqueos y tus propias reservas.</p>
+        </div>
+      </header>
       <div className="calendario-controles">
-        <label>Laboratorio<select value={laboratorioCodigo} onChange={(evento) => setLaboratorioCodigo(evento.target.value)}>
-          {laboratorios.map((laboratorio) => <option key={laboratorio.codigo} value={laboratorio.codigo}>{laboratorio.nombre}</option>)}
-        </select></label>
+        <label>
+          Laboratorio
+          <select
+            value={laboratorioCodigo}
+            onChange={(evento) => setLaboratorioCodigo(evento.target.value)}
+          >
+            {laboratorios.map((laboratorio) => (
+              <option key={laboratorio.codigo} value={laboratorio.codigo}>
+                {laboratorio.nombre}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className="navegacion-semana">
-          <button type="button" aria-label="Semana anterior" onClick={() => cambiarSemana(-1)}><ChevronLeft /></button>
+          <button
+            type="button"
+            aria-label="Semana anterior"
+            onClick={() => cambiarSemana(-1)}
+          >
+            <ChevronLeft />
+          </button>
           <span>Semana del {semana}</span>
-          <button type="button" aria-label="Semana siguiente" onClick={() => cambiarSemana(1)}><ChevronRight /></button>
+          <button
+            type="button"
+            aria-label="Semana siguiente"
+            onClick={() => cambiarSemana(1)}
+          >
+            <ChevronRight />
+          </button>
         </div>
       </div>
-      {error && <p className="horarios-mensaje error" role="alert">{error}</p>}
-      {cargando ? <p>Cargando calendario...</p> : disponibilidad ? <Calendar disponibilidad={disponibilidad} modoPersonal /> : <p>No hay laboratorios disponibles para mostrar.</p>}
+      {error && (
+        <p className="horarios-mensaje error" role="alert">
+          {error}
+        </p>
+      )}
+      {cargando ? (
+        <p>Cargando calendario...</p>
+      ) : disponibilidad ? (
+        <Calendar disponibilidad={disponibilidad} modoPersonal />
+      ) : (
+        <p>No hay laboratorios disponibles para mostrar.</p>
+      )}
     </section>
   );
 }

@@ -1,4 +1,11 @@
-import { Clock, CheckCircle, XCircle, CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Clock,
+  CheckCircle,
+  XCircle,
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   obtenerResumenReservas,
@@ -29,14 +36,20 @@ function Reservas() {
   const [filtroEstado, setFiltroEstado] = useState("");
   const [pagina, setPagina] = useState(1);
 
-  function estaPendiente(reserva){
-    return reserva.estado === 'P' ? true : false;
+  function estaPendiente(reserva) {
+    return reserva.estado === "P" ? true : false;
   }
 
   async function actualizarEstadoReserva(reserva, nuevoEstado) {
     try {
       await cambiarEstado({ ...reserva, estado: nuevoEstado });
-      setReservas((actuales) => actuales.map((actual) => actual.codigo === reserva.codigo ? { ...actual, estado: nuevoEstado } : actual));
+      setReservas((actuales) =>
+        actuales.map((actual) =>
+          actual.codigo === reserva.codigo
+            ? { ...actual, estado: nuevoEstado }
+            : actual,
+        ),
+      );
       setResumen((actual) => ({
         ...actual,
         pendientes: Math.max(0, actual.pendientes - 1),
@@ -73,9 +86,17 @@ function Reservas() {
     cargarTodas();
   }, []);
 
-  const reservasFiltradas = (reservas ?? []).filter((reserva) => !filtroEstado || reserva.estado === filtroEstado);
-  const totalPaginas = Math.max(1, Math.ceil(reservasFiltradas.length / POR_PAGINA));
-  const reservasPagina = reservasFiltradas.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA);
+  const reservasFiltradas = (reservas ?? []).filter(
+    (reserva) => !filtroEstado || reserva.estado === filtroEstado,
+  );
+  const totalPaginas = Math.max(
+    1,
+    Math.ceil(reservasFiltradas.length / POR_PAGINA),
+  );
+  const reservasPagina = reservasFiltradas.slice(
+    (pagina - 1) * POR_PAGINA,
+    pagina * POR_PAGINA,
+  );
 
   return (
     <section className="dashboard-admin">
@@ -128,9 +149,30 @@ function Reservas() {
           <h1>Solicitudes de reserva</h1>
         </header>
 
-        <nav className="filtros-reservas" aria-label="Filtrar reservas por estado">
-          {[['', 'Todas'], ['P', 'Pendientes'], ['A', 'Aprobadas'], ['R', 'Rechazadas'], ['C', 'Canceladas'], ['F', 'Finalizadas']].map(([estado, etiqueta]) => (
-            <button key={estado || 'todas'} type="button" className={filtroEstado === estado ? 'filtro-reserva-activo' : ''} aria-pressed={filtroEstado === estado} onClick={() => { setFiltroEstado(estado); setPagina(1); }}>{etiqueta}</button>
+        <nav
+          className="filtros-reservas"
+          aria-label="Filtrar reservas por estado"
+        >
+          {[
+            ["", "Todas"],
+            ["P", "Pendientes"],
+            ["A", "Aprobadas"],
+            ["R", "Rechazadas"],
+            ["C", "Canceladas"],
+            ["F", "Finalizadas"],
+          ].map(([estado, etiqueta]) => (
+            <button
+              key={estado || "todas"}
+              type="button"
+              className={filtroEstado === estado ? "filtro-reserva-activo" : ""}
+              aria-pressed={filtroEstado === estado}
+              onClick={() => {
+                setFiltroEstado(estado);
+                setPagina(1);
+              }}
+            >
+              {etiqueta}
+            </button>
           ))}
         </nav>
 
@@ -152,7 +194,9 @@ function Reservas() {
           <tbody>
             {errorReservas ? (
               <tr>
-                <td colSpan="7">No se pudieron cargar las reservas: {errorReservas}</td>
+                <td colSpan="7">
+                  No se pudieron cargar las reservas: {errorReservas}
+                </td>
               </tr>
             ) : reservas === null ? (
               <tr>
@@ -189,24 +233,34 @@ function Reservas() {
                       </span>
                     </td>
                     <td>
-
                       {estaPendiente(reserva) && (
                         <div className="acciones-reserva">
-                          <button className="btn-aceptar" type="button" onClick={() => actualizarEstadoReserva(reserva, "A")}>
+                          <button
+                            className="btn-aceptar"
+                            type="button"
+                            onClick={() =>
+                              actualizarEstadoReserva(reserva, "A")
+                            }
+                          >
                             Aprobar
                           </button>
-                          <button className="btn-rechazar" type="button" onClick={() => actualizarEstadoReserva(reserva, "R")}>
+                          <button
+                            className="btn-rechazar"
+                            type="button"
+                            onClick={() =>
+                              actualizarEstadoReserva(reserva, "R")
+                            }
+                          >
                             Rechazar
                           </button>
                         </div>
                       )}
-                      
+
                       {!estaPendiente(reserva) && (
                         <div className="acciones-reserva">
                           <p>-</p>
                         </div>
                       )}
-
                     </td>
                   </tr>
                 );
@@ -214,10 +268,39 @@ function Reservas() {
             )}
           </tbody>
         </table>
-        {reservas !== null && !errorReservas && <footer className="paginacion-reservas">
-          <span>Mostrando {reservasFiltradas.length ? (pagina - 1) * POR_PAGINA + 1 : 0} a {Math.min(pagina * POR_PAGINA, reservasFiltradas.length)} de {reservasFiltradas.length} reservas</span>
-          <div><button type="button" aria-label="Página anterior" disabled={pagina === 1} onClick={() => setPagina((actual) => Math.max(1, actual - 1))}><ChevronLeft size={18}/></button><span>Página {pagina} de {totalPaginas}</span><button type="button" aria-label="Página siguiente" disabled={pagina >= totalPaginas} onClick={() => setPagina((actual) => Math.min(totalPaginas, actual + 1))}><ChevronRight size={18}/></button></div>
-        </footer>}
+        {reservas !== null && !errorReservas && (
+          <footer className="paginacion-reservas">
+            <span>
+              Mostrando{" "}
+              {reservasFiltradas.length ? (pagina - 1) * POR_PAGINA + 1 : 0} a{" "}
+              {Math.min(pagina * POR_PAGINA, reservasFiltradas.length)} de{" "}
+              {reservasFiltradas.length} reservas
+            </span>
+            <div>
+              <button
+                type="button"
+                aria-label="Página anterior"
+                disabled={pagina === 1}
+                onClick={() => setPagina((actual) => Math.max(1, actual - 1))}
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <span>
+                Página {pagina} de {totalPaginas}
+              </span>
+              <button
+                type="button"
+                aria-label="Página siguiente"
+                disabled={pagina >= totalPaginas}
+                onClick={() =>
+                  setPagina((actual) => Math.min(totalPaginas, actual + 1))
+                }
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </footer>
+        )}
       </section>
     </section>
   );

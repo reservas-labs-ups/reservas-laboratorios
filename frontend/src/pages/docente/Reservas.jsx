@@ -1,132 +1,385 @@
-import { MapPin, Users, CalendarDays, Monitor, Building2 } from "lucide-react";
-import imgLab from "../../assets/imagen-laboratorio.jpeg";
+import { useCallback, useEffect, useState } from "react";
+import { CalendarDays, CircleX, Plus } from "lucide-react";
 import CalendarioReservas from "../../components/calendar/CalendarioReservas.jsx";
+import { obtenerLaboratorios } from "../../services/laboratorioService.js";
+import { obtenerHorarios } from "../../services/horarioService.js";
+import {
+  crearReserva,
+  obtenerReservas,
+  cambiarEstado,
+} from "../../services/reservaService.js";
+import api from "../../services/api.js";
 import "./style/reservas.css";
 
+function fechaLocal(fecha) {
+  return `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, "0")}-${String(fecha.getDate()).padStart(2, "0")}`;
+}
+
+const estadoReserva = {
+  P: "Pendiente",
+  A: "Aprobada",
+  R: "Rechazada",
+  C: "Cancelada",
+  F: "Finalizada",
+};
+
+function puedeCancelar(reserva) {
+  if (!["P", "A"].includes(reserva.estado)) return false;
+  const inicio = new Date(
+    `${reserva.dia}T${String(reserva.horaInicio).padStart(2, "0")}:00:00`,
+  );
+  return inicio > new Date();
+}
+
 function Reservas() {
+  const [laboratorios, setLaboratorios] = useState([]);
+  const [horarios, setHorarios] = useState([]);
+  const [materias, setMaterias] = useState([]);
+  const [reservas, setReservas] = useState([]);
+  const [formulario, setFormulario] = useState({
+    laboratorioCodigo: "",
+    horarioCodigo: "",
+    materiaCodigo: "",
+    dia: "",
+    motivo: "",
+    modalidad: "reserva",
+  });
+  const [cargando, setCargando] = useState(true);
+  const [guardando, setGuardando] = useState(false);
+  const [error, setError] = useState("");
+  const [mensaje, setMensaje] = useState("");
+  const [versionCalendario, setVersionCalendario] = useState(0);
+
+  const cargarReservas = useCallback(async () => {
+    try {
+      setReservas(await obtenerReservas());
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
+  useEffect(() => {
+    setCargando(true);
+    Promise.all([
+      obtenerLaboratorios(),
+      obtenerHorarios(),
+      api.get("/materias"),
+      obtenerReservas(),
+    ])
+      .then(([labs, franjas, asignaturas, misReservas]) => {
+        setLaboratorios(labs);
+        setHorarios(franjas);
+        setMaterias(asignaturas);
+        setReservas(misReservas);
+        setFormulario((actual) => ({
+          ...actual,
+          laboratorioCodigo: String(labs[0]?.codigo ?? ""),
+          horarioCodigo: String(franjas[0]?.codigo ?? ""),
+          materiaCodigo: String(asignaturas[0]?.codigo ?? ""),
+          dia: fechaLocal(new Date()),
+        }));
+      })
+      .catch((err) => setError(err.message))
+      .finally(() => setCargando(false));
+  }, []);
+
+  async function guardar(evento) {
+    evento.preventDefault();
+    setGuardando(true);
+    setError("");
+    setMensaje("");
+    try {
+      const laboratorio = laboratorios.find(
+        (lab) => String(lab.codigo) === formulario.laboratorioCodigo,
+      );
+      const materia = materias.find(
+        (item) => String(item.codigo) === formulario.materiaCodigo,
+      );
+      if (!laboratorio || !formulario.horarioCodigo || !formulario.dia) {
+        throw new Error(
+          "Completa el laboratorio, la fecha y la franja horaria.",
+        );
+      }
+      if (formulario.modalidad === "clase") {
+        if (!materia)
+          throw new Error("Selecciona la asignatura de la clase fija.");
+        await api.post("/bloqueos", {
+          fecha: formulario.dia,
+          tipo: "C",
+          motivo: `Clase fija · ${materia.nombre} · ${formulario.motivo.trim()}`,
+          horarioCodigo: Number(formulario.horarioCodigo),
+          laboratorioCodigo: Number(formulario.laboratorioCodigo),
+        });
+        setMensaje(
+          "Clase fija registrada como bloqueo; no se envió como solicitud de reserva.",
+        );
+      } else {
+        if (!materia) throw new Error("Selecciona una asignatura.");
+        const reserva = await crearReserva({
+          cantidadEquipos: laboratorio.capacidad,
+          dia: formulario.dia,
+          motivo: formulario.motivo.trim(),
+          horarioCodigo: Number(formulario.horarioCodigo),
+          materiaCodigo: Number(formulario.materiaCodigo),
+          laboratorioCodigo: Number(formulario.laboratorioCodigo),
+        });
+        setMensaje(
+          `Solicitud enviada. Estado: ${estadoReserva[reserva.estado] ?? reserva.estado}.`,
+        );
+      }
+      setFormulario((actual) => ({
+        ...actual,
+        motivo: "",
+        modalidad: "reserva",
+      }));
+      await cargarReservas();
+      setVersionCalendario((version) => version + 1);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setGuardando(false);
+    }
+  }
+
+  async function cancelar(reserva) {
+    setError("");
+    setMensaje("");
+    try {
+      await cambiarEstado({ codigo: reserva.codigo, estado: "C" });
+      setMensaje("Reserva cancelada.");
+      await cargarReservas();
+      setVersionCalendario((version) => version + 1);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   return (
     <section className="reservas-docente">
       <header className="reservas-docente-header">
         <h1>Reservas</h1>
-        <p>Consulta y reserva los espacios disponibles.</p>
+        <p>Solicita laboratorios para prácticas o registra una clase fija.</p>
       </header>
+      <CalendarioReservas key={versionCalendario} />
 
-      <section className="resumen-reservas-docente">
-        <article className="card-resumen-reservas-docente">
-          <Building2 />
-          <div>
-            <p>Laboratorios disponibles</p>
-            <h2>5</h2>
+      <section className="formulario-reserva-docente">
+        <header>
+          <h2>Nueva solicitud o clase fija</h2>
+          <p>
+            Las prácticas se envían al administrador; las clases fijas se
+            registran directamente como bloqueos.
+          </p>
+        </header>
+        <form onSubmit={guardar}>
+          <div className="modo-reserva-docente">
+            <label>
+              <input
+                type="radio"
+                name="modalidad"
+                value="reserva"
+                checked={formulario.modalidad === "reserva"}
+                onChange={(e) =>
+                  setFormulario({ ...formulario, modalidad: e.target.value })
+                }
+              />{" "}
+              Solicitar laboratorio para práctica
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="modalidad"
+                value="clase"
+                checked={formulario.modalidad === "clase"}
+                onChange={(e) =>
+                  setFormulario({ ...formulario, modalidad: e.target.value })
+                }
+              />{" "}
+              Registrar clase fija
+            </label>
           </div>
-        </article>
-
-        <article className="card-resumen-reservas-docente">
-          <CalendarDays />
-          <div>
-            <p>Mis reservas</p>
-            <h2>3</h2>
-          </div>
-        </article>
-
-        <article className="card-resumen-reservas-docente">
-          <Monitor />
-          <div>
-            <p>Equipos disponibles</p>
-            <h2>24</h2>
-          </div>
-        </article>
-      </section>
-
-      <CalendarioReservas />
-
-      <section className="contenido-reservas-docente">
-        <section className="formulario-reserva-docente">
-          <header>
-            <h2>Reserva de laboratorio</h2>
-            <p>Selecciona un laboratorio para consultar su disponibilidad.</p>
-          </header>
-
-          <form>
-            <div className="campo-reserva-docente">
-              <label htmlFor="laboratorio-docente">Laboratorio</label>
-              <select id="laboratorio-docente" name="laboratorio">
+          <div className="campos-reserva-docente">
+            <label>
+              Laboratorio
+              <select
+                required
+                value={formulario.laboratorioCodigo}
+                onChange={(e) =>
+                  setFormulario({
+                    ...formulario,
+                    laboratorioCodigo: e.target.value,
+                  })
+                }
+              >
                 <option value="">Seleccionar laboratorio</option>
-                <option value="1">Laboratorio de Redes</option>
-                <option value="2">Laboratorio de Sistemas</option>
-                <option value="3">Laboratorio de Desarrollo</option>
+                {laboratorios.map((lab) => (
+                  <option key={lab.codigo} value={lab.codigo}>
+                    {lab.nombre}
+                  </option>
+                ))}
               </select>
-            </div>
-
-            <div className="campo-reserva-docente">
-              <label htmlFor="fecha-docente">Fecha</label>
-              <input type="date" id="fecha-docente" name="fecha" />
-            </div>
-
-            <div className="campo-reserva-docente">
-              <label htmlFor="horario-docente">Horario</label>
-              <select id="horario-docente" name="horario">
-                <option value="">Seleccionar horario</option>
-              </select>
-            </div>
-
-            <div className="campo-reserva-docente">
-              <label htmlFor="descripcion-docente">Descripción</label>
-              <textarea
-                id="descripcion-docente"
-                name="descripcion"
-                placeholder="Describe el motivo de tu reserva..."
+            </label>
+            <label>
+              Fecha
+              <input
+                type="date"
+                required
+                min={fechaLocal(new Date())}
+                value={formulario.dia}
+                onChange={(e) =>
+                  setFormulario({ ...formulario, dia: e.target.value })
+                }
               />
-            </div>
-
-            <button type="submit" className="btn-reservar-docente">
-              <CalendarDays size={18} />
-              Solicitar reserva
-            </button>
-          </form>
-
-          <footer className="footer-reserva-docente">
-            <p>¿Necesitas un equipo en lugar de un laboratorio?</p>
-
-            <button type="button" className="btn-reservar-equipo-docente">
-              <Monitor size={18} />
-              Reservar un equipo
-            </button>
-          </footer>
-        </section>
-
-        <aside className="informacion-laboratorio-docente">
-          <figure>
-            <img src={imgLab} alt="Laboratorio universitario" />
-          </figure>
-
-          <section>
-            <h2>Información del laboratorio</h2>
-
-            <article className="dato-laboratorio-docente">
-              <MapPin />
-              <div>
-                <h3>Ubicación</h3>
-                <p>Cornelio Merchan</p>
-              </div>
-            </article>
-
-            <article className="dato-laboratorio-docente">
-              <Users />
-              <div>
-                <h3>Capacidad</h3>
-                <p>30 estudiantes</p>
-              </div>
-            </article>
-
-            <article className="dato-laboratorio-docente">
-              <div>
-                <h3>Descripción</h3>
-                <p>Descripción del laboratorio.</p>
-              </div>
-            </article>
-          </section>
-        </aside>
+            </label>
+            <label>
+              Franja horaria
+              <select
+                required
+                value={formulario.horarioCodigo}
+                onChange={(e) =>
+                  setFormulario({
+                    ...formulario,
+                    horarioCodigo: e.target.value,
+                  })
+                }
+              >
+                <option value="">Seleccionar franja</option>
+                {horarios.map((horario) => (
+                  <option key={horario.codigo} value={horario.codigo}>
+                    {String(horario.horaInicio).padStart(2, "0")}:00–
+                    {String(horario.horaFinal).padStart(2, "0")}:00
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Asignatura
+              <select
+                required
+                value={formulario.materiaCodigo}
+                onChange={(e) =>
+                  setFormulario({
+                    ...formulario,
+                    materiaCodigo: e.target.value,
+                  })
+                }
+              >
+                <option value="">Seleccionar asignatura</option>
+                {materias.map((materia) => (
+                  <option key={materia.codigo} value={materia.codigo}>
+                    {materia.nombre}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="motivo-reserva-docente">
+              Motivo / tema
+              <input
+                required
+                maxLength="250"
+                value={formulario.motivo}
+                onChange={(e) =>
+                  setFormulario({ ...formulario, motivo: e.target.value })
+                }
+                placeholder="Describe la práctica o el tema de clase"
+              />
+            </label>
+          </div>
+          <button
+            className="btn-reservar-docente"
+            type="submit"
+            disabled={guardando || cargando}
+          >
+            <Plus size={18} />
+            {guardando
+              ? "Guardando..."
+              : formulario.modalidad === "clase"
+                ? "Registrar clase fija"
+                : "Enviar solicitud"}
+          </button>
+        </form>
       </section>
+
+      <section className="panel-reservas-propias-docente">
+        <header>
+          <h2>
+            <CalendarDays /> Mis reservas y solicitudes
+          </h2>
+          <p>
+            Solo aparecen tus reservas. Puedes cancelar las que aún no inician.
+          </p>
+        </header>
+        {cargando ? (
+          <p>Cargando reservas...</p>
+        ) : (
+          <div className="tabla-docente-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Laboratorio</th>
+                  <th>Fecha</th>
+                  <th>Horario</th>
+                  <th>Asignatura</th>
+                  <th>Estado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                {reservas.length ? (
+                  reservas.map((reserva) => (
+                    <tr key={reserva.codigo}>
+                      <td>{reserva.labNombre}</td>
+                      <td>{reserva.dia}</td>
+                      <td>
+                        {String(reserva.horaInicio).padStart(2, "0")}:00–
+                        {String(reserva.horaFinal).padStart(2, "0")}:00
+                      </td>
+                      <td>{reserva.materia}</td>
+                      <td>
+                        <span
+                          className={`estado-docente ${reserva.estado.toLowerCase()}`}
+                        >
+                          {estadoReserva[reserva.estado] ?? reserva.estado}
+                        </span>
+                        {reserva.mensaje && (
+                          <small className="mensaje-reserva-docente">
+                            {reserva.mensaje}
+                          </small>
+                        )}
+                      </td>
+                      <td>
+                        {puedeCancelar(reserva) && (
+                          <button
+                            className="btn-cancelar-reserva-docente"
+                            type="button"
+                            onClick={() => cancelar(reserva)}
+                          >
+                            <CircleX size={16} />
+                            Cancelar
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="6">Todavía no tienes reservas.</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+      {error && (
+        <p className="mensaje-pagina-docente error" role="alert">
+          {error}
+        </p>
+      )}
+      {mensaje && (
+        <p className="mensaje-pagina-docente exito" role="status">
+          {mensaje}
+        </p>
+      )}
     </section>
   );
 }

@@ -13,6 +13,7 @@ import bloqueosRoutes from '../routes/bloqueos.routes.js';
 import notificacionesRoutes from '../routes/notificaciones.routes.js';
 import incidenciasRoutes from '../routes/incidencias.routes.js';
 import reportesRoutes from '../routes/reportes.routes.js';
+import materiasRoutes from '../routes/materias.routes.js';
 import { CARPETA_UPLOADS } from '../middlewares/subirFoto.middleware.js';
 import { rutaNoEncontrada, manejadorErrores } from '../middlewares/errores.middleware.js';
 
@@ -35,6 +36,7 @@ app.use('/api/horarios', horariosRoutes);
 app.use('/api/bloqueos', bloqueosRoutes);
 app.use('/api/incidencias', incidenciasRoutes);
 app.use('/api/reportes', reportesRoutes);
+app.use('/api/materias', materiasRoutes);
 app.use('/uploads', express.static(CARPETA_UPLOADS));
 
 app.use('/api/notificaciones', notificacionesRoutes);

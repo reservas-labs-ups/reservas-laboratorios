@@ -8,7 +8,10 @@ export function obtenerReservas(){
   return api.get("/reservas");
 }
 
+export function crearReserva(reserva) {
+  return api.post("/reservas", reserva);
+}
+
 export function cambiarEstado(reserva){
-  console.log(reserva.codigo);
-  return api.patch(`/reservas/${reserva.codigo}/estado`,reserva)
+  return api.patch(`/reservas/${reserva.codigo}/estado`,reserva);
 }

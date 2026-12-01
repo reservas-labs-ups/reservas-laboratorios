@@ -1,5 +1,7 @@
 import db from '../../database/connection.js';
 import { HttpError } from '../utils/errores.js';
+import * as horariosService from './horarios.service.js';
+import * as laboratoriosService from './laboratorios.service.js';
 
 const SELECT_BLOQUEO = `
     SELECT
@@ -48,6 +50,18 @@ function obtenerPorId(id) {
 }
 
 function crear({ fecha, tipo, motivo, horarioCodigo, laboratorioCodigo }) {
+    const horario = horarioCodigo ? Number(horarioCodigo) : null;
+    const laboratorio = laboratorioCodigo ? Number(laboratorioCodigo) : null;
+    const existente = db.prepare(`
+        SELECT 1 FROM LAB_BLOQUEOS
+        WHERE blo_fecha = ?
+          AND (lab_codigo = ? OR lab_codigo IS NULL OR ? IS NULL)
+          AND (hor_codigo = ? OR hor_codigo IS NULL OR ? IS NULL)
+        LIMIT 1
+    `).get(fecha, laboratorio, laboratorio, horario, horario);
+    if (existente) {
+        throw new HttpError(409, 'Ya existe un bloqueo que coincide con esa fecha, laboratorio y franja');
+    }
     const resultado = db
         .prepare(`
             INSERT INTO LAB_BLOQUEOS (blo_fecha, blo_tipo, blo_motivo, hor_codigo, lab_codigo)
@@ -57,11 +71,35 @@ function crear({ fecha, tipo, motivo, horarioCodigo, laboratorioCodigo }) {
             fecha,
             tipo,
             motivo,
-            horarioCodigo ? Number(horarioCodigo) : null,
-            laboratorioCodigo ? Number(laboratorioCodigo) : null
+            horario,
+            laboratorio
         );
 
     return obtenerPorId(resultado.lastInsertRowid);
+}
+
+function crearClaseFija(datos, usuarioCodigo) {
+    const { fecha, horarioCodigo, laboratorioCodigo } = datos;
+    const horario = horariosService.obtenerPorId(Number(horarioCodigo));
+    const laboratorio = laboratoriosService.obtenerPorId(Number(laboratorioCodigo));
+    const hora = String(horario.horaInicio).padStart(2, '0');
+    if (new Date(`${fecha}T${hora}:00:00`) <= new Date()) {
+        throw new HttpError(400, 'La clase fija debe programarse para una fecha y hora futuras');
+    }
+    if (laboratorio.estado === 'M') {
+        throw new HttpError(409, 'No se puede programar una clase fija en un laboratorio en mantenimiento');
+    }
+    const reservaExistente = db.prepare(`
+        SELECT 1 FROM LAB_RESERVAS
+        WHERE res_dia = ? AND hor_codigo = ?
+          AND (lab_codigo = ? OR usu_codigo = ?)
+          AND res_estado IN ('P', 'A')
+        LIMIT 1
+    `).get(fecha, Number(horarioCodigo), Number(laboratorioCodigo), Number(usuarioCodigo));
+    if (reservaExistente) {
+        throw new HttpError(409, 'Ya hay una reserva en esa franja; no se puede registrar la clase fija');
+    }
+    return crear({ ...datos, tipo: 'C' });
 }
 
 function eliminar(id) {
@@ -69,4 +107,4 @@ function eliminar(id) {
     db.prepare('DELETE FROM LAB_BLOQUEOS WHERE blo_codigo = ?').run(id);
 }
 
-export { obtenerTodos, obtenerPorId, crear, eliminar };
+export { obtenerTodos, obtenerPorId, crear, crearClaseFija, eliminar };

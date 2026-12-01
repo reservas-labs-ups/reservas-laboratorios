@@ -1,0 +1,11 @@
+.laboratorios-docente { display:flex; flex-direction:column; gap:20px; padding:25px; color:var(--admin-text); }
+.laboratorios-docente > header h1,.laboratorios-docente > header p { margin:0; }.laboratorios-docente > header p { margin-top:6px; opacity:.75; }
+.tarjetas-laboratorios-docente { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px; }
+.tarjeta-laboratorio-docente { overflow:hidden; border:1px solid var(--admin-border); border-radius:var(--radius-md); background:var(--admin-surface); }
+.tarjeta-laboratorio-docente > img { display:block; width:100%; height:180px; object-fit:cover; }
+.contenido-tarjeta-laboratorio { display:flex; flex-direction:column; gap:12px; padding:18px; }
+.contenido-tarjeta-laboratorio h2,.contenido-tarjeta-laboratorio p { margin:0; }.contenido-tarjeta-laboratorio h2 { font-size:19px; }
+.estado-lab-docente span { display:inline-block; padding:4px 9px; border-radius:20px; font-size:12px; font-weight:600; }.estado-lab-docente .disponible { background:#dcfce7; color:#166534; }.estado-lab-docente .mantenimiento { background:#fee2e2; color:#991b1b; }
+.ubicacion-lab-docente,.datos-lab-docente span { display:flex; align-items:center; gap:7px; font-size:13px; }.datos-lab-docente { display:flex; flex-direction:column; gap:7px; }.software-lab-docente { font-size:13px; line-height:1.5; }
+.btn-ver-reserva-docente { display:flex; justify-content:center; align-items:center; gap:8px; padding:10px; border-radius:8px; background:var(--admin-primary); color:#fff; text-decoration:none; font-size:14px; font-weight:600; }
+@media(max-width:700px) { .laboratorios-docente { padding:16px; } }

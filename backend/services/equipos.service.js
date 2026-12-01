@@ -7,7 +7,8 @@ const SELECT_EQUIPO = `
         e.equ_tipo AS tipo,
         e.equ_estado AS estado,
         e.lab_codigo AS laboratorioCodigo,
-        l.lab_ubicacion AS laboratorio
+        l.lab_ubicacion AS laboratorio,
+        l.lab_nombre AS labNombre
     FROM LAB_EQUIPOS e
     JOIN LAB_LABORATORIOS l ON l.lab_codigo = e.lab_codigo
 `;

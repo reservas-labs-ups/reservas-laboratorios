@@ -8,7 +8,7 @@ router.use(verificarToken);
 
 router.get('/', controller.listar);
 router.get('/:id', controller.obtener);
-router.post('/', permitirRoles('A'), controller.crear);
+router.post('/', permitirRoles('A', 'D'), controller.crear);
 router.delete('/:id', permitirRoles('A'), controller.eliminar);
 
 export default router;

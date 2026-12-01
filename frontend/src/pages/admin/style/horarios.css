@@ -35,4 +35,12 @@
 .modal-horario header h2 { margin:0; font-size:19px; }.modal-horario header button { border:0; }
 .acciones-modal-horario { display:flex; justify-content:flex-end; gap:10px; margin-top:4px; }
 .acciones-modal-horario > button:first-child { padding:8px 13px; border:1px solid var(--admin-border); border-radius:8px; background:transparent; color:var(--admin-text); cursor:pointer; }
+.formulario-bloqueo { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.formulario-bloqueo label { display:flex; flex-direction:column; gap:6px; color:var(--admin-text); font-size:13px; font-weight:600; }
+.formulario-bloqueo input,.formulario-bloqueo select { min-height:40px; padding:8px 10px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); font:inherit; }
+.formulario-bloqueo .motivo-bloqueo { grid-column:1/-1; }
+.formulario-bloqueo > button { width:max-content; }
+.btn-eliminar-bloqueo { display:grid; place-items:center; width:34px; height:34px; border:1px solid #ef4444; border-radius:7px; background:transparent; color:#b91c1c; cursor:pointer; }
+.tabla-bloqueos { min-width:850px; }
 @media(max-width:620px) { .horarios-panel { padding:15px; }.horarios-lista-titulo { align-items:flex-start; flex-wrap:wrap; }.horarios-lista-titulo .btn-nuevo-horario { width:100%; }.navegacion-semana { width:100%; justify-content:space-between; } }
+@media(max-width:620px) { .formulario-bloqueo { grid-template-columns:1fr; }.formulario-bloqueo .motivo-bloqueo { grid-column:auto; }.formulario-bloqueo > button { width:100%; } }
