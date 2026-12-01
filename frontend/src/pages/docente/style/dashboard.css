@@ -1,0 +1,153 @@
+.dashboard-docente {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+.resumen-docente {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card-resumen-docente {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-md);
+}
+
+.card-resumen-docente > svg {
+  width: 30px;
+  height: 30px;
+  color: var(--admin-primary);
+  flex-shrink: 0;
+}
+
+.card-resumen-docente h3,
+.card-resumen-docente h2 {
+  margin: 0;
+}
+
+.card-resumen-docente h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--admin-text);
+}
+
+.card-resumen-docente h2 {
+  margin-top: 5px;
+  font-size: 26px;
+}
+
+.panel-dashboard-docente {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 25px;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+.header-panel-docente {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-panel-docente h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 20px;
+}
+
+.header-panel-docente h2 svg {
+  color: var(--admin-primary);
+}
+
+.header-panel-docente a {
+  margin-left: auto;
+  color: var(--admin-primary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.header-panel-docente a:hover {
+  text-decoration: underline;
+}
+
+.panel-dashboard-docente table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.panel-dashboard-docente th,
+.panel-dashboard-docente td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--admin-border);
+  font-size: 14px;
+}
+
+.panel-dashboard-docente th {
+  font-weight: 600;
+}
+
+.panel-dashboard-docente td svg {
+  vertical-align: middle;
+  margin-right: 8px;
+  color: var(--admin-primary);
+}
+
+.estado-docente {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estado-docente.aprobada {
+  background: var(--color-success-bg);
+  color: #166534;
+}
+
+.estado-docente.pendiente {
+  background: var(--color-warning-bg);
+  color: #92400e;
+}
+
+@media (max-width: 1000px) {
+  .resumen-docente {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .resumen-docente {
+    grid-template-columns: 1fr;
+  }
+
+  .header-panel-docente {
+    flex-wrap: wrap;
+  }
+
+  .panel-dashboard-docente {
+    padding: 16px;
+  }
+
+  .dashboard-docente {
+    padding: 16px;
+  }
+}

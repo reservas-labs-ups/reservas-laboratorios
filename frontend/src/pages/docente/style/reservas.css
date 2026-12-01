@@ -1,0 +1,260 @@
+.reservas-docente {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+.reservas-docente-header h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  color: var(--admin-text);
+}
+
+.reservas-docente-header p {
+  margin: 0;
+  color: var(--admin-text);
+  opacity: 0.75;
+}
+
+.resumen-reservas-docente {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card-resumen-reservas-docente {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-md);
+}
+
+.card-resumen-reservas-docente > svg {
+  color: var(--admin-primary);
+  flex-shrink: 0;
+}
+
+.card-resumen-reservas-docente p,
+.card-resumen-reservas-docente h2 {
+  margin: 0;
+}
+
+.card-resumen-reservas-docente p {
+  color: var(--admin-text);
+  opacity: 0.75;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.card-resumen-reservas-docente h2 {
+  font-size: 24px;
+}
+
+.contenido-reservas-docente {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.formulario-reserva-docente,
+.informacion-laboratorio-docente {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.formulario-reserva-docente {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+.formulario-reserva-docente header h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: var(--admin-text);
+}
+
+.formulario-reserva-docente header p {
+  margin: 0;
+  color: var(--admin-text);
+  opacity: 0.75;
+}
+
+.formulario-reserva-docente form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campo-reserva-docente {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-reserva-docente label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--admin-text);
+}
+
+.campo-reserva-docente input,
+.campo-reserva-docente select,
+.campo-reserva-docente textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  background: var(--admin-surface);
+  color: var(--admin-text);
+  font: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.campo-reserva-docente input:focus,
+.campo-reserva-docente select:focus,
+.campo-reserva-docente textarea:focus {
+  border-color: var(--admin-primary);
+}
+
+.campo-reserva-docente textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.btn-reservar-docente,
+.btn-reservar-equipo-docente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-reservar-docente {
+  width: 100%;
+  border: none;
+  background: var(--admin-primary);
+  color: white;
+}
+
+.btn-reservar-docente:hover {
+  filter: brightness(0.92);
+}
+
+.footer-reserva-docente {
+  border-top: 1px solid var(--admin-border);
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-reserva-docente p {
+  margin: 0;
+  color: var(--admin-text);
+  opacity: 0.75;
+  font-size: 14px;
+}
+
+.btn-reservar-equipo-docente {
+  border: 1px solid var(--admin-primary);
+  background: transparent;
+  color: var(--admin-primary);
+  white-space: nowrap;
+}
+
+.btn-reservar-equipo-docente:hover {
+  background: var(--admin-primary);
+  color: white;
+}
+
+.informacion-laboratorio-docente figure {
+  margin: 0;
+}
+
+.informacion-laboratorio-docente figure img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.informacion-laboratorio-docente section {
+  padding: 24px;
+}
+
+.informacion-laboratorio-docente h2 {
+  margin: 0 0 24px;
+  font-size: 20px;
+  color: var(--admin-text);
+}
+
+.dato-laboratorio-docente {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: var(--admin-text);
+}
+
+.dato-laboratorio-docente > svg {
+  flex-shrink: 0;
+  color: var(--admin-primary);
+}
+
+.dato-laboratorio-docente h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.dato-laboratorio-docente p {
+  margin: 0;
+  line-height: 1.6;
+  opacity: 0.75;
+}
+
+@media (max-width: 1000px) {
+  .contenido-reservas-docente {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .reservas-docente {
+    padding: 16px;
+  }
+
+  .resumen-reservas-docente {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario-reserva-docente,
+  .informacion-laboratorio-docente section {
+    padding: 16px;
+  }
+
+  .footer-reserva-docente {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-reservar-equipo-docente {
+    width: 100%;
+  }
+}

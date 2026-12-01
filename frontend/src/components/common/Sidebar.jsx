@@ -28,7 +28,6 @@ const menus = {
 
   Docente: [
     { nombre: "Dashboard", ruta: "/docente", icono: LayoutDashboard },
-    { nombre: "Laboratorios", ruta: "/docente/laboratorios", icono: Building2 },
     { nombre: "Reservas", ruta: "/docente/reservas", icono: CalendarDays },
     {
       nombre: "Incidencias",
