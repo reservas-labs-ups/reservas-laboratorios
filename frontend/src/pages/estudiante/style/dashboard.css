@@ -26,9 +26,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 15px;
-  background: var(--estudiante-background);
-  border-radius: var(--radius-md);
   color: var(--estudiante-primary);
 }
 
@@ -115,17 +112,6 @@
   text-align: left;
   border-bottom: 1px solid var(--admin-border);
   font-size: 14px;
-}
-
-.dashboard-reservas-estudiante th,
-.dashboard-incidencias-estudiante th {
-  background: var(--estudiante-background);
-  font-weight: 600;
-}
-
-.dashboard-reservas-estudiante tbody tr:hover,
-.dashboard-incidencias-estudiante tbody tr:hover {
-  background: var(--estudiante-background);
 }
 
 .estado-reserva-estudiante,
