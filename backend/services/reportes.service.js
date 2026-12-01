@@ -37,6 +37,7 @@ function ocupacionPorLaboratorio(desde, hasta) {
     return filas.map((fila) => ({
         ...fila,
         horasAtencion,
+        horasLibres: Math.max(0, horasAtencion - fila.horasReservadas),
         porcentaje: horasAtencion ? Math.round((fila.horasReservadas / horasAtencion) * 1000) / 10 : 0,
     }));
 }

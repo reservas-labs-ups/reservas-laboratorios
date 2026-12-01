@@ -1,0 +1,33 @@
+.reportes-admin { gap: 22px; }
+.reportes-admin .dashboard-page-header h1,.reportes-admin .dashboard-page-header p { margin: 0; }
+.reportes-admin .dashboard-page-header h1 { font-size: 24px; }
+.reportes-admin .dashboard-page-header p { margin-top: 5px; color: var(--admin-text); font-size: 14px; }
+.reportes-resumen { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.reporte-panel { display:flex; flex-direction:column; gap:18px; padding:24px; background:var(--admin-surface); border:1px solid var(--admin-border); border-radius:var(--radius-md); }
+.reporte-panel .dashboard-header { align-items:flex-start; }
+.reporte-panel .dashboard-header>svg { flex:0 0 auto; color:var(--admin-primary); }
+.reporte-panel .dashboard-header h2,.reporte-panel .dashboard-header p { margin:0; }
+.reporte-panel .dashboard-header h2 { font-size:18px; }
+.reporte-panel .dashboard-header p { margin-top:5px; color:var(--color-text-secondary); font-size:13px; }
+.filtros-reporte { display:flex; align-items:flex-end; flex-wrap:wrap; gap:14px; padding:16px; background:var(--admin-background); border-radius:var(--radius-md); }
+.filtros-reporte label { display:grid; gap:6px; color:var(--color-text-secondary); font-size:13px; font-weight:600; }
+.filtros-reporte input { min-width:165px; padding:9px 11px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); font:inherit; }
+.btn-actualizar-reporte { display:flex; align-items:center; justify-content:center; gap:8px; min-height:39px; padding:9px 15px; border:0; border-radius:8px; background:var(--admin-primary); color:white; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+.btn-actualizar-reporte:disabled { opacity:.65; cursor:wait; }
+.girando { animation:girar-reporte 1s linear infinite; }
+@keyframes girar-reporte { to { transform:rotate(360deg); } }
+.tabla-reporte-wrap { overflow-x:auto; }
+.tabla-reporte { width:100%; border-collapse:collapse; white-space:nowrap; }
+.tabla-reporte th,.tabla-reporte td { padding:14px 15px; border-bottom:1px solid var(--admin-border); text-align:left; font-size:14px; }
+.tabla-reporte th { background:var(--admin-background); font-weight:600; }
+.tabla-reporte tbody tr:hover { background:var(--admin-background); }
+.ocupacion-celda,.incidencias-celda { display:flex; align-items:center; gap:12px; min-width:150px; }
+.ocupacion-celda strong,.incidencias-celda strong { min-width:48px; color:var(--admin-text); font-size:13px; }
+.barra-ocupacion,.barra-incidencias { flex:1; height:8px; overflow:hidden; border-radius:99px; background:var(--admin-background); }
+.barra-ocupacion span,.barra-incidencias span { display:block; height:100%; border-radius:inherit; background:var(--admin-primary); transition:width .25s ease; }
+.barra-incidencias span { background:#d97706; }
+.codigo-equipo { margin-left:6px; color:var(--color-text-muted); font-size:12px; }
+.reporte-mensaje { margin:0; padding:12px 14px; border-radius:8px; font-size:14px; }
+.reporte-mensaje.error { background:#fef2f2; color:#b42318; }
+@media(max-width:760px) { .reportes-resumen { grid-template-columns:1fr; } .reporte-panel { padding:18px; } }
+@media(max-width:520px) { .filtros-reporte { align-items:stretch; flex-direction:column; } .filtros-reporte input { width:100%; } }

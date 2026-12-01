@@ -88,7 +88,7 @@ function Sidebar({ rol }) {
           const Icono = opcion.icono;
 
           return (
-            <NavLink to={opcion.ruta} key={opcion.ruta}>
+            <NavLink to={opcion.ruta} key={opcion.ruta} end={opcion.ruta === `/${rol?.toLowerCase()}`}>
               <Icono size={20} />
               <span>{opcion.nombre}</span>
             </NavLink>
