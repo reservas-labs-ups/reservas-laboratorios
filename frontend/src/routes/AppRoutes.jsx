@@ -13,7 +13,7 @@ import EstudianteLayout from "../layouts/EstudianteLayout";
 
 import DashboardAdmin from "../pages/admin/DashboardAdmin.jsx";
 import DashboardDocente from "../pages/docente/DashboardDocente.jsx";
-import DashboardEstudiante from "../pages/estudiante/DashboardEstudiante.jsx";
+import DashboardEstudiante from "../pages/estudiante/DashboardEstudiante";
 
 import ReservasAdmin from "../pages/admin/Reservas.jsx";
 import UsuariosAdmin from "../pages/admin/Usuarios.jsx";
@@ -22,11 +22,15 @@ import LabsAdmin from "../pages/admin/Laboratorios.jsx";
 import EquiposAdmin from "../pages/admin/Equipos.jsx";
 import ReportesAdmin from "../pages/admin/Reportes.jsx";
 
-
+import LaboratoriosEstudiante from "../pages/estudiante/Laboratorios";
+import ReservasEstudiante from "../pages/estudiante/Reservas";
+import IncidenciasEstudiante from "../pages/estudiante/Incidencias";
 
 function RutaLogin() {
   const { usuario, cargando } = useAuth();
+
   if (cargando) return <p className="estado-sesion">Verificando sesión…</p>;
+
   return usuario ? (
     <Navigate to={RUTA_INICIO[usuario.rol]} replace />
   ) : (
@@ -43,11 +47,11 @@ function AppRoutes() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<DashboardAdmin />} />
           <Route path="reservas" element={<ReservasAdmin />} />
-          <Route path="usuarios" element={<UsuariosAdmin />}/>
-          <Route path="incidencias" element={<IncidenciasAdmin />}/>
-          <Route path="laboratorios" element={<LabsAdmin />}/>
-          <Route path="equipos" element={<EquiposAdmin />}/>
-          <Route path="reportes" element={<ReportesAdmin />}/>
+          <Route path="usuarios" element={<UsuariosAdmin />} />
+          <Route path="incidencias" element={<IncidenciasAdmin />} />
+          <Route path="laboratorios" element={<LabsAdmin />} />
+          <Route path="equipos" element={<EquiposAdmin />} />
+          <Route path="reportes" element={<ReportesAdmin />} />
         </Route>
       </Route>
 
@@ -60,6 +64,9 @@ function AppRoutes() {
       <Route element={<ProtectedRoute rolesPermitidos={[ROLES.ESTUDIANTE]} />}>
         <Route path="/estudiante" element={<EstudianteLayout />}>
           <Route index element={<DashboardEstudiante />} />
+          <Route path="laboratorios" element={<LaboratoriosEstudiante />} />
+          <Route path="reservas" element={<ReservasEstudiante />} />
+          <Route path="incidencias" element={<IncidenciasEstudiante />} />
         </Route>
       </Route>
 
