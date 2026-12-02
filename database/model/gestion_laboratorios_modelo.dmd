@@ -1,8 +1,0 @@
-<?xml version = '1.0' encoding = 'UTF-8'?>
-<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="gestion_laboratorios_modelo" id="BD7D45C5-73FF-0767-4C4A-39A4F31650F8" version="3.5">
-<createdBy>nicolaso</createdBy>
-<createdTime>2026-11-20 01:36:55 UTC</createdTime>
-<ownerDesignName>gestion_laboratorios_modelo</ownerDesignName>
-<capitalNames>false</capitalNames>
-<designId>BD7D45C5-73FF-0767-4C4A-39A4F31650F8</designId>
-</OSDM_Design>
