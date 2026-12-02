@@ -15,6 +15,7 @@ const tables = [
     'LAB_EQUIPOS',
     'LAB_USUARIOS',
     'LAB_MATERIAS',
+    'LAB_ATENCION',
     'LAB_HORARIOS',
     'LAB_LABORATORIOS',
 ];

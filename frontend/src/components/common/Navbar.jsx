@@ -1,27 +1,26 @@
+import { Menu } from "lucide-react";
+import { useAuth } from "../../hooks/useAuth";
 import NotificationPanel from "./NotificationPanel.jsx";
 import "./style/Navbar.css";
 
-function Navbar({ rol }) {
-  const saludos = {
-    Admin: "Bienvenido, Administrador",
-    Estudiante: "Bienvenido, Estudiante",
-    Docente: "Bienvenido, Docente",
-  };
+const DESCRIPCIONES = {
+  Admin: "Gestiona los laboratorios, equipos, reservas y usuarios del sistema",
+  Docente: "Consulta laboratorios, administra tus reservas y reporta incidencias",
+  Estudiante: "Reserva equipos, gestiona tus reservas y reporta incidencias",
+};
 
-  const descripciones = {
-    Admin:
-      "Gestiona los laboratorios, equipos, reservas y usuarios del sistema",
-    Docente:
-      "Consulta laboratorios, administra tus reservas y reporta incidencias",
-    Estudiante:
-      "Consulta espacios disponibles, gestiona tus reservas y reporta incidencias",
-  };
+function Navbar({ rol, onAbrirMenu }) {
+  const { usuario } = useAuth();
 
   return (
     <header className="navbar-main" data-rol={rol}>
+      <button className="btn-menu" type="button" aria-label="Abrir menú" onClick={onAbrirMenu}>
+        <Menu />
+      </button>
+
       <div className="navbar-titulo">
-        <h1>{saludos[rol]}</h1>
-        <span>{descripciones[rol]}</span>
+        <h1>Bienvenido, {usuario?.nombre}</h1>
+        <span>{DESCRIPCIONES[rol]}</span>
       </div>
 
       <div className="navbar-notification">

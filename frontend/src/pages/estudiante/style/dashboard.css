@@ -1,165 +1,105 @@
 .dashboard-estudiante {
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: 24px;
   padding: 25px;
-  box-sizing: border-box;
 }
 
 .resumen-estudiante {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
-.card-resumen-estudiante {
+.tarjeta-estudiante {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   padding: 20px;
-  background: var(--estudiante-surface);
   border: 1px solid var(--admin-border);
   border-radius: var(--radius-md);
+  background: var(--estudiante-surface);
 }
 
-.icon-resumen-estudiante {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.tarjeta-estudiante > svg {
+  width: 30px;
+  height: 30px;
   color: var(--estudiante-primary);
 }
 
-.icon-resumen-estudiante svg {
-  width: 30px;
-  height: 30px;
-}
-
-.desc-resumen-estudiante {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.desc-resumen-estudiante h3,
-.desc-resumen-estudiante h2 {
+.tarjeta-estudiante p,
+.tarjeta-estudiante h2 {
   margin: 0;
 }
 
-.desc-resumen-estudiante h3 {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--admin-text);
-}
-
-.desc-resumen-estudiante h2 {
+.tarjeta-estudiante h2 {
   font-size: 26px;
 }
 
-.dashboard-reservas-estudiante,
-.dashboard-incidencias-estudiante {
+.panel-dashboard-estudiante {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 25px;
-  background: var(--estudiante-surface);
+  gap: 16px;
+  padding: 22px;
   border: 1px solid var(--admin-border);
   border-radius: var(--radius-md);
-  overflow-x: auto;
+  background: var(--estudiante-surface);
 }
 
-.header-dashboard-estudiante {
+.panel-dashboard-estudiante header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
-.header-dashboard-estudiante h2 {
+.panel-dashboard-estudiante h2 {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   font-size: 20px;
 }
 
-.header-dashboard-estudiante h2 svg {
+.panel-dashboard-estudiante h2 svg {
   color: var(--estudiante-primary);
 }
 
-.header-dashboard-estudiante a {
-  margin-left: auto;
+.panel-dashboard-estudiante a {
   color: var(--estudiante-primary);
+  font-weight: 600;
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
 }
 
-.header-dashboard-estudiante a:hover {
-  text-decoration: underline;
+.tabla-estudiante {
+  overflow-x: auto;
 }
 
-.dashboard-reservas-estudiante table,
-.dashboard-incidencias-estudiante table {
+.tabla-estudiante table {
   width: 100%;
+  min-width: 640px;
   border-collapse: collapse;
-  white-space: nowrap;
 }
 
-.dashboard-reservas-estudiante th,
-.dashboard-reservas-estudiante td,
-.dashboard-incidencias-estudiante th,
-.dashboard-incidencias-estudiante td {
-  padding: 15px;
-  text-align: left;
+.tabla-estudiante th,
+.tabla-estudiante td {
+  padding: 12px;
   border-bottom: 1px solid var(--admin-border);
-  font-size: 14px;
+  font-size: 13px;
+  text-align: left;
 }
 
-.estado-reserva-estudiante,
-.estado-incidencia-estudiante {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
+.tabla-estudiante th {
+  background: var(--estudiante-background);
 }
 
-.estado-reserva-estudiante.aprobada,
-.estado-incidencia-estudiante.arreglada {
-  background: var(--color-success-bg);
-  color: #166534;
-}
-
-.estado-reserva-estudiante.pendiente,
-.estado-incidencia-estudiante.pendiente {
-  background: var(--color-warning-bg);
-  color: #92400e;
-}
-
-.dashboard-incidencias-estudiante td svg {
-  width: 18px;
-  height: 18px;
-  vertical-align: middle;
-  margin-right: 8px;
-  color: var(--estudiante-primary);
-}
-
-@media (max-width: 1000px) {
-  .resumen-estudiante {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 760px) {
+  .dashboard-estudiante {
+    padding: 16px;
   }
-}
 
-@media (max-width: 700px) {
   .resumen-estudiante {
     grid-template-columns: 1fr;
-  }
-
-  .header-dashboard-estudiante {
-    flex-wrap: wrap;
-  }
-
-  .dashboard-reservas-estudiante,
-  .dashboard-incidencias-estudiante {
-    padding: 16px;
   }
 }

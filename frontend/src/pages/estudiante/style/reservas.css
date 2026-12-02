@@ -1,0 +1,145 @@
+.reservas-estudiante {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 25px;
+}
+
+.reservas-estudiante-header h1,
+.reservas-estudiante-header p {
+  margin: 0;
+}
+
+.reservas-estudiante-header h1 {
+  margin-bottom: 6px;
+  font-size: 24px;
+}
+
+.reservas-estudiante-header p {
+  color: var(--color-text-secondary);
+}
+
+.panel-estudiante {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-md);
+  background: var(--estudiante-surface);
+}
+
+.panel-estudiante h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 20px;
+}
+
+.formulario-estudiante {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.formulario-estudiante > label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.formulario-estudiante input,
+.formulario-estudiante select {
+  min-height: 42px;
+  padding: 10px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  background: var(--admin-surface);
+  color: var(--admin-text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.formulario-estudiante .campo-completo {
+  grid-column: 1 / -1;
+}
+
+.selector-equipos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+}
+
+.selector-equipos legend {
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.selector-equipos p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.selector-equipos label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.selector-equipos input {
+  min-height: auto;
+  margin: 0;
+}
+
+.selector-equipos .equipo-elegido {
+  border-color: var(--estudiante-primary);
+  background: var(--estudiante-background);
+  font-weight: 600;
+}
+
+.btn-reservar-estudiante {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--estudiante-primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-reservar-estudiante:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  .reservas-estudiante {
+    padding: 16px;
+  }
+
+  .formulario-estudiante {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-reservar-estudiante {
+    width: 100%;
+  }
+}

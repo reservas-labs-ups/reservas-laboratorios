@@ -31,3 +31,6 @@
 .reporte-mensaje.error { background:#fef2f2; color:#b42318; }
 @media(max-width:760px) { .reportes-resumen { grid-template-columns:1fr; } .reporte-panel { padding:18px; } }
 @media(max-width:520px) { .filtros-reporte { align-items:stretch; flex-direction:column; } .filtros-reporte input { width:100%; } }
+.filtros-reporte { display:flex; align-items:end; gap:12px; flex-wrap:wrap; }
+.filtros-reporte label { display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:600; }
+.filtros-reporte input { min-height:40px; padding:8px 10px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); font:inherit; }

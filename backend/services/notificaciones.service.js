@@ -45,6 +45,13 @@ function crear({ mensaje, usuarioCodigo }) {
     return obtenerPorId(resultado.lastInsertRowid);
 }
 
+function notificarAdministradores(mensaje) {
+    const administradores = db.prepare("SELECT usu_codigo AS codigo FROM LAB_USUARIOS WHERE usu_rol = 'A'").all();
+    for (const administrador of administradores) {
+        crear({ mensaje, usuarioCodigo: administrador.codigo });
+    }
+}
+
 function actualizar(id, { mensaje, estado }) {
     obtenerPorId(id);
 
@@ -84,4 +91,4 @@ function contarNoLeidas(usuarioCodigo) {
     return { total };
 }
 
-export { obtenerTodas, obtenerPorId, crear, actualizar, marcarLeida, marcarTodasLeidas, eliminar, contarNoLeidas };
+export { obtenerTodas, obtenerPorId, crear, notificarAdministradores, actualizar, marcarLeida, marcarTodasLeidas, eliminar, contarNoLeidas };

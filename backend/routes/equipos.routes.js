@@ -7,6 +7,7 @@ const router = Router();
 router.use(verificarToken);
 
 router.get('/', controller.listar);
+router.get('/disponibles', controller.listarDisponibles);
 router.get('/:id', controller.obtener);
 router.post('/', permitirRoles('A'), controller.crear);
 router.put('/:id', permitirRoles('A'), controller.actualizar);

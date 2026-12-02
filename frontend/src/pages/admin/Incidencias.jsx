@@ -22,6 +22,7 @@ import {
 } from "../../services/incidenciaService.js";
 import { obtenerEquipos } from "../../services/equiposService.js";
 import { useAuth } from "../../hooks/useAuth.js";
+import { ESTADOS_EQUIPO } from "../../utils/estados.js";
 import "./style/incidencias.css";
 
 const POR_PAGINA = 10;
@@ -38,8 +39,8 @@ const ESTADOS = {
 const FORMULARIO_VACIO = { descripcion: "", prioridad: "M", equipoCodigo: "" };
 
 function etiquetaEquipo(equipo) {
-  const codigo = equipo.codigo;
-  return `${codigo} · ${equipo.tipo} · ${equipo.laboratorio}`;
+
+  return `${equipo.inventario} · ${equipo.tipo} · ${equipo.labNombre}`;
 }
 
 function Incidencias() {
@@ -176,10 +177,12 @@ function Incidencias() {
   }
 
   async function cambiarEstado(incidencia, estado) {
+    await gestionar(incidencia, { estado });
+  }
+
+  async function gestionar(incidencia, cambios) {
     try {
-      const actualizada = await gestionarIncidencia(incidencia.codigo, {
-        estado,
-      });
+      const actualizada = await gestionarIncidencia(incidencia.codigo, cambios);
       setIncidencias((lista) =>
         lista.map((item) =>
           item.codigo === incidencia.codigo ? actualizada : item,
@@ -317,23 +320,24 @@ function Incidencias() {
                 <th>Prioridad</th>
                 <th>Fecha</th>
                 <th>Estado</th>
+                <th>Estado del equipo</th>
                 <th>Acciones</th>
               </tr>
             </thead>
             <tbody>
               {errorCarga ? (
                 <tr>
-                  <td colSpan="8">
+                  <td colSpan="9">
                     No se pudieron cargar las incidencias: {errorCarga}
                   </td>
                 </tr>
               ) : incidencias === null ? (
                 <tr>
-                  <td colSpan="8">Cargando incidencias…</td>
+                  <td colSpan="9">Cargando incidencias…</td>
                 </tr>
               ) : visibles.length === 0 ? (
                 <tr>
-                  <td colSpan="8">No se encontraron incidencias.</td>
+                  <td colSpan="9">No se encontraron incidencias.</td>
                 </tr>
               ) : (
                 visibles.map((incidencia) => {
@@ -352,7 +356,7 @@ function Incidencias() {
                     <tr key={incidencia.codigo}>
                       <td>{incidencia.codigo}</td>
                       <td>{incidencia.descripcion}</td>
-                      <td>{`${incidencia.equipoCodigo} · ${incidencia.equipo} · ${incidencia.laboratorio}`}</td>
+                      <td>{`${incidencia.equipoInventario} · ${incidencia.equipo} · ${incidencia.laboratorio}`}</td>
                       <td>{incidencia.usuario}</td>
                       <td>
                         <span className={clasePrioridad}>{prioridad}</span>
@@ -360,6 +364,20 @@ function Incidencias() {
                       <td>{fecha}</td>
                       <td>
                         <span className={claseEstado}>{estado}</span>
+                      </td>
+                      <td>
+                        <select
+                          className="select-estado-incidencia"
+                          aria-label={`Estado del equipo ${incidencia.equipoInventario}`}
+                          value={incidencia.estadoEquipo}
+                          onChange={(evento) => gestionar(incidencia, { estadoEquipo: evento.target.value })}
+                        >
+                          {Object.entries(ESTADOS_EQUIPO).map(([codigo, { nombre }]) => (
+                            <option key={codigo} value={codigo}>
+                              {nombre}
+                            </option>
+                          ))}
+                        </select>
                       </td>
                       <td>
                         <div className="acciones-incidencia">

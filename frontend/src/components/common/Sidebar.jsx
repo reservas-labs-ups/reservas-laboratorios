@@ -13,7 +13,7 @@ import {
 import { NavLink, useNavigate } from "react-router";
 import { useAuth } from "../../hooks/useAuth";
 import { NOMBRE_ROL } from "../../utils/roles";
-import bannerUPS from "../../assets/baner.ups.png";
+import logotipo from "../../assets/logotipo.png";
 import "./style/Sidebar.css";
 
 const menus = {
@@ -30,6 +30,7 @@ const menus = {
 
   Docente: [
     { nombre: "Dashboard", ruta: "/docente", icono: LayoutDashboard },
+    { nombre: "Laboratorios", ruta: "/docente/laboratorios", icono: Building2 },
     { nombre: "Reservas", ruta: "/docente/reservas", icono: CalendarDays },
     {
       nombre: "Incidencias",
@@ -49,7 +50,7 @@ const menus = {
   ],
 };
 
-function Sidebar({ rol }) {
+function Sidebar({ rol, abierto, onNavegar }) {
   const { usuario, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -61,21 +62,16 @@ function Sidebar({ rol }) {
   }
 
   return (
-    <aside className="sidebar" data-rol={usuario?.rol}>
+    <aside className={`sidebar ${abierto ? "abierta" : ""}`} data-rol={usuario?.rol}>
       <header className="sidebar-header">
-        <img src={bannerUPS} alt="Banner UPS" />
+        <img src={logotipo} alt="Universidad Politécnica Salesiana" />
 
-        <div className="descp-header">
-          <PcCase size={28} />
-
-          <div className="descp-text">
-            <h1>Laboratorios UPS</h1>
-          </div>
+        <div className="descp-text">
+          <h1>LabReservas</h1>
         </div>
       </header>
 
       <div className="sidebar-usuario">
-        <strong>{usuario?.nombre}</strong>
         <span className="sidebar-rol">{NOMBRE_ROL[usuario?.rol]}</span>
       </div>
 
@@ -87,6 +83,7 @@ function Sidebar({ rol }) {
             <NavLink
               to={opcion.ruta}
               key={opcion.ruta}
+              onClick={onNavegar}
               end={opcion.ruta === `/${rol?.toLowerCase()}`}
             >
               <Icono size={20} />

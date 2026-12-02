@@ -1,9 +1,11 @@
-import db from '../../database/connection.js';
+import db, { transaccion } from '../../database/connection.js';
 import { HttpError } from '../utils/errores.js';
+import { cancelarReservasFuturas, obtenerReservasFuturas } from './cancelaciones.service.js';
 
 const SELECT_EQUIPO = `
     SELECT
         e.equ_codigo AS codigo,
+        e.equ_inventario AS inventario,
         e.equ_tipo AS tipo,
         e.equ_estado AS estado,
         e.lab_codigo AS laboratorioCodigo,
@@ -13,7 +15,6 @@ const SELECT_EQUIPO = `
     JOIN LAB_LABORATORIOS l ON l.lab_codigo = e.lab_codigo
 `;
 
-// Filtros x laboratorio y estado
 function obtenerTodos({ laboratorio, estado } = {}) {
     const condiciones = [];
     const valores = [];
@@ -31,6 +32,21 @@ function obtenerTodos({ laboratorio, estado } = {}) {
     return db.prepare(`${SELECT_EQUIPO} ${where} ORDER BY e.equ_codigo`).all(...valores);
 }
 
+function obtenerDisponibles({ laboratorio, dia, horario }) {
+    return db
+        .prepare(`
+            ${SELECT_EQUIPO}
+            WHERE e.lab_codigo = ? AND e.equ_estado = 'O'
+              AND NOT EXISTS (
+                  SELECT 1 FROM LAB_RESERVAS r
+                  WHERE r.equ_codigo = e.equ_codigo AND r.res_dia = ? AND r.hor_codigo = ?
+                    AND r.res_estado IN ('P', 'A')
+              )
+            ORDER BY e.equ_inventario
+        `)
+        .all(Number(laboratorio), dia, Number(horario));
+}
+
 function obtenerPorId(id) {
     const equipo = db.prepare(`${SELECT_EQUIPO} WHERE e.equ_codigo = ?`).get(id);
     if (!equipo) {
@@ -39,32 +55,44 @@ function obtenerPorId(id) {
     return equipo;
 }
 
-function crear({ tipo, estado, laboratorioCodigo }) {
-    const resultado = db
-        .prepare('INSERT INTO LAB_EQUIPOS (equ_tipo, equ_estado, lab_codigo) VALUES (?, ?, ?)')
-        .run(tipo, estado ?? 'O', Number(laboratorioCodigo));
+function crear({ inventario, tipo, estado, laboratorioCodigo }) {
+    const { lastInsertRowid } = db
+        .prepare('INSERT INTO LAB_EQUIPOS (equ_inventario, equ_tipo, equ_estado, lab_codigo) VALUES (?, ?, ?, ?)')
+        .run(inventario.trim().toUpperCase(), tipo.trim(), estado ?? 'O', Number(laboratorioCodigo));
 
-    return obtenerPorId(resultado.lastInsertRowid);
+    return obtenerPorId(lastInsertRowid);
 }
 
-// actualizar equipo 
-function actualizar(id, { tipo, estado, laboratorioCodigo }) {
-    obtenerPorId(id);
+function actualizar(id, { inventario, tipo, estado, laboratorioCodigo }) {
+    const anterior = obtenerPorId(id);
+    const cambiaDeLaboratorio = laboratorioCodigo !== undefined && Number(laboratorioCodigo) !== anterior.laboratorioCodigo;
 
-    db.prepare(`
-        UPDATE LAB_EQUIPOS SET
-            equ_tipo = COALESCE(?, equ_tipo),
-            equ_estado = COALESCE(?, equ_estado),
-            lab_codigo = COALESCE(?, lab_codigo)
-        WHERE equ_codigo = ?
-    `).run(
-        tipo ?? null,
-        estado ?? null,
-        laboratorioCodigo !== undefined ? Number(laboratorioCodigo) : null,
-        id
-    );
+    if (cambiaDeLaboratorio && obtenerReservasFuturas({ equipoCodigo: id }).length) {
+        throw new HttpError(409, 'No se puede mover un equipo que tiene reservas activas');
+    }
 
-    return obtenerPorId(id);
+    return transaccion(() => {
+        db.prepare(`
+            UPDATE LAB_EQUIPOS SET
+                equ_inventario = COALESCE(?, equ_inventario),
+                equ_tipo = COALESCE(?, equ_tipo),
+                equ_estado = COALESCE(?, equ_estado),
+                lab_codigo = COALESCE(?, lab_codigo)
+            WHERE equ_codigo = ?
+        `).run(
+            inventario?.trim().toUpperCase() ?? null,
+            tipo?.trim() ?? null,
+            estado ?? null,
+            laboratorioCodigo !== undefined ? Number(laboratorioCodigo) : null,
+            id
+        );
+
+        if (estado && estado !== 'O' && anterior.estado === 'O') {
+            cancelarReservasFuturas({ equipoCodigo: id }, 'el equipo quedó fuera de servicio');
+        }
+
+        return obtenerPorId(id);
+    });
 }
 
 function eliminar(id) {
@@ -72,4 +100,4 @@ function eliminar(id) {
     db.prepare('DELETE FROM LAB_EQUIPOS WHERE equ_codigo = ?').run(id);
 }
 
-export { obtenerTodos, obtenerPorId, crear, actualizar, eliminar };
+export { obtenerTodos, obtenerDisponibles, obtenerPorId, crear, actualizar, eliminar };

@@ -1,16 +1,19 @@
-import { test, before } from 'node:test';
+import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { peticion, login } from './helpers.js';
+import { iniciarServidor, detenerServidor, peticion, login, diaHabil } from './helpers.js';
 
 let admin;
 let docente;
 let estudiante;
 
 before(async () => {
+    await iniciarServidor();
     admin = await login('cmendoza');
     docente = await login('rsalazar');
     estudiante = await login('dcordero');
 });
+
+after(detenerServidor);
 
 test('sin token responde 401', async () => {
     const { status } = await peticion('GET', '/laboratorios');
@@ -35,10 +38,10 @@ test('un docente no puede aprobar reservas', async () => {
     assert.equal(status, 403);
 });
 
-test('un docente no puede crear bloqueos', async () => {
+test('un docente no puede crear bloqueos de mantenimiento', async () => {
     const { status } = await peticion('POST', '/bloqueos', {
         token: docente,
-        body: { fecha: '2027-03-01', tipo: 'M', motivo: 'X' },
+        body: { fecha: diaHabil(4), tipo: 'M', motivo: 'Mantenimiento' },
     });
     assert.equal(status, 403);
 });
@@ -67,4 +70,19 @@ test('un estudiante solo ve sus propias reservas', async () => {
     const { status, datos } = await peticion('GET', '/reservas', { token: estudiante });
     assert.equal(status, 200);
     assert.ok(datos.every((reserva) => reserva.usuarioCodigo === 7));
+});
+
+test('un estudiante no puede ver el resumen de reservas', async () => {
+    const { status } = await peticion('GET', '/reservas/resumen', { token: estudiante });
+    assert.equal(status, 403);
+});
+
+test('un docente no puede crear franjas horarias', async () => {
+    const { status } = await peticion('POST', '/horarios', { token: docente, body: { horaInicio: 20, horaFinal: 22 } });
+    assert.equal(status, 403);
+});
+
+test('un estudiante no puede ver reservas de otros usuarios', async () => {
+    const { status } = await peticion('GET', '/reservas/1', { token: estudiante });
+    assert.equal(status, 403);
 });

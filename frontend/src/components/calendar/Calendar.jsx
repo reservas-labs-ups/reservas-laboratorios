@@ -1,8 +1,8 @@
-const nombresEstado = {
-  libre: "Libre",
-  bloqueada: "Bloqueado",
-  reservada: "Reservado",
-};
+import { ESTADOS_RESERVA } from "../../utils/estados.js";
+import { textoFranja } from "../../utils/fechas.js";
+
+const NOMBRES_ESTADO = { libre: "Libre", bloqueada: "Bloqueado", reservada: "Reservado" };
+const TIPOS_BLOQUEO = { C: "Clase fija", M: "Mantenimiento", F: "Feriado" };
 
 function etiquetaDia(fecha) {
   return new Date(`${fecha}T00:00:00`).toLocaleDateString("es-EC", {
@@ -12,8 +12,50 @@ function etiquetaDia(fecha) {
   });
 }
 
+function Evento({ evento, modoPersonal }) {
+  return (
+    <div className="evento-calendario">
+      <strong>{modoPersonal ? "Mi reserva" : evento.usuario}</strong>
+      {evento.materia && <span>{evento.materia}</span>}
+      <span>{evento.equipo ? `Equipo ${evento.equipo}` : "Laboratorio completo"}</span>
+      <small>{ESTADOS_RESERVA[evento.estado].nombre}</small>
+    </div>
+  );
+}
+
+function Celda({ franja, modoPersonal }) {
+  if (!franja) {
+    return <div className="celda-calendario sin-datos">Sin datos</div>;
+  }
+
+  if (franja.estado === "bloqueada") {
+    return (
+      <div className="celda-calendario estado-bloqueada">
+        <strong>
+          Bloqueado{franja.bloqueoTipo ? ` · ${TIPOS_BLOQUEO[franja.bloqueoTipo]}` : ""}
+        </strong>
+        <span>{franja.motivo}</span>
+      </div>
+    );
+  }
+
+  const claseEstado = franja.reservas.length ? "estado-reservada" : `estado-${franja.estado}`;
+
+  return (
+    <div className={`celda-calendario ${claseEstado}`}>
+      {franja.reservas.map((evento) => (
+        <Evento key={evento.codigo} evento={evento} modoPersonal={modoPersonal} />
+      ))}
+      <strong>{NOMBRES_ESTADO[franja.estado]}</strong>
+      {franja.motivo && <span>{franja.motivo}</span>}
+      {franja.estado === "libre" && <span>{franja.cuposLibres} cupos libres</span>}
+    </div>
+  );
+}
+
 function Calendar({ disponibilidad, modoPersonal = false }) {
   const { dias = [], horarios = [], franjas = [] } = disponibilidad ?? {};
+
   return (
     <div className="calendario-tabla-wrap">
       <table className="calendario-tabla">
@@ -28,87 +70,20 @@ function Calendar({ disponibilidad, modoPersonal = false }) {
         <tbody>
           {horarios.map((horario) => (
             <tr key={horario.codigo}>
-              <th>
-                {String(horario.horaInicio).padStart(2, "0")}:00–
-                {String(horario.horaFinal).padStart(2, "0")}:00
-              </th>
-              {dias.map((dia) => {
-                const franja = franjas.find(
-                  (item) =>
-                    item.dia === dia && item.horarioCodigo === horario.codigo,
-                );
-                const esBloqueada = franja?.estado === "bloqueada";
-                const eventos = franja?.reservas ?? [];
-                const mostrarFranja =
-                  !modoPersonal || esBloqueada || eventos.length > 0;
-                return (
-                  <td key={dia}>
-                    {!mostrarFranja ? (
-                      <div
-                        className="celda-calendario celda-vacia"
-                        aria-label="Sin eventos"
-                      />
-                    ) : franja ? (
-                      <div
-                        className={`celda-calendario ${esBloqueada ? "estado-bloqueada" : eventos.length ? "estado-reservada" : `estado-${franja.estado}`}`}
-                      >
-                        {esBloqueada ? (
-                          <>
-                            <strong>
-                              Bloqueado
-                              {franja.bloqueoTipo
-                                ? ` · ${franja.bloqueoTipo === "C" ? "Clase fija" : franja.bloqueoTipo === "M" ? "Mantenimiento" : "Feriado"}`
-                                : ""}
-                            </strong>
-                            <span>{franja.motivo}</span>
-                          </>
-                        ) : eventos.length ? (
-                          eventos.map((evento) => (
-                            <div
-                              className="evento-calendario"
-                              key={evento.codigo}
-                            >
-                              <strong>
-                                {modoPersonal ? "Mi reserva" : evento.usuario}
-                              </strong>
-                              <span>{evento.motivo}</span>
-                              {evento.materia && <span>{evento.materia}</span>}
-                              <span>
-                                {evento.equipo ||
-                                  `Laboratorio completo · ${evento.cantidadEquipos} equipos`}
-                              </span>
-                              <small>
-                                {evento.estado === "P"
-                                  ? "Pendiente"
-                                  : "Aprobada"}
-                              </small>
-                            </div>
-                          ))
-                        ) : (
-                          <>
-                            <strong>
-                              {nombresEstado[franja.estado] ?? franja.estado}
-                            </strong>
-                            {franja.motivo && <span>{franja.motivo}</span>}
-                            {franja.estado === "libre" && !modoPersonal && (
-                              <span>{franja.cuposLibres} cupos libres</span>
-                            )}
-                          </>
-                        )}
-                      </div>
-                    ) : (
-                      <div className="celda-calendario sin-datos">
-                        Sin datos
-                      </div>
-                    )}
-                  </td>
-                );
-              })}
+              <th>{textoFranja(horario)}</th>
+              {dias.map((dia) => (
+                <td key={dia}>
+                  <Celda
+                    franja={franjas.find((item) => item.dia === dia && item.horarioCodigo === horario.codigo)}
+                    modoPersonal={modoPersonal}
+                  />
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>
       </table>
-      {!horarios.length && <p>No hay horarios registrados para mostrar.</p>}
+      {!horarios.length && <p>Este laboratorio no tiene franjas de atención registradas.</p>}
       <div className="leyenda-calendario">
         <span>
           <i className="leyenda-libre" />

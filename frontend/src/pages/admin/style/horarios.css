@@ -44,3 +44,18 @@
 .tabla-bloqueos { min-width:850px; }
 @media(max-width:620px) { .horarios-panel { padding:15px; }.horarios-lista-titulo { align-items:flex-start; flex-wrap:wrap; }.horarios-lista-titulo .btn-nuevo-horario { width:100%; }.navegacion-semana { width:100%; justify-content:space-between; } }
 @media(max-width:620px) { .formulario-bloqueo { grid-template-columns:1fr; }.formulario-bloqueo .motivo-bloqueo { grid-column:auto; }.formulario-bloqueo > button { width:100%; } }
+.franjas-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.formulario-franja { display:flex; align-items:end; gap:10px; flex-wrap:wrap; }
+.formulario-franja label,.atencion-laboratorio > label { display:flex; flex-direction:column; gap:6px; color:var(--admin-text); font-size:13px; font-weight:600; }
+.formulario-franja input,.atencion-laboratorio select { min-height:40px; padding:8px 10px; border:1px solid var(--admin-border); border-radius:8px; background:var(--admin-surface); color:var(--admin-text); font:inherit; }
+.formulario-franja input { width:90px; }
+.lista-franjas { display:flex; flex-direction:column; gap:8px; margin:16px 0 0; padding:0; list-style:none; }
+.lista-franjas li { display:flex; align-items:center; justify-content:space-between; padding:8px 12px; border:1px solid var(--admin-border); border-radius:8px; }
+.lista-franjas li div { display:flex; gap:6px; }
+.lista-franjas button { display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--admin-border); border-radius:7px; background:var(--admin-surface); color:var(--admin-text); cursor:pointer; }
+.atencion-laboratorio { display:flex; flex-direction:column; gap:14px; }
+.atencion-laboratorio fieldset { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0; padding:12px; border:1px solid var(--admin-border); border-radius:8px; }
+.atencion-laboratorio legend { padding:0 6px; font-size:13px; font-weight:600; }
+.opcion-franja { display:flex; align-items:center; gap:8px; font-size:14px; }
+.atencion-laboratorio > button { width:max-content; }
+@media(max-width:900px) { .franjas-grid { grid-template-columns:1fr; } .atencion-laboratorio > button { width:100%; } }

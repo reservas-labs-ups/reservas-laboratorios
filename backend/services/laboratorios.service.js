@@ -1,6 +1,6 @@
-import db from '../../database/connection.js';
+import db, { transaccion } from '../../database/connection.js';
 import { HttpError } from '../utils/errores.js';
-import * as notificacionesService from './notificaciones.service.js';
+import { cancelarReservasFuturas } from './cancelaciones.service.js';
 
 const SELECT_LABORATORIO = `
     SELECT
@@ -14,7 +14,6 @@ const SELECT_LABORATORIO = `
     FROM LAB_LABORATORIOS
 `;
 
-// Filtro x parámetro ?estado=D
 function obtenerTodos({ estado } = {}) {
     if (estado) {
         return db.prepare(`${SELECT_LABORATORIO} WHERE lab_estado = ? ORDER BY lab_codigo`).all(estado);
@@ -30,70 +29,67 @@ function obtenerPorId(id) {
     return laboratorio;
 }
 
-function crear({ nombre, ubicacion, capacidad, estado, software, foto }) {
-    const resultado = db
-        .prepare(`
-            INSERT INTO LAB_LABORATORIOS (lab_nombre, lab_ubicacion, lab_capacidad, lab_estado, lab_software, lab_foto)
-            VALUES (?, ?, ?, ?, ?, ?)
-        `)
-        .run(nombre, ubicacion, Number(capacidad), estado ?? 'D', software, foto ?? '');
+function crear({ nombre, ubicacion, capacidad, estado, software }) {
+    return transaccion(() => {
+        const { lastInsertRowid } = db
+            .prepare(`
+                INSERT INTO LAB_LABORATORIOS (lab_nombre, lab_ubicacion, lab_capacidad, lab_estado, lab_software)
+                VALUES (?, ?, ?, ?, ?)
+            `)
+            .run(nombre.trim(), ubicacion.trim(), Number(capacidad), estado ?? 'D', software.trim());
 
-    return obtenerPorId(resultado.lastInsertRowid);
+        db.prepare('INSERT INTO LAB_ATENCION (lab_codigo, hor_codigo) SELECT ?, hor_codigo FROM LAB_HORARIOS').run(lastInsertRowid);
+
+        return obtenerPorId(lastInsertRowid);
+    });
 }
 
-// actualiza los campos
+function validarCapacidad(id, capacidad) {
+    const { maximo } = db
+        .prepare(`
+            SELECT COALESCE(MAX(ocupados), 0) AS maximo FROM (
+                SELECT COUNT(*) AS ocupados FROM LAB_RESERVAS
+                WHERE lab_codigo = ? AND equ_codigo IS NOT NULL AND res_estado IN ('P', 'A')
+                GROUP BY res_dia, hor_codigo
+            )
+        `)
+        .get(id);
+
+    if (capacidad < maximo) {
+        throw new HttpError(409, `La capacidad no puede ser menor a ${maximo}: ya hay puestos reservados en una franja`);
+    }
+}
+
 function actualizar(id, { nombre, ubicacion, capacidad, estado, software, foto }) {
     const anterior = obtenerPorId(id);
-    const pasarAMantenimiento = estado === 'M' && anterior.estado !== 'M';
+    if (capacidad !== undefined) validarCapacidad(id, Number(capacidad));
 
-    const actualizarDatos = db.transaction(() => {
+    return transaccion(() => {
         db.prepare(`
-        UPDATE LAB_LABORATORIOS SET
-            lab_nombre = COALESCE(?, lab_nombre),
-            lab_ubicacion = COALESCE(?, lab_ubicacion),
-            lab_capacidad = COALESCE(?, lab_capacidad),
-            lab_estado = COALESCE(?, lab_estado),
-            lab_software = COALESCE(?, lab_software),
-            lab_foto = COALESCE(?, lab_foto)
-        WHERE lab_codigo = ?
+            UPDATE LAB_LABORATORIOS SET
+                lab_nombre = COALESCE(?, lab_nombre),
+                lab_ubicacion = COALESCE(?, lab_ubicacion),
+                lab_capacidad = COALESCE(?, lab_capacidad),
+                lab_estado = COALESCE(?, lab_estado),
+                lab_software = COALESCE(?, lab_software),
+                lab_foto = COALESCE(?, lab_foto)
+            WHERE lab_codigo = ?
         `).run(
-            nombre ?? null,
-            ubicacion ?? null,
+            nombre?.trim() ?? null,
+            ubicacion?.trim() ?? null,
             capacidad !== undefined ? Number(capacidad) : null,
             estado ?? null,
-            software ?? null,
+            software?.trim() ?? null,
             foto ?? null,
             id
         );
 
-        if (pasarAMantenimiento) {
-            const reservas = db.prepare(`
-                SELECT r.res_codigo AS codigo, r.usu_codigo AS usuarioCodigo,
-                       r.res_dia AS dia, h.hor_hora_inicio AS horaInicio,
-                       h.hor_hora_final AS horaFinal, l.lab_nombre AS laboratorio
-                FROM LAB_RESERVAS r
-                JOIN LAB_HORARIOS h ON h.hor_codigo = r.hor_codigo
-                JOIN LAB_LABORATORIOS l ON l.lab_codigo = r.lab_codigo
-                WHERE r.lab_codigo = ? AND r.res_estado IN ('P', 'A')
-            `).all(id);
-            const mensajeCancelacion = 'Cancelada automáticamente porque el laboratorio pasó a mantenimiento';
-            const cancelar = db.prepare(`
-                UPDATE LAB_RESERVAS
-                SET res_estado = 'C', res_mensaje = ?
-                WHERE res_codigo = ? AND res_estado IN ('P', 'A')
-            `);
-            for (const reserva of reservas) {
-                if (!cancelar.run(mensajeCancelacion, reserva.codigo).changes) continue;
-                notificacionesService.crear({
-                    usuarioCodigo: reserva.usuarioCodigo,
-                    mensaje: `Tu reserva de ${reserva.laboratorio} del ${reserva.dia}, de ${String(reserva.horaInicio).padStart(2, '0')}:00 a ${String(reserva.horaFinal).padStart(2, '0')}:00 se canceló porque el laboratorio pasó a mantenimiento.`,
-                });
-            }
+        if (estado === 'M' && anterior.estado !== 'M') {
+            cancelarReservasFuturas({ laboratorioCodigo: id }, 'el laboratorio pasó a mantenimiento');
         }
 
         return obtenerPorId(id);
     });
-    return actualizarDatos();
 }
 
 function eliminar(id) {

@@ -1,45 +1,89 @@
 import db from '../../database/connection.js';
+import { esFinDeSemana } from '../utils/formato.js';
 
-function contarDiasHabiles(desde, hasta) {
-    let dias = 0;
+function diasHabiles(desde, hasta) {
+    const dias = [];
     const fin = new Date(`${hasta}T00:00:00`);
-    for (let d = new Date(`${desde}T00:00:00`); d <= fin; d.setDate(d.getDate() + 1)) {
-        const diaSemana = d.getDay();
-        if (diaSemana !== 0 && diaSemana !== 6) dias++;
+    for (let fecha = new Date(`${desde}T00:00:00`); fecha <= fin; fecha.setDate(fecha.getDate() + 1)) {
+        const dia = `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}-${String(fecha.getDate()).padStart(2, '0')}`;
+        if (!esFinDeSemana(dia)) dias.push(dia);
     }
     return dias;
 }
 
-function ocupacionPorLaboratorio(desde, hasta) {
-    const { horasPorDia } = db
-        .prepare('SELECT COALESCE(SUM(hor_hora_final - hor_hora_inicio), 0) AS horasPorDia FROM LAB_HORARIOS')
-        .get();
-    const horasAtencion = contarDiasHabiles(desde, hasta) * horasPorDia;
+function redondear(valor) {
+    return Math.round(valor * 10) / 10;
+}
 
-    const filas = db
+function ocupacionPorLaboratorio(desde, hasta) {
+    const dias = diasHabiles(desde, hasta);
+
+    const laboratorios = db
+        .prepare('SELECT lab_codigo AS codigo, lab_nombre AS nombre, lab_capacidad AS capacidad FROM LAB_LABORATORIOS ORDER BY lab_codigo')
+        .all();
+
+    const atencion = db
         .prepare(`
-            SELECT
-                l.lab_codigo AS codigo,
-                l.lab_nombre AS nombre,
-                COALESCE(SUM(h.hor_hora_final - h.hor_hora_inicio), 0) AS horasReservadas
-            FROM LAB_LABORATORIOS l
-            LEFT JOIN (
-                SELECT DISTINCT lab_codigo, res_dia, hor_codigo
-                FROM LAB_RESERVAS
-                WHERE res_estado IN ('A', 'F') AND res_dia BETWEEN ? AND ?
-            ) r ON r.lab_codigo = l.lab_codigo
-            LEFT JOIN LAB_HORARIOS h ON h.hor_codigo = r.hor_codigo
-            GROUP BY l.lab_codigo
-            ORDER BY l.lab_codigo
+            SELECT a.lab_codigo AS laboratorioCodigo, h.hor_codigo AS horarioCodigo, h.hor_hora_final - h.hor_hora_inicio AS horas
+            FROM LAB_ATENCION a
+            JOIN LAB_HORARIOS h ON h.hor_codigo = a.hor_codigo
+        `)
+        .all();
+
+    const bloqueos = db
+        .prepare(`
+            SELECT blo_fecha AS dia, lab_codigo AS laboratorioCodigo, hor_codigo AS horarioCodigo
+            FROM LAB_BLOQUEOS
+            WHERE blo_fecha BETWEEN ? AND ?
         `)
         .all(desde, hasta);
 
-    return filas.map((fila) => ({
-        ...fila,
-        horasAtencion,
-        horasLibres: Math.max(0, horasAtencion - fila.horasReservadas),
-        porcentaje: horasAtencion ? Math.round((fila.horasReservadas / horasAtencion) * 1000) / 10 : 0,
-    }));
+    const reservas = db
+        .prepare(`
+            SELECT lab_codigo AS laboratorioCodigo, res_dia AS dia, hor_codigo AS horarioCodigo,
+                   SUM(equ_codigo IS NULL) AS completas, SUM(equ_codigo IS NOT NULL) AS puestos
+            FROM LAB_RESERVAS
+            WHERE res_estado IN ('A', 'F') AND res_dia BETWEEN ? AND ?
+            GROUP BY lab_codigo, res_dia, hor_codigo
+        `)
+        .all(desde, hasta);
+
+    const estaBloqueada = (laboratorioCodigo, dia, horarioCodigo) =>
+        bloqueos.some(
+            (b) =>
+                b.dia === dia &&
+                (b.laboratorioCodigo === null || b.laboratorioCodigo === laboratorioCodigo) &&
+                (b.horarioCodigo === null || b.horarioCodigo === horarioCodigo)
+        );
+
+    return laboratorios.map((laboratorio) => {
+        let horasAtencion = 0;
+        let horasReservadas = 0;
+
+        for (const dia of dias) {
+            for (const franja of atencion.filter((a) => a.laboratorioCodigo === laboratorio.codigo)) {
+                if (estaBloqueada(laboratorio.codigo, dia, franja.horarioCodigo)) continue;
+
+                horasAtencion += franja.horas;
+                const reserva = reservas.find(
+                    (r) => r.laboratorioCodigo === laboratorio.codigo && r.dia === dia && r.horarioCodigo === franja.horarioCodigo
+                );
+                if (!reserva) continue;
+
+                const proporcion = reserva.completas ? 1 : Math.min(reserva.puestos / laboratorio.capacidad, 1);
+                horasReservadas += franja.horas * proporcion;
+            }
+        }
+
+        return {
+            codigo: laboratorio.codigo,
+            nombre: laboratorio.nombre,
+            horasAtencion,
+            horasReservadas: redondear(horasReservadas),
+            horasLibres: redondear(horasAtencion - horasReservadas),
+            porcentaje: horasAtencion ? redondear((horasReservadas / horasAtencion) * 100) : 0,
+        };
+    });
 }
 
 function equiposConMasIncidencias(limite = 5) {
@@ -47,6 +91,7 @@ function equiposConMasIncidencias(limite = 5) {
         .prepare(`
             SELECT
                 e.equ_codigo AS codigo,
+                e.equ_inventario AS inventario,
                 e.equ_tipo AS tipo,
                 e.equ_estado AS estado,
                 l.lab_nombre AS laboratorio,

@@ -7,9 +7,7 @@ import { ROLES, RUTA_INICIO } from "../utils/roles";
 import Login from "../pages/auth/Login";
 import NotFound from "../pages/NotFound";
 
-import AdminLayout from "../layouts/AdminLayout";
-import DocenteLayout from "../layouts/DocenteLayout";
-import EstudianteLayout from "../layouts/EstudianteLayout";
+import PanelLayout from "../layouts/PanelLayout";
 
 import DashboardAdmin from "../pages/admin/DashboardAdmin.jsx";
 import DashboardDocente from "../pages/docente/DashboardDocente.jsx";
@@ -24,10 +22,9 @@ import ReportesAdmin from "../pages/admin/Reportes.jsx";
 import HorariosAdmin from "../pages/admin/Horarios.jsx";
 
 import ReservasEstudiante from "../pages/estudiante/Reservas";
-import IncidenciasEstudiante from "../pages/estudiante/Incidencias";
 
 import Reservas from "../pages/docente/Reservas";
-import Incidencias from "../pages/docente/Incidencias";
+import ReporteIncidencias from "../components/incidencias/ReporteIncidencias.jsx";
 import LaboratoriosDocente from "../pages/docente/Laboratorios.jsx";
 
 function RutaLogin() {
@@ -48,7 +45,7 @@ function AppRoutes() {
       <Route path="/" element={<RutaLogin />} />
 
       <Route element={<ProtectedRoute rolesPermitidos={[ROLES.ADMIN]} />}>
-        <Route path="/admin" element={<AdminLayout />}>
+        <Route path="/admin" element={<PanelLayout rol="Admin" />}>
           <Route index element={<DashboardAdmin />} />
           <Route path="reservas" element={<ReservasAdmin />} />
           <Route path="usuarios" element={<UsuariosAdmin />} />
@@ -61,19 +58,19 @@ function AppRoutes() {
       </Route>
 
       <Route element={<ProtectedRoute rolesPermitidos={[ROLES.DOCENTE]} />}>
-        <Route path="/docente" element={<DocenteLayout />}>
+        <Route path="/docente" element={<PanelLayout rol="Docente" />}>
           <Route index element={<DashboardDocente />} />
           <Route path="laboratorios" element={<LaboratoriosDocente />} />
           <Route path="reservas" element={<Reservas />} />
-          <Route path="incidencias" element={<Incidencias />} />
+          <Route path="incidencias" element={<ReporteIncidencias />} />
         </Route>
       </Route>
 
       <Route element={<ProtectedRoute rolesPermitidos={[ROLES.ESTUDIANTE]} />}>
-        <Route path="/estudiante" element={<EstudianteLayout />}>
+        <Route path="/estudiante" element={<PanelLayout rol="Estudiante" />}>
           <Route index element={<DashboardEstudiante />} />
           <Route path="reservas" element={<ReservasEstudiante />} />
-          <Route path="incidencias" element={<IncidenciasEstudiante />} />
+          <Route path="incidencias" element={<ReporteIncidencias />} />
         </Route>
       </Route>
 

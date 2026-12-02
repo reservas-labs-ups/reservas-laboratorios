@@ -1,9 +1,22 @@
 import * as equiposService from '../services/equipos.service.js';
 import { manejarError } from '../utils/errores.js';
-import { obtenerId, validarRequeridos, validarOpcion, validarEntero } from '../utils/validaciones.js';
+import {
+    obtenerId,
+    validarRequeridos,
+    validarOpcion,
+    validarEntero,
+    validarTexto,
+    validarFecha,
+} from '../utils/validaciones.js';
 import { ESTADOS_EQUIPO } from '../utils/constantes.js';
 
-// GET /api/equipos?laboratorio=1&estado=D
+function validarDatos(datos) {
+    validarTexto(datos.inventario, 'inventario', 1, 30);
+    validarTexto(datos.tipo, 'tipo', 1, 100);
+    validarEntero(datos.laboratorioCodigo, 'laboratorioCodigo', 1);
+    validarOpcion(datos.estado, ESTADOS_EQUIPO, 'estado');
+}
+
 function listar(req, res) {
     try {
         validarEntero(req.query.laboratorio, 'laboratorio', 1);
@@ -14,7 +27,18 @@ function listar(req, res) {
     }
 }
 
-// GET /api/equipos/:id
+function listarDisponibles(req, res) {
+    try {
+        validarRequeridos(req.query, ['laboratorio', 'dia', 'horario']);
+        validarEntero(req.query.laboratorio, 'laboratorio', 1);
+        validarEntero(req.query.horario, 'horario', 1);
+        validarFecha(req.query.dia, 'dia');
+        res.json(equiposService.obtenerDisponibles(req.query));
+    } catch (error) {
+        manejarError(res, error);
+    }
+}
+
 function obtener(req, res) {
     try {
         res.json(equiposService.obtenerPorId(obtenerId(req)));
@@ -23,34 +47,27 @@ function obtener(req, res) {
     }
 }
 
-// POST /api/equipos
 function crear(req, res) {
     try {
         const datos = req.body ?? {};
-        validarRequeridos(datos, ['tipo', 'laboratorioCodigo']);
-        validarEntero(datos.laboratorioCodigo, 'laboratorioCodigo', 1);
-        validarOpcion(datos.estado, ESTADOS_EQUIPO, 'estado');
-
+        validarRequeridos(datos, ['inventario', 'tipo', 'laboratorioCodigo']);
+        validarDatos(datos);
         res.status(201).json(equiposService.crear(datos));
     } catch (error) {
         manejarError(res, error);
     }
 }
 
-// PUT /api/equipos/:id
 function actualizar(req, res) {
     try {
         const datos = req.body ?? {};
-        validarEntero(datos.laboratorioCodigo, 'laboratorioCodigo', 1);
-        validarOpcion(datos.estado, ESTADOS_EQUIPO, 'estado');
-
+        validarDatos(datos);
         res.json(equiposService.actualizar(obtenerId(req), datos));
     } catch (error) {
         manejarError(res, error);
     }
 }
 
-// DELETE /api/equipos/:id
 function eliminar(req, res) {
     try {
         equiposService.eliminar(obtenerId(req));
@@ -60,4 +77,4 @@ function eliminar(req, res) {
     }
 }
 
-export { listar, obtener, crear, actualizar, eliminar };
+export { listar, listarDisponibles, obtener, crear, actualizar, eliminar };

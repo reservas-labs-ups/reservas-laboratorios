@@ -10,15 +10,16 @@ function NotificationPanel() {
   const [error, setError] = useState("");
   const noLeidas = notificaciones.filter((notificacion) => notificacion.estado === "N").length;
 
-  const cargar = useCallback(async () => {
-    if (!usuario?.codigo) return;
-    try {
-      setNotificaciones(await obtenerNotificaciones());
-      setError("");
-    } catch (err) {
-      setError(err.message);
-    }
-  }, [usuario?.codigo]);
+  const cargar = useCallback(
+    () =>
+      obtenerNotificaciones()
+        .then((datos) => {
+          setNotificaciones(datos);
+          setError("");
+        })
+        .catch((err) => setError(err.message)),
+    []
+  );
 
   useEffect(() => {
     cargar();

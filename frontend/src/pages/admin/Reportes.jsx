@@ -10,39 +10,42 @@ import {
   obtenerEquiposConIncidencias,
   obtenerOcupacion,
 } from "../../services/reportesService.js";
+import { ESTADOS_EQUIPO } from "../../utils/estados.js";
+import { fechaLocal, inicioSemana, sumarDias } from "../../utils/fechas.js";
 import "./style/reportes.css";
 
-function fechaLocal(fecha) {
-  const año = fecha.getFullYear();
-  const mes = String(fecha.getMonth() + 1).padStart(2, "0");
-  const dia = String(fecha.getDate()).padStart(2, "0");
-  return `${año}-${mes}-${dia}`;
-}
-
 function Reportes() {
-  const [hoy] = useState(() => fechaLocal(new Date()));
+  const [rango, setRango] = useState(() => {
+    const lunes = inicioSemana(fechaLocal());
+    return { desde: lunes, hasta: sumarDias(lunes, 4) };
+  });
   const [ocupacion, setOcupacion] = useState(null);
   const [equipos, setEquipos] = useState(null);
   const [errorOcupacion, setErrorOcupacion] = useState("");
   const [errorEquipos, setErrorEquipos] = useState("");
-  const [cargandoOcupacion, setCargandoOcupacion] = useState(false);
+  const [cargandoOcupacion, setCargandoOcupacion] = useState(true);
   const [cargandoEquipos, setCargandoEquipos] = useState(true);
 
-  const cargarOcupacion = useCallback(async () => {
-    setCargandoOcupacion(true);
-    setErrorOcupacion("");
-    try {
-      setOcupacion(await obtenerOcupacion(hoy, hoy));
-    } catch (error) {
-      setErrorOcupacion(error.message);
-    } finally {
-      setCargandoOcupacion(false);
-    }
-  }, [hoy]);
+  const cargarOcupacion = useCallback(
+    () =>
+      obtenerOcupacion(rango.desde, rango.hasta)
+        .then((datos) => {
+          setOcupacion(datos);
+          setErrorOcupacion("");
+        })
+        .catch((error) => setErrorOcupacion(error.message))
+        .finally(() => setCargandoOcupacion(false)),
+    [rango],
+  );
 
   useEffect(() => {
     cargarOcupacion();
   }, [cargarOcupacion]);
+
+  function actualizar() {
+    setCargandoOcupacion(true);
+    cargarOcupacion();
+  }
 
   useEffect(() => {
     async function cargarEquipos() {
@@ -77,8 +80,8 @@ function Reportes() {
       <header className="dashboard-page-header">
         <h1>Reportes</h1>
         <p>
-          Consulta las horas libres y la ocupación de hoy, además de los equipos
-          con más incidencias.
+          Consulta las horas libres y la ocupación por laboratorio en un rango de
+          fechas, además de los equipos con más incidencias.
         </p>
       </header>
 
@@ -101,7 +104,7 @@ function Reportes() {
             <Activity />
           </div>
           <div className="desc-resumen-card">
-            <h1>Ocupación promedio de hoy</h1>
+            <h1>Ocupación promedio</h1>
             <h2>{ocupacion ? `${promedioOcupacion}%` : "—"}</h2>
             <span>de las horas de atención</span>
           </div>
@@ -122,19 +125,39 @@ function Reportes() {
         <header className="dashboard-header">
           <CalendarDays />
           <div>
-            <h2>Disponibilidad de hoy</h2>
-            <p>Horas libres y nivel de ocupación por laboratorio · {hoy}</p>
+            <h2>Ocupación por laboratorio</h2>
+            <p>Horas de atención de lunes a viernes, sin contar franjas bloqueadas.</p>
           </div>
         </header>
-        <button
-          className="btn-actualizar-reporte"
-          type="button"
-          onClick={cargarOcupacion}
-          disabled={cargandoOcupacion}
-        >
-          <RefreshCw size={17} className={cargandoOcupacion ? "girando" : ""} />
-          Actualizar
-        </button>
+        <div className="filtros-reporte">
+          <label>
+            Desde
+            <input
+              type="date"
+              value={rango.desde}
+              max={rango.hasta}
+              onChange={(evento) => setRango({ ...rango, desde: evento.target.value })}
+            />
+          </label>
+          <label>
+            Hasta
+            <input
+              type="date"
+              value={rango.hasta}
+              min={rango.desde}
+              onChange={(evento) => setRango({ ...rango, hasta: evento.target.value })}
+            />
+          </label>
+          <button
+            className="btn-actualizar-reporte"
+            type="button"
+            onClick={actualizar}
+            disabled={cargandoOcupacion}
+          >
+            <RefreshCw size={17} className={cargandoOcupacion ? "girando" : ""} />
+            Actualizar
+          </button>
+        </div>
         {errorOcupacion ? (
           <p className="reporte-mensaje error" role="alert">
             No se pudo cargar la ocupación: {errorOcupacion}
@@ -224,18 +247,12 @@ function Reportes() {
                       <td>
                         {equipo.tipo}{" "}
                         <span className="codigo-equipo">
-                          EQ-{String(equipo.codigo).padStart(4, "0")}
+                          {equipo.inventario}
                         </span>
                       </td>
                       <td>{equipo.laboratorio}</td>
                       <td>
-                        {equipo.estado === "O"
-                          ? "Operativo"
-                          : equipo.estado === "D"
-                            ? "Dañado"
-                            : equipo.estado === "R"
-                              ? "En reparación"
-                              : equipo.estado}
+                        {ESTADOS_EQUIPO[equipo.estado].nombre}
                       </td>
                       <td>
                         <div className="incidencias-celda">

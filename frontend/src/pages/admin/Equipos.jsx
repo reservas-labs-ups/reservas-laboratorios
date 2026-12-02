@@ -14,15 +14,11 @@ import {
   obtenerEquipos,
 } from "../../services/equiposService.js";
 import { obtenerLaboratorios } from "../../services/laboratorioService.js";
+import { ESTADOS_EQUIPO } from "../../utils/estados.js";
 import "./style/equipos.css";
 
 const TAMANO_PAGINA = 10;
-const FORMULARIO_VACIO = { tipo: "", estado: "O", laboratorioCodigo: "" };
-const ESTADOS_EQUIPO = {
-  O: { nombre: "Operativo", clase: "operativo" },
-  D: { nombre: "Dañado", clase: "danado" },
-  R: { nombre: "En reparación", clase: "reparacion" },
-};
+const FORMULARIO_VACIO = { inventario: "", tipo: "", estado: "O", laboratorioCodigo: "" };
 
 function Equipos() {
   const [equipos, setEquipos] = useState(null);
@@ -76,6 +72,7 @@ function Equipos() {
   function abrirEditar(equipo) {
     setEquipoEditando(equipo);
     setFormulario({
+      inventario: equipo.inventario,
       tipo: equipo.tipo,
       estado: equipo.estado,
       laboratorioCodigo: String(equipo.laboratorioCodigo),
@@ -167,6 +164,7 @@ function Equipos() {
           <thead>
             <tr>
               <th>Código</th>
+              <th>Inventario</th>
               <th>Equipo</th>
               <th>Laboratorio</th>
               <th>Estado</th>
@@ -176,17 +174,17 @@ function Equipos() {
           <tbody>
             {errorCarga ? (
               <tr>
-                <td colSpan="5">
+                <td colSpan="6">
                   No se pudieron cargar los equipos: {errorCarga}
                 </td>
               </tr>
             ) : equipos === null ? (
               <tr>
-                <td colSpan="5">Cargando equipos...</td>
+                <td colSpan="6">Cargando equipos...</td>
               </tr>
             ) : equipos.length === 0 ? (
               <tr>
-                <td colSpan="5">No hay equipos registrados.</td>
+                <td colSpan="6">No hay equipos registrados.</td>
               </tr>
             ) : (
               equiposPagina.map((equipo) => {
@@ -197,8 +195,9 @@ function Equipos() {
                 return (
                   <tr key={equipo.codigo}>
                     <td>{equipo.codigo}</td>
+                    <td>{equipo.inventario}</td>
                     <td>{equipo.tipo}</td>
-                    <td>{equipo.laboratorio}</td>
+                    <td>{equipo.labNombre}</td>
                     <td>
                       <span
                         className={`etiqueta-estado-equipo ${estado.clase}`}
@@ -296,6 +295,18 @@ function Equipos() {
               </button>
             </header>
             <form onSubmit={guardarEquipo}>
+              <label>
+                Código de inventario
+                <input
+                  value={formulario.inventario}
+                  onChange={(evento) =>
+                    setFormulario({ ...formulario, inventario: evento.target.value })
+                  }
+                  required
+                  maxLength="30"
+                  placeholder="Ej. LAB3-PC21"
+                />
+              </label>
               <label>
                 Tipo o nombre del equipo
                 <input

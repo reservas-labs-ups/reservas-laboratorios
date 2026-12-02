@@ -1,6 +1,8 @@
-import api from './api'
+import api from "./api";
 
-export function obtenerEquipos() { return api.get('/equipos'); }
-export function crearEquipo(equipo) { return api.post('/equipos', equipo); }
-export function actualizarEquipo(codigo, equipo) { return api.put(`/equipos/${codigo}`, equipo); }
-export function eliminarEquipo(codigo) { return api.delete(`/equipos/${codigo}`); }
+export const obtenerEquipos = () => api.get("/equipos");
+export const obtenerEquiposDisponibles = ({ laboratorio, dia, horario }) =>
+  api.get(`/equipos/disponibles?${new URLSearchParams({ laboratorio, dia, horario })}`);
+export const crearEquipo = (equipo) => api.post("/equipos", equipo);
+export const actualizarEquipo = (codigo, equipo) => api.put(`/equipos/${codigo}`, equipo);
+export const eliminarEquipo = (codigo) => api.delete(`/equipos/${codigo}`);

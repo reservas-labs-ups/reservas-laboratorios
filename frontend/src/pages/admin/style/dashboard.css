@@ -188,3 +188,27 @@
 .btn-rechazar:hover {
   background-color: #b91c1c;
 }
+
+.tabla-responsive {
+  overflow-x: auto;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-resumen {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-admin {
+    padding: 16px;
+  }
+
+  .dashboard-resumen {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header {
+    flex-wrap: wrap;
+  }
+}

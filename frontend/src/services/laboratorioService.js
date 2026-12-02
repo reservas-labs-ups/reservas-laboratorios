@@ -16,6 +16,10 @@ function eliminarLaboratorio(codigo){
     return api.delete(`/laboratorios/${codigo}`);
 }
 
+function obtenerDisponibilidad(codigo, semana){
+    return api.get(`/laboratorios/${codigo}/disponibilidad?semana=${semana}`);
+}
+
 function subirFotoLaboratorio(codigo, archivo){
     const formulario = new FormData();
     formulario.append('foto', archivo);
@@ -36,6 +40,7 @@ export {
     crearLaboratorio,
     actualizarLaboratorio,
     eliminarLaboratorio,
+    obtenerDisponibilidad,
     subirFotoLaboratorio,
     obtenerUrlFoto,
 };

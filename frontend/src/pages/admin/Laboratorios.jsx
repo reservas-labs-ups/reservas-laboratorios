@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Plus, Pencil, Trash2, X, Image as ImageIcon } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Plus, Pencil, Trash2, X } from "lucide-react";
 import {
     obtenerLaboratorios,
     crearLaboratorio,
@@ -30,7 +30,6 @@ function Laboratorios() {
     const [laboratorioEditando, setLaboratorioEditando] = useState(null);
     const [formulario, setFormulario] = useState(formularioVacio);
     const [archivoFoto, setArchivoFoto] = useState(null);
-    const [vistaPrevia, setVistaPrevia] = useState("");
     const [mostrarFormulario, setMostrarFormulario] = useState(false);
     const [errorFormulario, setErrorFormulario] = useState("");
     const [guardando, setGuardando] = useState(false);
@@ -47,16 +46,9 @@ function Laboratorios() {
         cargarLaboratorios();
     }, []);
 
-    useEffect(() => {
-        if (!archivoFoto) {
-            setVistaPrevia("");
-            return undefined;
-        }
+    const vistaPrevia = useMemo(() => (archivoFoto ? URL.createObjectURL(archivoFoto) : ""), [archivoFoto]);
 
-        const url = URL.createObjectURL(archivoFoto);
-        setVistaPrevia(url);
-        return () => URL.revokeObjectURL(url);
-    }, [archivoFoto]);
+    useEffect(() => () => vistaPrevia && URL.revokeObjectURL(vistaPrevia), [vistaPrevia]);
 
     function abrirCrear() {
         setLaboratorioEditando(null);

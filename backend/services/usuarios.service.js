@@ -54,7 +54,7 @@ function crear({ cedula, nombre, username, contrasenia, rol }) {
             INSERT INTO LAB_USUARIOS (usu_cedula, usu_nombre, usu_username, usu_contrasenia, usu_rol)
             VALUES (?, ?, ?, ?, ?)
         `)
-        .run(cedula, nombre, username, hash, rol);
+        .run(cedula, nombre.trim(), username.trim(), hash, rol);
 
     return obtenerPorId(resultado.lastInsertRowid);
 }
@@ -73,7 +73,7 @@ function actualizar(id, { cedula, nombre, username, contrasenia, rol }) {
             usu_contrasenia = COALESCE(?, usu_contrasenia),
             usu_rol = COALESCE(?, usu_rol)
         WHERE usu_codigo = ?
-    `).run(cedula ?? null, nombre ?? null, username ?? null, hash, rol ?? null, id);
+    `).run(cedula ?? null, nombre?.trim() ?? null, username?.trim() ?? null, hash, rol ?? null, id);
 
     return obtenerPorId(id);
 }

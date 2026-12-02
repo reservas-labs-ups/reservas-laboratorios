@@ -34,7 +34,9 @@ const temporizadorReservas = setInterval(() => {
 }, 15_000);
 temporizadorReservas.unref();
 
-app.use(cors());
+const origenesPermitidos = (process.env.CORS_ORIGIN ?? 'http://localhost:5173,http://127.0.0.1:5173').split(',').map((origen) => origen.trim());
+
+app.use(cors({ origin: origenesPermitidos }));
 app.use(express.json());
 
 app.get('/', (req, res) => {
@@ -56,10 +58,8 @@ app.use('/uploads', express.static(CARPETA_UPLOADS));
 
 app.use('/api/notificaciones', notificacionesRoutes);
 
-// Ruta no encontrada
 app.use(rutaNoEncontrada);
 
-// Manejo de errores
 app.use(manejadorErrores);
 
 const PORT = process.env.PORT || 3000;

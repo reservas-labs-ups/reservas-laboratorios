@@ -33,6 +33,13 @@ function validarEntero(valor, campo, minimo = 0) {
     }
 }
 
+function validarTexto(valor, campo, minimo = 1, maximo = 255) {
+    if (valor === undefined) return;
+    if (typeof valor !== 'string' || valor.trim().length < minimo || valor.trim().length > maximo) {
+        throw new HttpError(400, `El campo ${campo} debe tener entre ${minimo} y ${maximo} caracteres`);
+    }
+}
+
 // Si el campo viene, debe tener formato YYYY-MM-DD y ser una fecha real
 function validarFecha(valor, campo) {
     if (valor === undefined) return;
@@ -43,4 +50,4 @@ function validarFecha(valor, campo) {
     }
 }
 
-export { obtenerId, validarRequeridos, validarOpcion, validarEntero, validarFecha };
+export { obtenerId, validarRequeridos, validarOpcion, validarEntero, validarTexto, validarFecha };

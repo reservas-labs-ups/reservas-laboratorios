@@ -1,6 +1,6 @@
 import * as bloqueosService from '../services/bloqueos.service.js';
 import { HttpError, manejarError } from '../utils/errores.js';
-import { obtenerId, validarRequeridos, validarOpcion, validarEntero, validarFecha } from '../utils/validaciones.js';
+import { obtenerId, validarRequeridos, validarOpcion, validarEntero, validarTexto, validarFecha } from '../utils/validaciones.js';
 import { TIPOS_BLOQUEO } from '../utils/constantes.js';
 
 // GET /api/bloqueos?laboratorio=2&fecha=2026-12-02&tipo=M
@@ -35,6 +35,7 @@ function crear(req, res) {
             validarRequeridos(datos, ['fecha', 'tipo', 'motivo', 'horarioCodigo', 'laboratorioCodigo']);
         }
         validarRequeridos(datos, ['fecha', 'tipo', 'motivo']);
+        validarTexto(datos.motivo, 'motivo', 3, 200);
         validarFecha(datos.fecha, 'fecha');
         validarOpcion(datos.tipo, TIPOS_BLOQUEO, 'tipo');
         validarEntero(datos.horarioCodigo ?? undefined, 'horarioCodigo', 1);
@@ -44,7 +45,7 @@ function crear(req, res) {
         }
 
         const bloqueo = req.usuario.rol === 'D'
-            ? bloqueosService.crearClaseFija(datos, req.usuario.codigo)
+            ? bloqueosService.crearClaseFija(datos, req.usuario)
             : bloqueosService.crear(datos);
         res.status(201).json(bloqueo);
     } catch (error) {

@@ -89,7 +89,7 @@ function Laboratorios() {
                     {lab.software || "No especificado"}
                   </p>
                   <NavLink
-                    to="/docente/reservas"
+                    to={`/docente/reservas?laboratorio=${lab.codigo}`}
                     className="btn-ver-reserva-docente"
                   >
                     <Building2 size={17} />

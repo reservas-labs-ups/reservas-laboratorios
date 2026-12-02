@@ -1,0 +1,106 @@
+.historial-reservas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-md);
+  background: var(--admin-surface);
+}
+
+.historial-reservas header h2,
+.historial-reservas header p {
+  margin: 0;
+}
+
+.historial-reservas header h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 20px;
+}
+
+.historial-reservas header p {
+  margin-top: 5px;
+  color: var(--color-text-secondary);
+}
+
+.historial-tabla {
+  overflow-x: auto;
+}
+
+.historial-tabla table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+}
+
+.historial-tabla th,
+.historial-tabla td {
+  padding: 12px;
+  border-bottom: 1px solid var(--admin-border);
+  font-size: 13px;
+  text-align: left;
+}
+
+.historial-tabla th {
+  background: var(--admin-background);
+}
+
+.historial-tabla small {
+  display: block;
+  max-width: 220px;
+  margin-top: 5px;
+  color: var(--color-text-secondary);
+}
+
+.estado-historial {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estado-historial.pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.estado-historial.aprobada {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.estado-historial.rechazada {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.estado-historial.cancelada {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.estado-historial.finalizada {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.btn-cancelar-historial {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border: 1px solid var(--color-danger);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-danger);
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .historial-reservas {
+    padding: 16px;
+  }
+}

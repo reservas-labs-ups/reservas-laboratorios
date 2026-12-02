@@ -20,9 +20,30 @@ function diasDeLaSemana(fecha) {
     });
 }
 
+function estadoDeFranja({ laboratorio, bloqueo, completa, puestosOcupados, rol }) {
+    if (laboratorio.estado === 'M') {
+        return { estado: 'bloqueada', cuposLibres: 0, motivo: 'Laboratorio en mantenimiento' };
+    }
+    if (bloqueo) {
+        return { estado: 'bloqueada', cuposLibres: 0, motivo: bloqueo.motivo };
+    }
+    if (completa?.estado === 'A') {
+        return { estado: 'reservada', cuposLibres: 0, motivo: 'Reservado completo por un docente' };
+    }
+    if (completa && rol !== 'E') {
+        return { estado: 'reservada', cuposLibres: 0, motivo: 'Solicitud de laboratorio pendiente' };
+    }
+
+    const cuposLibres = Math.max(laboratorio.capacidad - puestosOcupados, 0);
+    if (cuposLibres === 0) {
+        return { estado: 'reservada', cuposLibres, motivo: 'Sin cupos' };
+    }
+    return { estado: 'libre', cuposLibres, motivo: null };
+}
+
 function disponibilidadSemanal(laboratorioCodigo, semana, usuario) {
     const laboratorio = laboratoriosService.obtenerPorId(laboratorioCodigo);
-    const horarios = horariosService.obtenerTodos();
+    const horarios = horariosService.obtenerTodos({ laboratorio: laboratorioCodigo });
     const dias = diasDeLaSemana(semana);
     const desde = dias[0];
     const hasta = dias[dias.length - 1];
@@ -40,8 +61,7 @@ function disponibilidadSemanal(laboratorioCodigo, semana, usuario) {
             SELECT r.res_codigo AS codigo, r.res_dia AS dia, r.hor_codigo AS horarioCodigo,
                    r.equ_codigo AS equipoCodigo, r.res_estado AS estado, r.res_motivo AS motivo,
                    r.res_cantidad_equipos AS cantidadEquipos, r.usu_codigo AS usuarioCodigo,
-                   u.usu_nombre AS usuario, m.mat_nombre AS materia,
-                   e.equ_tipo AS equipo
+                   u.usu_nombre AS usuario, m.mat_nombre AS materia, e.equ_inventario AS equipo
             FROM LAB_RESERVAS r
             JOIN LAB_USUARIOS u ON u.usu_codigo = r.usu_codigo
             LEFT JOIN LAB_MATERIAS m ON m.mat_codigo = r.mat_codigo
@@ -50,51 +70,31 @@ function disponibilidadSemanal(laboratorioCodigo, semana, usuario) {
         `)
         .all(laboratorioCodigo, desde, hasta);
 
-    const franjas = [];
-    for (const dia of dias) {
-        for (const horario of horarios) {
-            const franja = {
+    const franjas = dias.flatMap((dia) =>
+        horarios.map((horario) => {
+            const enFranja = reservas.filter((r) => r.dia === dia && r.horarioCodigo === horario.codigo);
+            const bloqueo = bloqueos.find(
+                (b) => b.fecha === dia && (b.horarioCodigo === null || b.horarioCodigo === horario.codigo)
+            );
+            const visibles = usuario.rol === 'A' ? enFranja : enFranja.filter((r) => r.usuarioCodigo === usuario.codigo);
+
+            return {
                 dia,
                 horarioCodigo: horario.codigo,
                 horaInicio: horario.horaInicio,
                 horaFinal: horario.horaFinal,
-                estado: 'libre',
-                cuposLibres: laboratorio.capacidad,
-                motivo: null,
+                bloqueoTipo: bloqueo?.tipo ?? null,
+                reservas: visibles.map(({ usuarioCodigo, ...reserva }) => reserva),
+                ...estadoDeFranja({
+                    laboratorio,
+                    bloqueo,
+                    completa: enFranja.find((r) => r.equipoCodigo === null),
+                    puestosOcupados: enFranja.filter((r) => r.equipoCodigo !== null).length,
+                    rol: usuario.rol,
+                }),
             };
-
-            const bloqueo = bloqueos.find(
-                (b) => b.fecha === dia && (b.horarioCodigo === null || b.horarioCodigo === horario.codigo)
-            );
-            const enFranja = reservas.filter((r) => r.dia === dia && r.horarioCodigo === horario.codigo);
-            const completaAprobada = enFranja.some((r) => r.equipoCodigo === null && r.estado === 'A');
-            const puestosOcupados = enFranja.filter((r) => r.equipoCodigo !== null).length;
-            const reservasVisibles = usuario?.rol === 'A'
-                ? enFranja
-                : enFranja.filter((r) => r.usuarioCodigo === usuario?.codigo);
-            franja.reservas = reservasVisibles.map(({ usuarioCodigo, ...reserva }) => reserva);
-            franja.bloqueoTipo = bloqueo?.tipo ?? null;
-
-            if (laboratorio.estado === 'M') {
-                Object.assign(franja, { estado: 'bloqueada', cuposLibres: 0, motivo: 'Laboratorio en mantenimiento' });
-            } else if (bloqueo) {
-                Object.assign(franja, { estado: 'bloqueada', cuposLibres: 0, motivo: bloqueo.motivo });
-            } else if (usuario?.rol !== 'A' && reservasVisibles.length) {
-                Object.assign(franja, { estado: 'reservada', cuposLibres: 0, motivo: reservasVisibles[0].motivo });
-            } else if (completaAprobada && usuario?.rol === 'A') {
-                Object.assign(franja, { estado: 'reservada', cuposLibres: 0, motivo: 'Reservado completo por un docente' });
-            } else {
-                franja.cuposLibres = usuario?.rol === 'A'
-                    ? Math.max(laboratorio.capacidad - puestosOcupados, 0)
-                    : laboratorio.capacidad;
-                if (franja.cuposLibres === 0 && usuario?.rol === 'A') {
-                    Object.assign(franja, { estado: 'reservada', motivo: 'Sin cupos' });
-                }
-            }
-
-            franjas.push(franja);
-        }
-    }
+        })
+    );
 
     return {
         laboratorio: { codigo: laboratorio.codigo, nombre: laboratorio.nombre, capacidad: laboratorio.capacidad },

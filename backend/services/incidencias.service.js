@@ -1,4 +1,4 @@
-import db from '../../database/connection.js';
+import db, { transaccion } from '../../database/connection.js';
 import { HttpError } from '../utils/errores.js';
 import * as equiposService from './equipos.service.js';
 import * as notificacionesService from './notificaciones.service.js';
@@ -14,6 +14,7 @@ const SELECT_INCIDENCIA = `
         u.usu_nombre AS usuario,
         i.equ_codigo AS equipoCodigo,
         e.equ_tipo AS equipo,
+        e.equ_inventario AS equipoInventario,
         e.equ_estado AS estadoEquipo,
         e.lab_codigo AS laboratorioCodigo,
         l.lab_nombre AS laboratorio
@@ -53,53 +54,52 @@ function obtenerPorId(id) {
     return incidencia;
 }
 
+const NOMBRES_ESTADO = { P: 'pendiente', R: 'en revisión', A: 'arreglada' };
+const NOMBRES_PRIORIDAD = { B: 'baja', M: 'media', A: 'alta' };
+
 function crear({ descripcion, prioridad, usuarioCodigo, equipoCodigo }) {
     equiposService.obtenerPorId(Number(equipoCodigo));
 
-    const resultado = db
+    const { lastInsertRowid } = db
         .prepare(`
             INSERT INTO LAB_INCIDENCIAS (inc_descripcion, inc_prioridad, inc_estado, usu_codigo, equ_codigo)
             VALUES (?, ?, 'P', ?, ?)
         `)
-        .run(descripcion, prioridad ?? 'M', Number(usuarioCodigo), Number(equipoCodigo));
+        .run(descripcion.trim(), prioridad ?? 'M', Number(usuarioCodigo), Number(equipoCodigo));
 
-    const incidencia = obtenerPorId(resultado.lastInsertRowid);
-    const administradores = db.prepare("SELECT usu_codigo AS codigo FROM LAB_USUARIOS WHERE usu_rol = 'A'").all();
-    for (const administrador of administradores) {
-        notificacionesService.crear({
-            usuarioCodigo: administrador.codigo,
-            mensaje: `Nueva incidencia de ${incidencia.usuario}: ${incidencia.equipo} en ${incidencia.laboratorio} (prioridad ${incidencia.prioridad}).`,
-        });
-    }
+    const incidencia = obtenerPorId(lastInsertRowid);
+    notificacionesService.notificarAdministradores(
+        `Nueva incidencia de ${incidencia.usuario}: ${incidencia.equipoInventario} en ${incidencia.laboratorio} (prioridad ${NOMBRES_PRIORIDAD[incidencia.prioridad]}).`
+    );
     return incidencia;
 }
 
-const NOMBRES_ESTADO = { P: 'pendiente', R: 'en revisión', A: 'arreglada' };
-
 function gestionar(id, { estado, estadoEquipo }) {
     const incidencia = obtenerPorId(id);
+    const nuevoEstadoEquipo = estadoEquipo ?? (estado === 'A' && incidencia.estadoEquipo !== 'O' ? 'O' : undefined);
 
-    if (estado) {
-        db.prepare('UPDATE LAB_INCIDENCIAS SET inc_estado = ? WHERE inc_codigo = ?').run(estado, id);
-    }
-    if (estadoEquipo) {
-        equiposService.actualizar(incidencia.equipoCodigo, { estado: estadoEquipo });
-    }
+    return transaccion(() => {
+        if (estado) {
+            db.prepare('UPDATE LAB_INCIDENCIAS SET inc_estado = ? WHERE inc_codigo = ?').run(estado, id);
+        }
+        if (nuevoEstadoEquipo) {
+            equiposService.actualizar(incidencia.equipoCodigo, { estado: nuevoEstadoEquipo });
+        }
 
-    const nuevoEstado = NOMBRES_ESTADO[estado ?? incidencia.estado];
-    notificacionesService.crear({
-        usuarioCodigo: incidencia.usuarioCodigo,
-        mensaje: `Su incidencia sobre ${incidencia.equipo} (${incidencia.laboratorio}) ahora está ${nuevoEstado}`,
+        notificacionesService.crear({
+            usuarioCodigo: incidencia.usuarioCodigo,
+            mensaje: `Tu incidencia sobre ${incidencia.equipoInventario} (${incidencia.laboratorio}) ahora está ${NOMBRES_ESTADO[estado ?? incidencia.estado]}.`,
+        });
+
+        return obtenerPorId(id);
     });
-
-    return obtenerPorId(id);
 }
 
 function actualizar(id, { descripcion, prioridad, equipoCodigo }) {
     obtenerPorId(id);
     equiposService.obtenerPorId(Number(equipoCodigo));
-    db.prepare(`UPDATE LAB_INCIDENCIAS SET inc_descripcion = ?, inc_prioridad = ?, equ_codigo = ? WHERE inc_codigo = ?`)
-        .run(descripcion, prioridad, Number(equipoCodigo), id);
+    db.prepare('UPDATE LAB_INCIDENCIAS SET inc_descripcion = ?, inc_prioridad = ?, equ_codigo = ? WHERE inc_codigo = ?')
+        .run(descripcion.trim(), prioridad, Number(equipoCodigo), id);
     return obtenerPorId(id);
 }
 

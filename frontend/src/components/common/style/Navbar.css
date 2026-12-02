@@ -91,10 +91,46 @@
 
 .navbar-main[data-rol="Estudiante"] {
   background-color: var(--estudiante-sidebar);
-  border-bottom: 4px solid var(--estudiante-accent);
 }
 
 .navbar-main[data-rol="Estudiante"] #navbar-btn-notification:hover {
   background-color: var(--estudiante-background);
   color: var(--estudiante-primary);
+}
+
+.btn-menu {
+  display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--admin-surface);
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .navbar-main {
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .btn-menu {
+    display: grid;
+  }
+
+  .navbar-titulo {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .navbar-titulo h1 {
+    font-size: 18px;
+  }
+
+  .navbar-titulo span {
+    display: none;
+  }
 }

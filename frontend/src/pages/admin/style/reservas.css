@@ -49,3 +49,9 @@
 .paginacion-reservas div { display:flex; align-items:center; gap:12px; }
 .paginacion-reservas button:disabled { opacity:.45; cursor:not-allowed; }
 @media(max-width:700px) { .paginacion-reservas { flex-direction:column; align-items:flex-start; } }
+
+.estado-reserva.cancelada { background-color: #f1f5f9; color: #475569; }
+.estado-reserva.finalizada { background-color: #dbeafe; color: #1d4ed8; }
+.mensaje-reserva { display: block; margin-top: 6px; color: var(--color-text-secondary); }
+.tabla-responsive { overflow-x: auto; }
+.tabla-responsive table { min-width: 860px; }

@@ -156,7 +156,7 @@ function DashboardDocente() {
                     recientes.map((incidencia) => (
                       <tr key={incidencia.codigo}>
                         <td>
-                          <Monitor size={16} /> {incidencia.equipo}
+                          <Monitor size={16} /> {incidencia.equipoInventario}
                         </td>
                         <td>{incidencia.laboratorio}</td>
                         <td>{incidencia.descripcion}</td>

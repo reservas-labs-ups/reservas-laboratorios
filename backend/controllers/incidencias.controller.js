@@ -1,6 +1,6 @@
 import * as incidenciasService from '../services/incidencias.service.js';
 import { HttpError, manejarError } from '../utils/errores.js';
-import { obtenerId, validarRequeridos, validarOpcion, validarEntero } from '../utils/validaciones.js';
+import { obtenerId, validarRequeridos, validarOpcion, validarEntero, validarTexto } from '../utils/validaciones.js';
 import { PRIORIDADES_INCIDENCIA, ESTADOS_INCIDENCIA, ESTADOS_EQUIPO } from '../utils/constantes.js';
 import { esAdmin, verificarPropietario } from '../utils/permisos.js';
 
@@ -33,6 +33,7 @@ function crear(req, res) {
     try {
         const datos = req.body ?? {};
         validarRequeridos(datos, ['descripcion', 'equipoCodigo']);
+        validarTexto(datos.descripcion, 'descripcion', 5, 300);
         validarEntero(datos.equipoCodigo, 'equipoCodigo', 1);
         validarOpcion(datos.prioridad, PRIORIDADES_INCIDENCIA, 'prioridad');
 
@@ -64,6 +65,7 @@ function actualizar(req, res) {
     try {
         const datos = req.body ?? {};
         validarRequeridos(datos, ['descripcion', 'equipoCodigo', 'prioridad']);
+        validarTexto(datos.descripcion, 'descripcion', 5, 300);
         validarEntero(datos.equipoCodigo, 'equipoCodigo', 1);
         validarOpcion(datos.prioridad, PRIORIDADES_INCIDENCIA, 'prioridad');
         res.json(incidenciasService.actualizar(obtenerId(req), datos));

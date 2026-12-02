@@ -41,4 +41,13 @@ function subirFoto(req, res, next) {
     });
 }
 
-export { subirFoto, CARPETA_UPLOADS };
+function rutaPublicaFoto(nombreArchivo) {
+    return `/uploads/${nombreArchivo}`;
+}
+
+function borrarFoto(rutaPublica) {
+    if (!rutaPublica?.startsWith('/uploads/')) return;
+    fs.rmSync(path.join(CARPETA_UPLOADS, path.basename(rutaPublica)), { force: true });
+}
+
+export { subirFoto, rutaPublicaFoto, borrarFoto, CARPETA_UPLOADS };
