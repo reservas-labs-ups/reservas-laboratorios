@@ -1,14 +1,65 @@
-# Proyecto Interciclo: Reservas de Laboratorios
+<div align="center">
 
-Integrantes:
+# Reservas de Laboratorios
+
+Sistema web para reservar laboratorios y equipos de la carrera de Computación  
+**Universidad Politécnica Salesiana** · Cuenca
+
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+
+</div>
+
+## Integrantes
 
 - Mateo Miller
 - Jonnathan Saavedra
 - Nicolás Cedillo
 
-Enlace a Figma: [Prototipo](https://www.figma.com/design/LElwrTSTtiFeu8GUwhEFh5/Untitled?node-id=0-1&t=kZTJD1H56UtfYIh6-1)
+## Entregables
 
-## Arquitectura (Opción A: backend ligero + SQLite)
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="./docs/informe.pdf">
+        <img src="https://img.shields.io/badge/PDF-E53935?style=for-the-badge" height="40" alt="PDF"><br>
+        <b>Informe</b>
+      </a><br>
+      <sub><a href="./docs/informe.pdf">Ver PDF</a> · <a href="./docs/informe.docx">Descargar Word</a></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://www.figma.com/design/LElwrTSTtiFeu8GUwhEFh5/Untitled?node-id=0-1&t=kZTJD1H56UtfYIh6-1">
+        <img src="https://cdn.simpleicons.org/figma" width="40" alt="Figma"><br>
+        <b>Prototipo</b>
+      </a><br>
+      <sub><a href="https://www.figma.com/design/LElwrTSTtiFeu8GUwhEFh5/Untitled?node-id=0-1&t=kZTJD1H56UtfYIh6-1">Abrir en Figma</a></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://www.youtube.com/watch?v=VIDEO_ID">
+        <img src="https://cdn.simpleicons.org/youtube/FF0000" width="40" alt="YouTube"><br>
+        <b>Video</b>
+      </a><br>
+      <sub><a href="https://www.youtube.com/watch?v=VIDEO_ID">Ver en YouTube</a></sub>
+    </td>
+  </tr>
+</table>
+
+### Video de presentación
+
+<a href="https://www.youtube.com/watch?v=VIDEO_ID">
+  <img src="https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg" width="720" alt="Ver el video en YouTube">
+</a>
+
+### Prototipo en Figma
+
+<a href="https://www.figma.com/design/LElwrTSTtiFeu8GUwhEFh5/Untitled?node-id=0-1&t=kZTJD1H56UtfYIh6-1">
+  <img src="./docs/prototipo.png" width="720" alt="Abrir el prototipo en Figma">
+</a>
+
+## Arquitectura (Backend ligero + SQLite)
 
 - `backend`: API REST en Node.js + Express. Rutas → controladores (validación) → servicios (reglas de negocio y acceso a datos).
 - `database`: esquema (`schema.sql`), datos semilla (`seed.sql`), conexión (`connection.js`) y script de reinicio (`reset.js`). La base `app.db` se crea con `npm run db:reset`.
