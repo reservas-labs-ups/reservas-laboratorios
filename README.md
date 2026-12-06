@@ -38,19 +38,19 @@ Sistema web para reservar laboratorios y equipos de la carrera de Computación
       <sub><a href="https://www.figma.com/design/LElwrTSTtiFeu8GUwhEFh5/Untitled?node-id=0-1&t=kZTJD1H56UtfYIh6-1">Abrir en Figma</a></sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://www.youtube.com/watch?v=VIDEO_ID">
+      <a href="https://youtu.be/b2bBQieyFiQ">
         <img src="https://cdn.simpleicons.org/youtube/FF0000" width="40" alt="YouTube"><br>
         <b>Video</b>
       </a><br>
-      <sub><a href="https://www.youtube.com/watch?v=VIDEO_ID">Ver en YouTube</a></sub>
+      <sub><a href="https://youtu.be/b2bBQieyFiQ">Ver en YouTube</a></sub>
     </td>
   </tr>
 </table>
 
 ### Video de presentación
 
-<a href="https://www.youtube.com/watch?v=VIDEO_ID">
-  <img src="https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg" width="720" alt="Ver el video en YouTube">
+<a href="https://youtu.be/b2bBQieyFiQ">
+  <img src="https://youtu.be/b2bBQieyFiQ/maxresdefault.jpg" width="720" alt="Ver el video en YouTube">
 </a>
 
 ### Prototipo en Figma
